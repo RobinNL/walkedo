@@ -1,0 +1,23 @@
+@import "styles/variables";
+
+/**
+ * Which of the two navbars is shown. Both are in the page; CSS picks one.
+ */
+.desktopNav {
+  display: none;
+}
+
+.mobileNav {
+  display: flex;
+}
+
+@media screen and (min-width: $navbar-breakpoint-to-desktop) {
+
+  .desktopNav {
+    display: flex;
+  }
+
+  .mobileNav {
+    display: none;
+  }
+}

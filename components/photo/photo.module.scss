@@ -1,0 +1,36 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+.frame {
+  position: relative;
+  // `clip` rather than `hidden`: `hidden` makes the frame a scroll container, and
+  // view() below would track the photo inside its own frame instead of the page.
+  overflow: clip;
+  background-color: color(primary);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+// Browsers without scroll-driven animations simply show the photo at rest.
+@supports (animation-timeline: view()) {
+  @include motion {
+    .photo {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}

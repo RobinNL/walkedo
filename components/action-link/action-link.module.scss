@@ -1,0 +1,44 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(16);
+  min-height: 56px;
+  padding: spacing(12) spacing(24);
+  line-height: 24px;
+  color: color(white);
+  background-color: color(primary);
+  border-radius: radius(regular);
+  transition: background-color .3s;
+
+  &:hover {
+    color: color(white);
+    text-decoration: none;
+    background-color: color(accentBackground);
+  }
+}
+
+.arrow {
+  flex: none;
+  stroke: color(accent);
+}
+
+@include motion {
+  .label,
+  .arrow {
+    transition: transform .4s $ease-out;
+  }
+
+  .link:hover .label {
+    transform: translateX(-3px);
+  }
+
+  .link:hover .arrow {
+    transform: translateX(5px);
+  }
+}

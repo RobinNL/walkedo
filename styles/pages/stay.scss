@@ -1,0 +1,97 @@
+/**
+Layout shared by the boarding and daycare pages, which are each other's
+counterpart. Import after variables, maps, functions and mixins.
+ */
+
+.intro {
+  @include wrap;
+  display: grid;
+  gap: spacing(32) spacing(64);
+  padding-block: 56px spacing(80);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 56px spacing(128);
+  }
+}
+
+.header {
+  // On a phone the size follows the screen: "Hondendagopvang" cannot wrap.
+  @include page-title(max(min(9vw, 36px), min(4.4vw, 66px)));
+}
+
+.subheader {
+  margin: spacing(20) 0 0;
+  max-width: 520px;
+  font-size: 24px;
+  line-height: 36px;
+  text-wrap: balance;
+}
+
+.introText {
+  p {
+    @include lead;
+  }
+}
+
+.introText .crossLink {
+  margin-top: spacing(24);
+}
+
+.textLink {
+  font-size: inherit;
+  line-height: inherit;
+  @include text-link;
+}
+
+.benefits {
+  display: grid;
+  align-items: center;
+  background-color: color(accentBackground);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.benefitsText {
+  padding: spacing(64) $container-horizontal-spacing;
+
+  @include split-up {
+    padding-block: spacing(80);
+    padding-left: max(#{$container-horizontal-spacing}, calc((100vw - #{$container-width}) / 2 + 64px));
+  }
+
+  > * {
+    max-width: 580px;
+  }
+
+  p {
+    margin: spacing(20) 0 28px;
+  }
+}
+
+.benefitsPhoto {
+  height: clamp(380px, 58vw, 840px);
+}
+
+.sectionHeading {
+  @include section-title;
+}
+
+.rates {
+  @include wrap;
+  padding-block: spacing(80) 104px;
+
+  @include split-up {
+    padding-block: spacing(128) 152px;
+  }
+}
+
+.review {
+  margin-top: spacing(64);
+
+  @include split-up {
+    max-width: 50%;
+  }
+}

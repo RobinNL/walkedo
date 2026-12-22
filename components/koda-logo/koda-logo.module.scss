@@ -1,0 +1,43 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill-rule: evenodd;
+  // He holds his head slightly tilted; the drawing does not.
+  transform: rotate(4.4deg);
+  transform-origin: 49.5% 43%;
+
+  path,
+  ellipse {
+    opacity: 0;
+  }
+}
+
+@keyframes facet {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@include motion {
+  .logo path,
+  .logo ellipse {
+    animation: facet .6s ease var(--d) backwards;
+    transition: opacity .45s ease calc((var(--d) - .9s) * .35);
+  }
+
+  .logo:hover path,
+  .logo:hover ellipse {
+    opacity: 1;
+    transition-delay: calc((2.9s - var(--d)) * .35);
+  }
+}

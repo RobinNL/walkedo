@@ -1,0 +1,33 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+/**
+ * Pages adjust the hero through custom properties instead of overriding these
+ * rules: two single-class rules from different stylesheets would leave the result
+ * to whichever file loads last.
+ *
+ *   --hero-height-small / --hero-height   height below and above the split
+ *   --hero-fade                           how far up the fade reaches
+ */
+.hero {
+  position: relative;
+  height: var(--hero-height-small, 540px);
+  overflow: clip;
+
+  @include split-up {
+    height: var(--hero-height, 760px);
+  }
+
+  @include hero-fade(var(--hero-fade, 30%));
+}
+
+.photo {
+  object-fit: cover;
+  object-position: var(--hero-position-small);
+
+  @include split-up {
+    object-position: var(--hero-position);
+  }
+}

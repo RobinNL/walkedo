@@ -1,0 +1,21 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+.bar {
+  // `sticky` at the end of the page rather than `fixed`: it rides along at the
+  // bottom of the screen but still takes up room, so it never covers the last
+  // lines of the footer.
+  position: sticky;
+  bottom: 0;
+  // Under the opened menu (9900) and the navbar (9999).
+  z-index: 9000;
+  @include signup-bar-padding;
+  background-color: color(background);
+  box-shadow: 0 -12px 40px rgba(30, 42, 30, .55);
+
+  @include tablet-up {
+    display: none;
+  }
+}

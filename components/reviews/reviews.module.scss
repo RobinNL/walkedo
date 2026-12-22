@@ -1,0 +1,30 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+
+.review {
+  margin: 0;
+  padding: spacing(24) 0;
+  border-top: 1px solid $hairline;
+}
+
+.text {
+  margin: 0;
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 31px;
+  text-wrap: pretty;
+}
+
+.author {
+  margin-top: spacing(12);
+  font-weight: font-weight(semibold);
+}
+
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  color: color(contrast-150);
+}
