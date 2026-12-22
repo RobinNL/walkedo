@@ -1,6 +1,7 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .heroImageInner {
   object-fit: cover;
@@ -8,16 +9,9 @@
 }
 
 .mainHeroContentWrap {
-  margin-top: -12px;
-  margin-bottom: spacing(32);
+  margin-top: spacing(12);
+  margin-bottom: spacing(40);
   text-align: center;
-}
-
-.heroImage {
-  height: 700px;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
 }
 
 .blogCategoriesHeader {
@@ -33,6 +27,7 @@
   flex-wrap: wrap;
   margin: 0 auto;
   max-width: 768px;
+  padding-bottom: 104px;
 }
 
 .categoryLink {
@@ -58,24 +53,23 @@
 }
 
 .header {
-  margin-top: spacing(64);
+  @include page-title(clamp(40px, 4.6vw, 66px));
+  margin-top: 56px;
   text-align: center;
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .heroImage {
-  height: 700px;
-  max-width: 1920px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: $global-navbar-height;
+  height: 460px;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+
+  @include split-up {
+    height: 760px;
+  }
+
+  @include hero-fade;
 }
 
 .blogPreviewCard {
   width: 100%;
-  margin: 0 0 spacing(20) 0;
 }

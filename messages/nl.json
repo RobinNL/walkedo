@@ -50,6 +50,7 @@
         "news": "Nieuws",
         "signup": "Aanmelden",
         "menu": "Menu",
+        "close": "Sluiten",
         "signupIntro": "Meld je aan voor een kennismaking waarin we samen kunnen kijken wat het beste past bij je hond.",
         "openMenu": "Menu openen",
         "closeMenu": "Menu sluiten",
@@ -59,8 +60,7 @@
     },
     "footer": {
         "contactHeading": "Neem vrijblijvend contact op",
-        "whatsappAlt": "whatsapp QR code",
-        "dogSilhouetteAlt": "silhouette van honden",
+        "whatsappAlt": "WhatsApp QR-code van Walkedo",
         "certificates": "Certificaten",
         "certificateAlt": {
             "groeneNorm": "Groene Norm keurmerk",
@@ -73,68 +73,80 @@
         "bank": "Bankgegevens",
         "email": "Email",
         "links": "Links",
-        "linkUitlaatservice": "Honden Uitlaatservice",
+        "linkUitlaatservice": "Hondenuitlaatservice",
         "linkOpvang": "Opvang",
         "linkDagopvang": "Dagopvang",
         "linkDocumenten": "Documenten",
         "follow": "Volg ons",
-        "instagramAlt": "instagram afbeelding",
-        "facebookAlt": "facebook afbeelding",
+        "instagramAlt": "Walkedo op Instagram",
+        "facebookAlt": "Walkedo op Facebook",
         "privacy": "Privacy",
         "privacyText": "Walkedo bewaart geen online gegevens. Wij gaan met uiterste zorg om met uw persoonlijke gegevens en bezittingen. Deze website maakt geen gebruik van cookies met uitzondering van Google Analytics voor het beheren van statistieken.",
         "language": "Taal",
         "languageNl": "Nederlands",
-        "languageEn": "English"
+        "languageEn": "English",
+        "contactImageAlt": "Northern Inuit hond Koda in de heide bij zonsopkomst",
+        "photoCredit": "Foto’s van Koda in park Sonsbeek: Nanuq Dog Photography"
     },
     "home": {
-        "heroVideoFallbackAlt": "honden op een veld",
         "heroTitle": "Met hart voor je hond",
         "heroDescription": "Laat je viervoeter de mooiste plekjes van Arnhem ontdekken met een groep waar hij zich helemaal thuis voelt. En ga met een gerust hart op vakantie met de opvangservice.",
-        "scrollAlt": "pijl naar beneden",
-        "arrowAlt": "pijl naar rechts",
         "title": "Hondenservice Arnhem Noord",
         "intro": "Ontdek waar je interesse in hebt en meld je aan voor een vrijblijvend kennismakingsgesprek. Jouw hond is mijn klant en laten we er samen een mooie ervaring van maken.",
         "uitlaatservice": {
             "heading": "Uitlaatservice",
             "subheading": "Lekker de energie kwijt en socialiseren met andere honden.",
-            "body": "Laat je hond één of meerdere malen per week door mij ophalen. Honden lopen minimaal een uur en zitten maximaal een uur in de bus. Per groep zijn er zes vaste slots beschikbaar. En zijn er twee slots beschikbaar voor honden die in de opvang zitten of voor klanten die niet uitkomen met het reguliere uitlaten van de hond. De honden groepen worden zorgvuldig samengesteld. Zo is een puppygroep op vrijdag en zelfs een volledige doodle groep. Om die reistijd klein te houden is mijn werkgebied beperkt tot Arnhem Noord, Schaarsbergen en omstreken.",
+            "body": "Laat je hond één of meerdere malen per week door mij ophalen. Honden lopen minimaal een uur en zitten maximaal een uur in de bus. Per groep zijn er zes vaste slots beschikbaar. En er zijn twee slots beschikbaar voor honden die in de opvang zitten of voor klanten die niet uitkomen met het reguliere uitlaten van de hond. De hondengroepen worden zorgvuldig samengesteld. Zo is er een puppygroep op vrijdag en zelfs een volledige doodlegroep. Om de reistijd klein te houden is mijn werkgebied beperkt tot Arnhem Noord, Schaarsbergen en omstreken.",
             "cta": "Uitlaatservice Arnhem Noord",
             "imageAlt": {
-                "1": "Roodbruine hond ligt in de zon tegen een bakstenen muur, klaar om opgehaald te worden",
-                "2": "Twee honden op de heide bij zonsopkomst tijdens de uitlaatronde in Arnhem Noord",
-                "3": "Schaduw van de hondenuitlater en een hond aan de lijn op een bospad"
+                "path": "Koda op een berijpt zandpad door de heide, klaar voor de wandeling",
+                "group": "Een groep honden van de uitlaatservice snuffelt samen in de heide",
+                "ball": "Een Weimaraner staat met een bal in de bek in de bloeiende heide"
             }
         },
         "opvang": {
             "heading": "Opvangservice",
             "subheading": "Voor een dag, een week of een vakantieperiode.",
-            "body": "Iedereen gaat er wel eens op uit en hoe leuk het ook is om op vakantie te gaan met je hond, toch wil je wel eens even wat anders. Klanten van Walkedo kunnen per januari 2025 gebruik maken van de opvangservice. Laat je honden lekker razen en spelen in een kennel van 25 vierkante meter terwijl jij en je gezin van een vakantie geniet. De honden van de opvang gaan automatisch mee met de uitlaatservice.",
+            "body": "Iedereen gaat er wel eens op uit en hoe leuk het ook is om op vakantie te gaan met je hond, toch wil je wel eens even wat anders. Klanten van Walkedo kunnen per januari 2025 gebruikmaken van de opvangservice. Laat je honden lekker razen en spelen in een kennel van 25 vierkante meter terwijl jij en je gezin van een vakantie genieten. De honden van de opvang gaan automatisch mee met de uitlaatservice.",
             "cta": "Opvangservice met overnachting",
             "dagOpvangCta": "Dagopvang",
             "imageAlt": {
-                "1": "Twee logeerhonden liggen samen op een hondenkussen binnen",
-                "2": "Zwart-witte hond op de bank tijdens het logeren bij Walkedo",
-                "3": "Hond ligt ontspannen in de groene tuin van de opvang"
+                "water": "Koda drinkt uit een stille vijver in park Sonsbeek in Arnhem",
+                "sofa": "Een doodle slaapt opgerold op de bank tijdens het logeren",
+                "collie": "Een border collie kijkt tussen de beukenbladeren door",
+                "garden": "Een herder kijkt vrolijk omhoog in de tuin van de opvang"
             }
         },
         "northernInuit": {
             "heading": "Northern Inuit Dog",
             "subheading": "Een uniek ras bekend uit Game of Thrones en nu in Nederland.",
             "body": "Dit unieke ras is bij de Walkedo kennel als eerste in Nederland. Leer dit prachtige ras kennen. We verwachten een roedel pups in de toekomst, schrijf je vrijblijvend in voor de wachtlijst. Zodra het concreet wordt heb je als eerste de kans om een plekje te reserveren en eigenaar te worden van een beste vriend uit dit unieke prachtige ras.",
-            "cta": "Meld je aan voor een pup"
+            "cta": "Meld je aan voor een pup",
+            "imageAlt": "Koda op de grote keien van park Sonsbeek in Arnhem tussen gouden herfstbladeren"
         },
         "casting": {
             "heading": "Casting",
             "subheading": "Een wolf look-alike voor op de foto of video",
             "body": "Northern Inuit dogs lijken erg op een wolf en zijn erg geduldig en pakken instructies erg snel op. Dit maakt ze een ideale match voor film of fotoproducties klein en groot.",
-            "cta": "Casting"
+            "cta": "Casting",
+            "imageAlt": {
+                "paw": "Koda zit in de studio en geeft een poot",
+                "cloak": "Koda staat tegen een vrouw in een lange rode mantel tussen de berijpte bomen"
+            }
         },
         "castingImageAlt": "Northern Inuit dog die poseert naast roodkapje in een fotoproductie",
-        "expo": "Expo: Roodkapje 2025. <link>Ontdek de artiesten</link>"
+        "expo": "Expo: Roodkapje 2025. <link>Ontdek de artiesten</link>",
+        "heroAlt": "Koda, een Northern Inuit hond, zit in de berijpte heide en kijkt recht in de camera",
+        "scrollLabel": "Naar de diensten",
+        "introImageAlt": "Koda staat neus aan neus met een vrouw in goud ochtendlicht op de heide",
+        "reviews": {
+            "heading": "Ervaringen van klanten",
+            "imageAlt": "De hondenuitlaatster van Walkedo aait drie honden op een zandpad in Arnhem"
+        }
     },
     "uitlaatservice": {
-        "heroAlt": "honden in arnhem",
-        "title": "Honden uitlaatservice",
+        "heroAlt": "Koda tussen de berijpte heidestruiken bij Arnhem",
+        "title": "Hondenuitlaatservice Arnhem",
         "intro": "Al vanaf 13,50 per week loop ik één of meerdere keren met je hond in een van de leuke Walkedo groepen. We reserveren van tevoren vaste tijdslots zodat je zeker weet wanneer je hond wordt opgehaald. Minder zorgen voor jou en een blije hond die thuis op je wacht of je thuis weer begroet. Ontdek alle voordelen van de uitlaatservice.",
         "benefitsHeading": "Alle voordelen op een rijtje",
         "benefitsIntro": "Walkedo is een exclusieve hondenuitlaatservice. Wij hanteren kleinere groepen dan de meeste partijen zodat je hond minder lang in de bus zit en meer persoonlijke aandacht krijgt tijdens de wandeling. Ontdek alle voordelen van de Walkedo hondenuitlaatservice.",
@@ -150,20 +162,19 @@
         "mapAlt": "kaart van Arnhem",
         "subscriptionHeading": "Eenvoudig en betrouwbaar",
         "subscriptionBody": "Walkedo werkt met overzichtelijke abonnementen op basis van het aantal wandelingen. Zo hoef je niet te letten op sporadische facturen of strippenkaarten die wel of niet zijn verlopen. De maandbedragen zijn berekend met een voordeel van zes weken. Hoe dit werkt lees je hier: <link>uitleg abonnementen</link>",
-        "calendarAlt": "kalender",
         "calendarLink": "Overzicht vrije dagen van 2026",
         "galleryHeading": "Kom je lekker met ons wandelen?",
         "galleryAlt": {
-            "1": "Groepje honden rent over een open veld in Arnhem",
-            "2": "Hond kijkt omhoog naar de camera tijdens de wandeling",
-            "3": "Twee honden spelen samen in het bos",
-            "4": "Honden wandelen in een rij over een bospad",
-            "5": "Hond snuffelt tussen het hoge gras",
-            "6": "Groep honden wacht samen op het startsein",
-            "7": "Hond rent enthousiast door de herfstbladeren",
-            "8": "Twee honden begroeten elkaar tijdens de uitlaatronde",
-            "9": "Honden rusten uit in de schaduw na de wandeling",
-            "10": "Groep honden poseert samen aan het einde van de wandeling"
+            "1": "Drie honden begroeten elkaar aan de rand van een weiland",
+            "2": "Een blonde doodle loopt door een besneeuwd veld",
+            "3": "Een Weimaraner gluurt met een stok achter een boom vandaan in het mistige bos",
+            "4": "Twee doodles in het bos met lange schaduwen in de lage zon",
+            "5": "Twee honden komen aanlopen over een pad langs de bloeiende heide",
+            "6": "Drie honden liggen en spelen samen in het zand",
+            "7": "Een Weimaraner staat met een bal in de bek in de heide",
+            "8": "Een jonge Northern Inuit zit netjes op een bospad",
+            "9": "Een terriër rust uit op een groene parkbank",
+            "10": "Een groep honden snuffelt samen in de heide"
         },
         "stepsHeading": "De eerste stappen",
         "stepsIntro": "Je hond kan al eerder mee dan je misschien denkt. Binnen vier kleine stappen ben je al lid.",
@@ -173,11 +184,11 @@
                 "body": "Neem contact met mij op via het <link>aanmeldformulier</link>. Schrijf een kort bericht over je honden zodat ik een indruk krijg van het type hond en in welke groepen hij of zij goed zou passen."
             },
             "meet": {
-                "title": "Kennis maken",
-                "body": "Ik zal je bellen of mailen naar aanleiding van je aanmelding om een gratis vrijblijvende kennismaking met je in te plannen. Dit gebeurt bij jouw thuis. Ik leer graag je hond een beetje beter kennen en tijdens dit gesprek kunnen we samen kijken wanneer en hoe vaak de hond mee kan met de groep."
+                "title": "Kennismaken",
+                "body": "Ik zal je bellen of mailen naar aanleiding van je aanmelding om een gratis vrijblijvende kennismaking met je in te plannen. Dit gebeurt bij jou thuis. Ik leer graag je hond een beetje beter kennen en tijdens dit gesprek kunnen we samen kijken wanneer en hoe vaak de hond mee kan met de groep."
             },
             "trial": {
-                "title": "Proef wandeling",
+                "title": "Proefwandeling",
                 "body": "De eerste wandeling is voor de hond misschien een beetje spannend. Ik neem je hond mee voor een proefwandeling zodat we samen alvast een band kunnen opbouwen. Deze wandeling kost een klein eenmalig bedrag. Als het na de wandeling aan beide kanten goed klikt dan kan je lid worden en kunnen we een sleutelcontract opstellen."
             },
             "subscription": {
@@ -187,10 +198,10 @@
         }
     },
     "opvang": {
-        "heroAlt": "Logeerhond ligt met zijn kop op schoot in de woonkamer",
+        "heroAlt": "Koda ligt ontspannen in de heide terwijl een vrouw in een rode mantel een hand op zijn schouder legt",
         "title": "Hondenopvang in Arnhem",
         "subtitle": "Met het gezin naar de zon, en je hond met leuk gezelschap lekker in de bossen.",
-        "intro": "Een hond is een vriend voor het leven. Maar soms moet of wil je ook even ver weg van huis en dan is het niet altijd mogelijk om je hond mee te nemen. Speciaal voor klanten van de Walkedo uitlaatservice, kan je je hond door mij thuis laten opvangen. Je hond krijgt de beschikking over een ruime groene tuin en een eigen plekje gedurende het verblijf zodat hij of zij zich kan terugtrekken. Maar als de hond het leuk vind zijn er zijn genoeg momenten met lekker veel gezelschap van mijn eigen honden en soms andere logés.",
+        "intro": "Een hond is een vriend voor het leven. Maar soms moet of wil je ook even ver weg van huis en dan is het niet altijd mogelijk om je hond mee te nemen. Speciaal voor klanten van de Walkedo uitlaatservice, kan je je hond door mij thuis laten opvangen. Je hond krijgt de beschikking over een ruime groene tuin en een eigen plekje gedurende het verblijf zodat hij of zij zich kan terugtrekken. Maar als de hond het leuk vindt zijn er genoeg momenten met lekker veel gezelschap van mijn eigen honden en soms andere logés.",
         "crossLinkText": "Zoek je opvang voor alleen overdag, terwijl jij aan het werk bent? <link>Bekijk de hondendagopvang in Arnhem</link>",
         "benefitsHeading": "Alle voordelen op een rijtje",
         "benefitsIntro": "Laat je hond voor een korte of langere tijdsduur logeren. Je hond gaat dan automatisch ook mee met de groep, en kan zowel buiten als binnen verblijven tijdens het verblijf.",
@@ -201,7 +212,6 @@
             "joinsWalks": "Je hond gaat automatisch elke werkdag mee met de uitlaatgroep",
             "insideOutside": "Je hond kan zowel buiten als binnen verblijven"
         },
-        "dogImageAlt": "Northern Inuit hond ontspannen in een stoel bij de kerstboom tijdens het logeren",
         "pricingHeading": "De tarieven",
         "table": {
             "rates": "Opvang tarieven",
@@ -212,7 +222,8 @@
         },
         "rulesText": "Voor een gezond en gezellig verblijf van uw hond bij de hondenopvang Walkedo Arnhem hebben wij verblijfregels opgesteld. <link>Klik hier om ze te bekijken</link>",
         "dayCarePricingText": "Zoek je opvang voor alleen overdag? De dagopvang heeft eigen tarieven. <link>Bekijk de tarieven van de dagopvang</link>",
-        "cta": "Aanmelden voor de opvang"
+        "cta": "Aanmelden voor de opvang",
+        "sofaImageAlt": "Een zwart-witte logeerhond zit op de bank in de woonkamer"
     },
     "dagopvang": {
         "heroAlt": "Hondenuitlater met een groep honden in een zonnig weiland bij Arnhem",
@@ -268,11 +279,11 @@
         "p11": "* Onder het hoogseizoen vallen alle kindervakanties en nationale feestdagen."
     },
     "casting": {
-        "heroAlt": "De set van een film productie",
+        "heroAlt": "Studioportret van Koda, een hond met het uiterlijk van een wolf, tegen een zwarte achtergrond",
         "title": "Casting",
         "subtitle": "Licht, Camera, Walkedo!",
-        "body1": "Heb je een hond nodig met het uiterlijk van een wolf voor je productie, film, muziekvideo, foto of marketing campagne? Walkedo kan je helpen met de Northern Inuit Dog. Deze honden hebben een hele aantrekkelijke look omdat ze op een wolf lijken. Zo zijn ze ook gebruikt bij de productie van de TV Series Game Of Thrones.",
-        "body2": "De Northern Inuit Dog is goed getraind en is ideaal voor producties waarbij je een fantasy of middeleeuwse richting op wilt. Ze hebben een lief karakter en kunnen dit ook uitstralen, maar indien nodig kunnen ze ook vijandig en scherp uit de ogen kijken. De honden zijn ongeveer 60cm schofthoogte en heel snel en dynamisch voor actie gedreven scenes.",
+        "body1": "Heb je een hond nodig met het uiterlijk van een wolf voor je productie, film, muziekvideo, foto of marketingcampagne? Walkedo kan je helpen met de Northern Inuit Dog. Deze honden hebben een hele aantrekkelijke look omdat ze op een wolf lijken. Zo zijn ze ook gebruikt bij de productie van de tv-serie Game of Thrones.",
+        "body2": "De Northern Inuit Dog is goed getraind en is ideaal voor producties waarbij je een fantasy of middeleeuwse richting op wilt. Ze hebben een lief karakter en kunnen dit ook uitstralen, maar indien nodig kunnen ze ook vijandig en scherp uit de ogen kijken. De honden zijn ongeveer 60 cm schofthoogte en heel snel en dynamisch voor actiegedreven scènes.",
         "cta": "Contact opnemen",
         "expoTitle": "Roodkapje, 2025",
         "artist": "Artiest",
@@ -287,12 +298,18 @@
             "portrait": "Wolf uiterlijk voor casting, wegkijkend van de camera",
             "together": "Wolf uiterlijk samen met roodkapje",
             "solo": "Northern Inuit dog die als wolf poseert in het bos"
+        },
+        "imageAlt": {
+            "nose": "Koda met zijn voorpoten in de handen van een vrouw in een rode jas, in goud tegenlicht",
+            "hand": "Een vrouw in een lange rode mantel laat Koda aan haar hand ruiken tussen de berijpte bomen",
+            "embrace": "Koda staat op zijn achterpoten tegen een vrouw in een lange rode mantel",
+            "rest": "Koda ligt in de heide naast een vrouw met een rode kap"
         }
     },
     "northernInuit": {
-        "heroAlt": "honden in arnhem",
+        "heroAlt": "Koda klimt tussen de donkere keien van park Sonsbeek in Arnhem",
         "title": "Northern Inuit Dog",
-        "intro": "Dit prachtige ras is nog heel onbekend wereldwijd en al helemaal in Nederland. De honden zijn heel sociaal, gaan goed in groepen en andere honden. Het ras is bekend van de TV serie Game of Thrones. De Northern Inuit Dog bestaat uit een kruising van een Siberisch Huskey, Duitse Herder, Samojeed en Alaskan Malamute. Er zit geen recentelijk wolf DNA in de Northern Inuit Dog waardoor ze makkelijk de rol van een familie huisdier kunnen vervullen.",
+        "intro": "Dit prachtige ras is nog heel onbekend wereldwijd en al helemaal in Nederland. De honden zijn heel sociaal, gaan goed samen met groepen en andere honden. Het ras is bekend van de tv-serie Game of Thrones. De Northern Inuit Dog bestaat uit een kruising van een Siberische Husky, Duitse Herder, Samojeed en Alaskan Malamute. Er zit geen recentelijk wolf-DNA in de Northern Inuit Dog waardoor ze makkelijk de rol van een familiehuisdier kunnen vervullen.",
         "traitsHeading": "Eigenschappen ras",
         "traits": {
             "family": "Toegewijd aan de familie",
@@ -304,8 +321,10 @@
         },
         "pupsAlt": "Northern Inuit pups spelen samen buiten",
         "puppyHeading": "Interesse in een puppy?",
-        "puppyBody": "Wij verwachten binnen een aantal jaar een nestje te krijgen van Northern Inuits. Heb je interesse in een Northern Inuit schrijf je dan alvast vrijblijvend in (de definitieve lijst volgt nog). Ook als je het ras wilt ervaren kan je contact met mij opnemen.",
-        "puppyCta": "Aanmelden voor een Northern Inuit puppy"
+        "puppyBody": "Wij verwachten binnen een aantal jaar een nestje te krijgen van Northern Inuits. Heb je interesse in een Northern Inuit, schrijf je dan alvast vrijblijvend in (de definitieve lijst volgt nog). Ook als je het ras wilt ervaren kan je contact met mij opnemen.",
+        "puppyCta": "Aanmelden voor een Northern Inuit puppy",
+        "portraitAlt": "Portret van Koda met amberkleurige ogen en een grijs met witte vacht",
+        "motherAlt": "Een Northern Inuit pup zit onder zijn moeder en kijkt naar haar op"
     },
     "documenten": {
         "title": "Documenten",
@@ -340,12 +359,8 @@
             "person": {
                 "title": "Jouw gegevens"
             },
-            "address": {
-                "title": "Adres"
-            },
             "dog": {
-                "title": "Over je hond",
-                "description": "Deze vragen gaan over de hond die je wilt aanmelden."
+                "title": "Over je hond"
             },
             "casting": {
                 "title": "Je project"
@@ -356,20 +371,16 @@
         },
         "services": {
             "uitlaten": {
-                "label": "Uitlaatservice",
-                "description": "Elke dag samen op pad in Arnhem Noord."
+                "label": "Uitlaatservice"
             },
             "opvang": {
-                "label": "(Dag)opvang",
-                "description": "Opvang voor een dag, een weekend of een vakantie."
+                "label": "(Dag)opvang"
             },
             "casting": {
-                "label": "Casting",
-                "description": "Een hond voor je film-, foto- of videoproductie."
+                "label": "Casting"
             },
             "puppy": {
-                "label": "Northern Inuit puppy",
-                "description": "Interesse in een pup uit een volgend nestje."
+                "label": "Northern Inuit puppy"
             }
         },
         "fields": {
@@ -455,6 +466,59 @@
         "success": {
             "title": "Woef! We hebben je aanmelding ontvangen.",
             "body": "Je krijgt een bevestiging per e-mail. Ik neem zo snel mogelijk contact met je op."
+        },
+        "imageAlt": "Koda ruikt rustig aan de hand van een vrouw in een rode mantel",
+        "optional": "optioneel",
+        "next": {
+            "heading": "De eerste stappen",
+            "uitlaten": {
+                "meet": {
+                    "title": "Kennismaken",
+                    "body": "Ik zal je bellen of mailen naar aanleiding van je aanmelding om een gratis vrijblijvende kennismaking met je in te plannen. Dit gebeurt bij jou thuis. Ik leer graag je hond een beetje beter kennen en tijdens dit gesprek kunnen we samen kijken wanneer en hoe vaak de hond mee kan met de groep."
+                },
+                "trial": {
+                    "title": "Proefwandeling",
+                    "body": "De eerste wandeling is voor de hond misschien een beetje spannend. Ik neem je hond mee voor een proefwandeling zodat we samen alvast een band kunnen opbouwen. Deze wandeling kost een klein eenmalig bedrag. Als het na de wandeling aan beide kanten goed klikt dan kan je lid worden en kunnen we een sleutelcontract opstellen."
+                },
+                "subscription": {
+                    "title": "Abonnement",
+                    "body": "Vanaf dit moment is je hond een vast onderdeel van de groep! Aan het begin van de maand zal er een vast bedrag afgeschreven worden afhankelijk van het aantal wandelingen per maand."
+                }
+            },
+            "opvang": {
+                "meet": {
+                    "title": "Kennismaken",
+                    "body": "Speciaal voor klanten van de Walkedo uitlaatservice, kan je je hond door mij thuis laten opvangen. Ik zal je bellen of mailen naar aanleiding van je aanmelding om een gratis vrijblijvende kennismaking met je in te plannen. Dit gebeurt bij jou thuis. Ik leer graag je hond een beetje beter kennen en tijdens dit gesprek kunnen we samen kijken wanneer en hoe vaak de hond mee kan met de groep."
+                },
+                "documents": {
+                    "title": "Documenten",
+                    "body": "Bij de intake zullen we enkele documenten doornemen die van belang zijn voor een veilige en succesvolle samenwerking voor jou en je hond. <link>Hier kan je deze documenten alvast bekijken</link>."
+                },
+                "rules": {
+                    "title": "Verblijfregels",
+                    "body": "Voor een gezond en gezellig verblijf van uw hond bij de hondenopvang Walkedo Arnhem hebben wij verblijfregels opgesteld. <link>Klik hier om ze te bekijken</link>"
+                }
+            },
+            "casting": {
+                "contact": {
+                    "title": "Contact opnemen",
+                    "body": "Je krijgt een bevestiging per e-mail. Ik neem zo snel mogelijk contact met je op."
+                }
+            },
+            "puppy": {
+                "list": {
+                    "title": "Wachtlijst",
+                    "body": "Je schrijft je vrijblijvend in voor de wachtlijst (de definitieve lijst volgt nog)."
+                },
+                "reserve": {
+                    "title": "Een plekje reserveren",
+                    "body": "Zodra het concreet wordt heb je als eerste de kans om een plekje te reserveren en eigenaar te worden van een beste vriend uit dit unieke prachtige ras."
+                },
+                "meet": {
+                    "title": "Het ras ervaren",
+                    "body": "Ook als je het ras wilt ervaren kan je contact met mij opnemen."
+                }
+            }
         }
     },
     "notFound": {
@@ -462,5 +526,21 @@
         "body": "Wij konden de pagina helaas niet vinden. Maar we hebben een labradoodle om hulp gevraagd.",
         "ballLabel": "Is dit de bal?",
         "found": "{count, plural, one {Gevonden! Brave hond. 🐾} other {Nog een keer! # keer apport gehaald. 🐾}}"
+    },
+    "reviews": {
+        "items": {
+            "floef": {
+                "author": "AM",
+                "text": "Melody laat 2 keer per week mijn hond Floef uit voor een flinke wandeling. Hij is altijd erg blij om mee te mogen en voldaan na de wandeling. Fijne uitlaatservice, zeker aan te raden!"
+            },
+            "huub": {
+                "author": "Huub Pelders",
+                "text": "Fijne uitlaatservice, betrouwbaar, accuraat, flexibel en denkt mee in geval van situaties die lastig lijken. Onze hond heeft er veel profijt van, en daar gaat het toch maar om."
+            },
+            "jacco": {
+                "author": "Jacco Engel",
+                "text": "Fijne opvang en uitlaatservice. Ik vind vooral de kleine aangepaste groepen heel fijn. De hond komt echt op de eerste plaats. Ga zo door!"
+            }
+        }
     }
 }

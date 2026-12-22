@@ -1,97 +1,72 @@
-import Image from "next/image";
 import Styles from "./dagopvang.module.scss";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { WalkedoButtonLink } from "../../../../components/button/button-link";
 import { WalkedoList } from "../../../../components/list/list";
+import { PageHero } from "../../../../components/page-hero/page-hero";
+import { Photo } from "../../../../components/photo/photo";
 import { WalkedoPricing } from "../../../../components/pricing/pricing";
-import { WalkedoButton } from "../../../../components/button/button";
+import { Reviews } from "../../../../components/reviews/reviews";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import React from "react";
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
     setRequestLocale((await params).locale as Locale);
     const t = await getTranslations('dagopvang');
 
     return (
-        <main>
-            <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')}
-                       objectPosition={'50% 50%'}
-                       src={'/images/opvang/dagopvang.jpg'}/>
-            </div>
+        <>
+            <PageHero src={'/images/opvang/dagopvang.jpg'} alt={t('heroAlt')}
+                      position={'50% 60%'} positionSmall={'44% 50%'} className={Styles.hero}/>
 
-            <div className={'container'}>
-
-                <div className={Styles.heroIntroBlock}>
+            <section className={Styles.intro}>
+                <div>
                     <h1 className={Styles.header}>{t('title')}</h1>
                     <h2 className={Styles.subheader}>{t('subtitle')}</h2>
+                </div>
+                <div className={Styles.introText}>
                     <p>{t('intro')}</p>
                     <p className={Styles.crossLink}>
                         {t.rich('crossLinkText', {
                             link: (chunks) => (
-                                <Link className={Styles.rulesLink} href={'/opvang'}>{chunks}</Link>
+                                <Link className={Styles.textLink} href={'/opvang'}>{chunks}</Link>
                             ),
                         })}
                     </p>
                 </div>
+            </section>
 
-                <div className={Styles.contentRow}>
-
-                    <div className={Styles.contentBlock}>
-                        <h3>{t('benefitsHeading')}</h3>
-                        <p>{t('benefitsIntro')}</p>
-                        <WalkedoList items={[
-                            t('benefits.weekendOrHoliday'),
-                            t('benefits.fixedRate'),
-                            t('benefits.company'),
-                            t('benefits.joinsWalks'),
-                            t('benefits.insideOutside'),
-                        ]}/>
-                    </div>
-
-                    <div className={Styles.dagopvangHondImage}>
-                        {/*
-                          * Same fix as the matching image on /opvang: the
-                          * `sizes` string was invalid media-query syntax.
-                          *
-                          * The 80% 50% crop is unchanged -- it was already being
-                          * applied. Production emits
-                          *   style="...;object-position:80% 50%;..."
-                          * and so does this, byte for byte. Moving it from a
-                          * prop into `style` is spelling, not behaviour.
-                          */}
-                        <Image sizes={'(min-width: 995px) 50vw, 100vw'}
-                               style={{ objectPosition: '80% 50%' }}
-                               fill={true}
-                               className={Styles.dagopvangHondImageInner}
-                               src={'/images/opvang/dagopvang-walkedo-arnhem.png'}
-                               alt={t('dogImageAlt')}/>
-                    </div>
-
+            <section className={Styles.benefits}>
+                <div className={Styles.benefitsText}>
+                    <h2 className={Styles.sectionHeading}>{t('benefitsHeading')}</h2>
+                    <p>{t('benefitsIntro')}</p>
+                    <WalkedoList items={[
+                        t('benefits.weekendOrHoliday'),
+                        t('benefits.fixedRate'),
+                        t('benefits.company'),
+                        t('benefits.joinsWalks'),
+                        t('benefits.insideOutside'),
+                    ]}/>
                 </div>
+                <Photo src={'/images/opvang/hond-slaapt-dagopvang-arnhem.webp'} alt={t('dogImageAlt')}
+                       sizes={'(min-width: 901px) 78vw, 100vw'} position={'80% 50%'}
+                       className={Styles.benefitsPhoto}/>
+            </section>
 
-                <div>
-                    <h3>{t('pricingHeading')}</h3>
-
-                    <WalkedoPricing defaultService={'dagopvang'}/>
-
+            <section className={Styles.rates}>
+                <h2 className={Styles.ratesHeading}>{t('pricingHeading')}</h2>
+                <WalkedoPricing defaultService={'dagopvang'}/>
+                <div className={Styles.ratesFooter}>
                     <p>
                         {t.rich('rulesText', {
                             link: (chunks) => (
-                                <Link className={Styles.rulesLink} href={'/opvang/voorwaarden'}>{chunks}</Link>
+                                <Link className={Styles.textLink} href={'/opvang/voorwaarden'}>{chunks}</Link>
                             ),
                         })}
                     </p>
-
-                    <Link className={Styles.signupCta} href={'/aanmelden?service=opvang'}>
-                        <WalkedoButton fullWidth={true} label={t('cta')}/>
-                    </Link>
-
+                    <WalkedoButtonLink href={'/aanmelden?service=opvang'} label={t('cta')} fullWidth={true}/>
                 </div>
-
-            </div>
-
-        </main>
+                <Reviews items={['jacco']} className={Styles.review}/>
+            </section>
+        </>
     );
 }

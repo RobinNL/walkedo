@@ -22,5 +22,9 @@ $widths: (
         100: 100%,
 );
 
-$global-navbar-height: 100px;
-$global-navbar-height-shadow: 80px;
+// The two navbars differ in height, so this is a custom property that switches
+// where they do; see styles/global/_container.scss. It only exists in the browser:
+// inside a sum it needs calc().
+$global-navbar-height: var(--navbar-height);
+$navbar-height-mobile: 72px;
+$navbar-height-desktop: 100px;

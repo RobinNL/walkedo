@@ -9,38 +9,50 @@ export const GlobalFooter = () => {
 
     return (
         <footer className={Styles.footer}>
-            <Image src={'/images/dog-silhouette/dog-silhouette-group.svg'} className={Styles.footerDogImage}
-                   width={1920 / 3} height={787 / 3} alt={t('dogSilhouetteAlt')}/>
-
-            <div className={Styles.footerMainSection}>
-                <h3>{t('contactHeading')}</h3>
-                <Image src={'/images/whatsapp-walkedo.png'} width={200} height={200} alt={t('whatsappAlt')}/>
+            <div className={Styles.contactBand}>
+                <div className={Styles.contactPhoto}>
+                    <Image src={'/images/portretten/hond-zonsopkomst-heide.webp'} fill={true}
+                           sizes={'(min-width: 901px) 100vw, 1012px'} alt={t('contactImageAlt')}/>
+                </div>
+                <div className={Styles.contactShade} aria-hidden={true}></div>
+                <div className={Styles.contactInner}>
+                    <div className={Styles.contactContent}>
+                        <h2 className={Styles.contactHeading}>{t('contactHeading')}</h2>
+                        <div className={Styles.contactOptions}>
+                            <Image src={'/images/whatsapp-walkedo-qr.png'} className={Styles.contactQr}
+                                   width={168} height={168} alt={t('whatsappAlt')}/>
+                            {/* A phone cannot scan the code on its own screen, hence the address beside it. */}
+                            <a href={"mailto:woof@walkedo.com"} className={Styles.contactMail}>woof@walkedo.com</a>
+                        </div>
+                    </div>
+                </div>
+                <Image src={'/images/dog-silhouette/dog-silhouette-group.svg'} className={Styles.contactDogs}
+                       width={640} height={262} alt={''}/>
             </div>
 
             <div className={Styles.footerWrapper}>
 
-                <div className={Styles.footerSection}>
-                    <h3>{t('certificates')}</h3>
+                <div>
+                    <h3 className={Styles.footerHeading}>{t('certificates')}</h3>
                     <div className={Styles.footerCertificateArea}>
-                        <div>
-                            <a href={'https://groenenorm.nl'} target={'_blank'} rel={'noopener noreferrer'}>
-                                <Image src={'/images/keurmerken/groene-norm-logo.png'} width={200} height={114}
-                                       alt={t('certificateAlt.groeneNorm')}/>
-                            </a>
-                        </div>
-                        <div>
+                        <a href={'https://groenenorm.nl'} target={'_blank'} rel={'noopener noreferrer'}
+                           className={Styles.footerCertificate}>
+                            <Image src={'/images/keurmerken/groene-norm-logo.png'} width={200} height={114}
+                                   alt={t('certificateAlt.groeneNorm')}/>
+                        </a>
+                        <div className={Styles.footerCertificate}>
                             <Image src={'/images/keurmerken/puppy-culture.png'} width={200} height={156}
                                    alt={t('certificateAlt.puppyCulture')}/>
                         </div>
-                        <div>
+                        <div className={Styles.footerCertificate}>
                             <Image src={'/images/keurmerken/aeres.png'} width={200} height={60}
                                    alt={t('certificateAlt.aeres')}/>
                         </div>
                     </div>
                 </div>
 
-                <div className={Styles.footerSection}>
-                    <h3>{t('details')}</h3>
+                <div>
+                    <h3 className={Styles.footerHeading}>{t('details')}</h3>
                     <ul className={Styles.footerList}>
                         <li>
                             <p className={Styles.footerLabel}>{t('address')}</p>
@@ -66,44 +78,45 @@ export const GlobalFooter = () => {
                     </ul>
                 </div>
 
-                <div className={Styles.footerSection}>
-                    <h3>{t('links')}</h3>
+                <div>
+                    <h3 className={Styles.footerHeading}>{t('links')}</h3>
                     <ul className={Styles.linksList}>
                         <li><Link href={'/uitlaatservice'}>{t('linkUitlaatservice')}</Link></li>
                         <li><Link href={'/opvang'}>{t('linkOpvang')}</Link></li>
                         <li><Link href={'/dagopvang'}>{t('linkDagopvang')}</Link></li>
                         <li><Link href={'/documenten'}>{t('linkDocumenten')}</Link></li>
                     </ul>
+                    <LanguageSwitcher/>
                 </div>
 
-                <div className={Styles.footerSection}>
-                    <h3>{t('follow')}</h3>
+                <div>
+                    <h3 className={Styles.footerHeading}>{t('follow')}</h3>
                     <ul className={Styles.socialMediaList}>
                         <li>
                             <a href={"https://www.instagram.com/walkedohus"} target={"_blank"}
                                rel={'noopener noreferrer'}>
-                                <Image src={'/images/socials/instagram.svg'} width={60} height={60}
+                                <Image src={'/images/socials/instagram.svg'} width={56} height={56}
                                        alt={t('instagramAlt')}/>
                             </a>
                         </li>
                         <li>
                             <a href={"https://www.facebook.com/walkedo"} target={"_blank"}
                                rel={'noopener noreferrer'}>
-                                <Image src={'/images/socials/facebook.svg'} width={60} height={60}
+                                <Image src={'/images/socials/facebook.svg'} width={56} height={56}
                                        alt={t('facebookAlt')}/>
                             </a>
                         </li>
                     </ul>
                 </div>
 
-                <LanguageSwitcher/>
-
-                <div className={Styles.footerSection}>
-                    <h3>{t('privacy')}</h3>
-                    <p>{t('privacyText')}</p>
+                <div>
+                    <h3 className={Styles.footerHeading}>{t('privacy')}</h3>
+                    <p className={Styles.footerPrivacy}>{t('privacyText')}</p>
                 </div>
 
             </div>
+
+            <p className={Styles.photoCredit}>{t('photoCredit')}</p>
         </footer>
     )
 }

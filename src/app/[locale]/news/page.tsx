@@ -18,9 +18,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const posts = await getAllPosts(locale);
 
     return (
-        <main>
+        <>
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                <Image loading={'eager'} fetchPriority={'high'} sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')} src={'/images/news/news-header.jpg'}/>
             </div>
             <div className={'container'}>
@@ -36,6 +36,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         ))}
                 </div>
             </div>
-        </main>
+        </>
     );
 }

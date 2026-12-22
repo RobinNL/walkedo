@@ -10,6 +10,8 @@ export interface TextFieldProps {
     /** Already-translated message. Its presence is what marks the field invalid. */
     error?: string;
     requiredLabel?: string;
+    /** Shown behind the label of a field that may be left empty. */
+    optionalLabel?: string;
     type?: "text" | "email" | "tel";
     autoComplete?: string;
     inputMode?: "numeric" | "text";
@@ -21,11 +23,11 @@ export interface TextFieldProps {
 
 /**
  * A labelled text input or textarea, owning the label/error/aria wiring so no
- * call site can forget it. Every field is required, so the marker is rendered
- * whenever a `requiredLabel` is supplied rather than being opt-in per field.
+ * call site can forget it. Pass either a `requiredLabel` or an `optionalLabel`:
+ * the asterisk says a field must be filled, the word that it may be skipped.
  */
 export const WalkedoTextField = ({
-    id, label, value, onChange, onBlur, error, requiredLabel,
+    id, label, value, onChange, onBlur, error, requiredLabel, optionalLabel,
     type = "text", autoComplete, inputMode, placeholder, maxLength, multiline, half,
 }: TextFieldProps) => {
     const errorId = `${id}-error`;
@@ -55,10 +57,11 @@ export const WalkedoTextField = ({
                         <span className={Styles.visuallyHidden}>{` ${requiredLabel}`}</span>
                     </span>
                 ) : null}
+                {optionalLabel ? <span className={Styles.formOptional}>{` (${optionalLabel})`}</span> : null}
             </label>
 
             {multiline
-                ? <textarea {...shared} rows={5}/>
+                ? <textarea {...shared} rows={4}/>
                 : <input {...shared} type={type} inputMode={inputMode}/>}
 
             {error ? <p className={Styles.fieldError} id={errorId}>{error}</p> : null}

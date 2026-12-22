@@ -36,13 +36,17 @@ export interface FieldSpec {
     inputMode?: "numeric" | "text";
     /** Radio only. Stable keys — the display words are looked up per locale. */
     options?: readonly string[];
+    /** Absent = asked in every case the section is; otherwise only for these. */
+    shownFor?: SignupService[];
+    /** The form, the API route and the mail all go by this one flag. */
+    required?: boolean;
     /** Pairs with its neighbour into two columns on wider screens. */
     half?: boolean;
     /** Guards against a bot pasting a novel into a name field. */
     maxLength: number;
 }
 
-export type SectionKey = "person" | "address" | "dog" | "casting" | "puppy";
+export type SectionKey = "person" | "dog" | "casting" | "puppy";
 
 export interface SectionSpec {
     key: SectionKey;
@@ -54,48 +58,54 @@ export interface SectionSpec {
 /**
  * Section order here is the order they render in, and the order the validator
  * walks when deciding which field to focus first.
+ *
+ * The form asks only what is needed to answer someone. Street, city, breed, age
+ * and sex are on the intake form that is filled in together at the introduction,
+ * so they are not asked here as well. Their labels are still in the message
+ * catalogues and the mail, so adding a row to this table brings one back:
+ *
+ *     { name: "breed", kind: "text", maxLength: 100, half: true },
  */
 export const SECTIONS: SectionSpec[] = [
     {
         key: "person",
         fields: [
-            { name: "firstName", kind: "text", autoComplete: "given-name", maxLength: 100, half: true },
-            { name: "lastName", kind: "text", autoComplete: "family-name", maxLength: 100, half: true },
-            { name: "email", kind: "email", autoComplete: "email", maxLength: 254, half: true },
+            { name: "firstName", kind: "text", autoComplete: "given-name", maxLength: 100, half: true, required: true },
+            { name: "lastName", kind: "text", autoComplete: "family-name", maxLength: 100, half: true, required: true },
+            { name: "email", kind: "email", autoComplete: "email", maxLength: 254, half: true, required: true },
+            // Tells whether the address is inside the service area. Dutch
+            // postcodes are alphanumeric (1111 HD), so there is no numeric
+            // inputMode: that would give phones a digits-only keypad.
+            {
+                name: "postcode", kind: "text", autoComplete: "postal-code", maxLength: 16, half: true,
+                required: true, shownFor: DOG_SERVICES,
+            },
             { name: "phoneNr", kind: "tel", autoComplete: "tel", maxLength: 32, half: true },
-        ],
-    },
-    {
-        key: "address",
-        fields: [
-            { name: "street", kind: "text", autoComplete: "address-line1", maxLength: 200 },
-            // Dutch postcodes are alphanumeric (1111 HD), so inputMode stays
-            // text — "numeric" would give phones a digits-only keypad.
-            { name: "postcode", kind: "text", autoComplete: "postal-code", maxLength: 16, half: true },
-            { name: "city", kind: "text", autoComplete: "address-level2", maxLength: 100, half: true },
         ],
     },
     {
         key: "dog",
         shownFor: DOG_SERVICES,
         fields: [
-            { name: "dogName", kind: "text", maxLength: 100, half: true },
-            { name: "breed", kind: "text", maxLength: 100, half: true },
-            { name: "age", kind: "text", maxLength: 40 },
-            { name: "sex", kind: "radio", options: ["male", "female"], maxLength: 10 },
-            { name: "neutered", kind: "radio", options: ["yes", "no"], maxLength: 10 },
+            { name: "dogName", kind: "text", maxLength: 100, required: true },
+            // Only neutered dogs can stay over (house rules), so this one
+            // matters before the introduction.
+            {
+                name: "neutered", kind: "radio", options: ["yes", "no"], maxLength: 10,
+                required: true, shownFor: ["opvang"],
+            },
             { name: "dogSummary", kind: "textarea", maxLength: 2000 },
         ],
     },
     {
         key: "casting",
         shownFor: ["casting"],
-        fields: [{ name: "projectSummary", kind: "textarea", maxLength: 2000 }],
+        fields: [{ name: "projectSummary", kind: "textarea", maxLength: 2000, required: true }],
     },
     {
         key: "puppy",
         shownFor: ["puppy"],
-        fields: [{ name: "motivation", kind: "textarea", maxLength: 2000 }],
+        fields: [{ name: "motivation", kind: "textarea", maxLength: 2000, required: true }],
     },
 ];
 
@@ -106,20 +116,54 @@ export const EMPTY_VALUES: Record<FieldName, string> = ALL_FIELDS.reduce(
     {} as Record<FieldName, string>,
 );
 
-/** The sections that apply to a selection, in render order. */
-export function activeSections(services: SignupService[]): SectionSpec[] {
-    return SECTIONS.filter(
-        (section) => !section.shownFor || section.shownFor.some((s) => services.includes(s)),
-    );
+/** Whether a section or field with this `shownFor` applies to the selection. */
+function appliesTo(services: SignupService[], shownFor?: SignupService[]): boolean {
+    return !shownFor || shownFor.some((service) => services.includes(service));
 }
 
 /**
- * Every field the visitor must fill given their selection. The client renders
- * from this and the server validates against it, so neither can forget a field
- * the other knows about.
+ * The sections that apply to a selection, in render order, each with only the
+ * fields that apply.
+ */
+export function activeSections(services: SignupService[]): SectionSpec[] {
+    return SECTIONS
+        .filter((section) => appliesTo(services, section.shownFor))
+        .map((section) => ({
+            ...section,
+            fields: section.fields.filter((field) => appliesTo(services, field.shownFor)),
+        }));
+}
+
+/**
+ * Every field the visitor is asked given their selection; `required` says which
+ * of them must be filled. The client renders from this and the server validates
+ * against it, so neither can forget a field the other knows about.
  */
 export function activeFields(services: SignupService[]): FieldSpec[] {
     return activeSections(services).flatMap((section) => section.fields);
+}
+
+/**
+ * What happens after signing up, per service: keys into `signup.next` in the
+ * message catalogues, in order.
+ *
+ * Someone who picks walking and boarding gets one introduction, not two, so the
+ * boarding list leaves out the step the walking list already has.
+ */
+const NEXT_STEPS: Record<SignupService, readonly string[]> = {
+    uitlaten: ["meet", "trial", "subscription"],
+    opvang: ["meet", "documents", "rules"],
+    casting: ["contact"],
+    puppy: ["list", "reserve", "meet"],
+};
+
+export function nextSteps(services: SignupService[]): { service: SignupService; steps: readonly string[] }[] {
+    return services.map((service) => ({
+        service,
+        steps: service === "opvang" && services.includes("uitlaten")
+            ? NEXT_STEPS.opvang.filter((step) => step !== "meet")
+            : NEXT_STEPS[service],
+    }));
 }
 
 /**

@@ -9,7 +9,7 @@ export async function generateMetadata(
         locale: (await params).locale as Locale,
         key: 'northernInuit',
         path: '/northern-Inuit-dog',
-        image: ogImage('northern-inuit'),
+        image: ogImage('northern-inuit-2027'),
     });
 }
 

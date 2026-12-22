@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 import "../globals.scss";
-import Styles from "./page.module.scss";
+import Styles from "./layout.module.scss";
+import { sora } from "../fonts";
 import GlobalNavbar from "@/layout/desktop-navbar/global-navbar";
 import GlobalFooter from "@/layout/footer/global-footer";
 import MobileNavbar from "@/layout/mobile-navbar/mobile-navbar";
+import { SignupBar } from "@/layout/signup-bar/signup-bar";
 import { routing, type Locale } from "@/i18n/routing";
 import { SITE_URL, alternates, ogImage, ogImages } from "@/i18n/metadata";
 import { JsonLd } from "@/app/shared/json-ld";
 import { localBusiness, website } from "@/app/shared/structured-data";
 
 const GTM_ID = "GTM-N4V9NTB9";
-
-const inter = Inter({ subsets: ["latin"] });
 
 /**
  * Caps how long the CDN may hold a page. Emits `s-maxage=3600`, and paired with
@@ -72,13 +71,13 @@ export async function generateMetadata({
             siteName: "Walkedo",
             locale: locale === "nl" ? "nl_NL" : "en_GB",
             type: "website",
-            images: ogImages(ogImage("home")),
+            images: ogImages(ogImage("home-2027")),
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
-            images: [ogImage("home")],
+            images: [ogImage("home-2027")],
         },
         manifest: "/favicon/site.webmanifest",
         icons: {
@@ -118,8 +117,8 @@ export default async function LocaleLayout({
     setRequestLocale(locale);
 
     return (
-        <html lang={locale}>
-        <body className={inter.className}>
+        <html lang={locale} className={sora.variable}>
+        <body>
         <JsonLd data={localBusiness(locale)} />
         <JsonLd data={website(locale)} />
         <GoogleTagManager gtmId={GTM_ID} />
@@ -130,10 +129,11 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
             <GlobalNavbar className={Styles.desktopNav} />
             <MobileNavbar className={Styles.mobileNav} />
-            <main className={Styles.main}>
+            <main>
                 {children}
             </main>
             <GlobalFooter />
+            <SignupBar />
         </NextIntlClientProvider>
         </body>
         </html>

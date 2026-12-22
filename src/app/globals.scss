@@ -7,27 +7,22 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+html {
+  // iOS otherwise enlarges text in landscape and throws the hero copy off.
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
   background: color(background);
   min-width: 320px;
+  // `clip`, not `hidden`: `hidden` would turn <body> into a scroll container of
+  // its own, and the scroll-linked photo and paw-trail animations would then
+  // follow a box that never scrolls. On <body> it is applied to the viewport, so
+  // `.no-scroll` keeps working too.
+  overflow-x: clip;
 }
 
 main {
   display: flex;
   flex-direction: column;
-}
-
-h1 {
-  font-weight: 400;
-}
-
-h2, h3 ,h4 {
-  font-weight: 500;
 }

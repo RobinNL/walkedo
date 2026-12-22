@@ -1,11 +1,11 @@
 @use "sass:map";
 
-/// Usage color(orange)
+/// Usage radius(round)
 @function radius($radius-key) {
-    @each $radius-symbol, $radius in $radius {
-        @if $radius == $radius-symbol {
-            @return $radius;
-        }
+    // This looped over $radius with a loop variable of the same name and never
+    // compared the key, so every call returned `regular`.
+    @if map.has-key($radius, $radius-key) {
+        @return map.get($radius, $radius-key);
     }
     @return map.get($radius, regular);
 }

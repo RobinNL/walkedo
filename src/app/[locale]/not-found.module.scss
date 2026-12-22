@@ -3,7 +3,7 @@
 @import "styles/functions";
 
 .notHereContainer {
-    top: $global-navbar-height;
+    margin-top: $global-navbar-height;
     padding: spacing(64);
     text-align: center;
     position: relative;
@@ -20,9 +20,7 @@ $ball-target: 48px;
 
 .ball {
     position: absolute;
-    // The footer's dog image (.footerDogImage, top: -200px) reaches up into
-    // the bottom of this container and, coming later in the DOM, paints over
-    // it. Without this the bottom hiding spots are covered and untappable.
+    // Keeps the ball above the text, so that every hiding spot can be tapped.
     z-index: 1;
     transform: translate(-50%, -50%) rotate(-20deg);
     display: grid;

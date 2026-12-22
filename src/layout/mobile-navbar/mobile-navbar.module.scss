@@ -1,21 +1,21 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
-
-$zIndexMobileDropdown: 1;
-$zIndexMobileMainMenu: 2;
-
-$animationMobileDuration: 0.5s;
+@import "styles/mixins";
 
 .navbar {
     width: 100%;
     height: $global-navbar-height;
+    padding: 0 spacing(20);
     position: fixed;
     top: 0;
     z-index: 9999;
     display: flex;
-    background-color: color(primaryTranslucent);
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(50, 68, 59, .94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 }
 
 @media screen and (min-width: $navbar-breakpoint-to-desktop) {
@@ -24,214 +24,225 @@ $animationMobileDuration: 0.5s;
     }
 }
 
-.navbarShadow {
-    filter: saturate(300%) brightness(120%) blur(10px);
-    width: 100%;
-    top: 0;
-    background-color: color(primaryTranslucent);
-    height: $global-navbar-height-shadow;
-    position: fixed;
-    z-index: 9998;
-}
-
-.brandingWrapper {
+.branding {
     display: flex;
-    cursor: pointer;
-    flex-direction: column;
-    margin-left: spacing(12);
-}
-
-.navbarSignupSection {
-    width: 100%;
-    padding: spacing(32);
-    border-bottom: 1px solid color(contrast-100);
-}
-
-.navbarSignupSectionDescription {
-    margin-bottom: spacing(32);
-    margin-top: -16px;
-}
-
-.navbarMobileMenuHeader {
-    text-align:center;
-    margin-top: spacing(32);
-    margin-bottom: spacing(16);
-}
-
-.subBrandingText {
-    margin-right: spacing(12);
-    font-size: font-size(h4);
-    background-image: linear-gradient(color(accent), color(accentDark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.mobileNavbarLink {
-    height: spacing(40);
-    cursor: pointer;
-
-    a {
-        color: color(text);
-        font-weight: 300;
-        font-size: font-size(h4);
-        text-decoration: none;
-    }
-}
-
-.mobileNavbarLinkActive {
-    height: spacing(40);
-    cursor: pointer;
-
-    a {
-        color: color(accent);
-        font-weight: 400;
-        font-size: font-size(h4);
-        text-decoration: none;
-    }
-}
-
-.socialIcon {
-    display: flex;
-    transition: transform 0.3s ease-in-out;
-}
-
-.brandingWrapperOuter {
-    display: flex;
+    flex: none;
     align-items: center;
+    gap: spacing(12);
+
+    &:hover {
+        text-decoration: none;
+    }
 }
 
-.navbarBrandingText {
+.brandingText {
     // next/image renders svgs as an external <img>, so the `currentColor`
     // strokes/fills in the svg can't inherit `color` from here — force
     // white with a filter instead.
     filter: brightness(0) invert(1);
 }
 
-.navbarItemActive {
-    a {
-        color: color(primary);
-    }
-}
-
-.navbarList {
-    width: 100%;
-    max-width: $container-width;
-    margin: 0;
-    padding: 0 0 spacing(20) 0;
-    li {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        list-style-type: none;
-    }
-
-
-}
-
-.navbarListSection {
-    width: 100%;
-    padding: 0 spacing(20);
+.actions {
     display: flex;
+    flex: none;
     align-items: center;
-    justify-content: space-between;
+    gap: spacing(32);
+}
 
-  a {
-    &:hover {
-      text-decoration: none;
+// Doubled class: this has to win from the button's own `display`, whichever of
+// the two stylesheets the browser happens to receive last.
+.navbarSignupBtn.navbarSignupBtn {
+    display: none;
+    min-height: 48px;
+    padding: spacing(8) spacing(24);
+
+    @include tablet-up {
+        display: inline-flex;
     }
-  }
-
 }
 
 /**
-Mobile Menu
+Menu button: the word, and two lines that cross when the menu is open
  */
-.mobileFoldoutMenu {
-    opacity: 0;
+
+.menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color(white);
+    font-family: $font-family;
+    font-size: font-size(p);
+    line-height: 24px;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid color(accent);
+        outline-offset: 4px;
+    }
+}
+
+// The narrowest phones have no room for the word next to the wordmark. The button
+// keeps its name for screen readers through aria-label.
+@media screen and (max-width: 359px) {
+    .menuButtonLabel {
+        display: none;
+    }
+}
+
+.menuIcon {
+    position: relative;
+    flex: none;
+    width: 24px;
+    height: 24px;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 2px;
+        background-color: color(white);
+        border-radius: 2px;
+    }
+
+    &::before {
+        top: 7px;
+    }
+
+    &::after {
+        top: 15px;
+    }
+}
+
+// Each line moves the 4px to the middle and turns.
+.menuIconOpen {
+    &::before {
+        transform: translateY(4px) rotate(45deg) scaleX(.85);
+    }
+
+    &::after {
+        transform: translateY(-4px) rotate(-45deg) scaleX(.85);
+    }
+}
+
+/**
+The menu itself
+ */
+
+.menu {
     position: fixed;
-    transition: all 0.3s ease-in-out;
+    top: $global-navbar-height;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9900;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: color(background);
+    // Scrolls when the links do not fit, as on a phone held sideways.
+    overflow-y: auto;
+    opacity: 0;
+    // Also takes the closed menu's links out of the tab order.
+    visibility: hidden;
     pointer-events: none;
 }
 
-.appearElement {
-    opacity: 0;
-    transition: all 0.2s ease-in-out;
-    transform: translateY(-30px);
-}
-
-.appearFirst {
+.menuOpen {
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.1s;
-}
-
-.appearSecond {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.2s;
-}
-
-.mobileFoldoutMenu.mobileFoldoutMenuOpen {
-    display: flex;
-    opacity: 1;
-    flex-direction: column;
+    visibility: visible;
     pointer-events: auto;
-    align-items: center;
-    top: $global-navbar-height;
-    left: 0;
-    z-index: 9900;
-    background-color: color(primary);
-    // The panel starts below the bar, so it gets the viewport minus that bar
-    // rather than the full height it used to overhang the fold with. Scrolls
-    // when the list of links is taller than a short screen.
-    height: calc(100% - #{$global-navbar-height});
-    overflow-y: auto;
-    width: 100%;
 }
 
-
-
-/**
-Hamburger Lines
- */
-
-.navbarHamburgerLine {
-    width: 40px;
-    height: 1.5px;
-    display: flex;
-    transform: translateX(0px);
-    transition: transform 0.3s ease-in-out;
-    margin-bottom: spacing(8);
-    background-color: color(white);
-    border-radius: radius(round);
+@media screen and (min-width: $navbar-breakpoint-to-desktop) {
+    .menu {
+        display: none;
+    }
 }
 
-.navbarHamburger {
-    appearance: none;
+.menuList {
     margin: 0;
-    padding: 0;
-    border: none;
-    background-color: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: inherit;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
+    padding: spacing(20) spacing(20) spacing(24);
+    list-style: none;
+
+    a {
+        display: block;
+        padding: 14px 0;
+        color: color(text);
+        font-weight: 300;
+        font-size: 26px;
+        line-height: 40px;
+        border-bottom: 1px solid color(primary);
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
 }
 
-.navbarHamburgerLineTop {
-    transform: translateX(-8px);
+// The same pink line the desktop navbar draws under the current page.
+.menuItemActive {
+    a {
+        font-weight: 400;
+    }
+
+    span {
+        padding-bottom: 3px;
+        box-shadow: 0 2px 0 color(accent);
+    }
 }
 
-.navbarHamburgerLineMiddle {
-    transform: translateX(-20px);
+.menuIntro {
+    margin: auto 0 0;
+    padding: 0 spacing(20) spacing(12);
+
+    @include tablet-up {
+        display: none;
+    }
 }
 
-.navbarHamburgerLineBottom {
-    transform: translateX(-32px);
+// On a short phone the links need the room more.
+@media screen and (max-height: 700px) {
+    .menuIntro {
+        display: none;
+    }
 }
 
-/**
-End hamburger lines
- */
+.menuSignupBar {
+    // Stays at the bottom of the screen when the links have to scroll.
+    position: sticky;
+    bottom: 0;
+    @include signup-bar-padding;
+    background-color: color(background);
+
+    @include tablet-up {
+        display: none;
+    }
+}
+
+@include motion {
+    .menu {
+        transition: opacity .3s ease-in-out, visibility .3s;
+    }
+
+    .menuList {
+        transform: translateY(-14px);
+        transition: transform .35s $ease-out;
+    }
+
+    .menuOpen .menuList {
+        transform: none;
+    }
+
+    .menuIcon::before,
+    .menuIcon::after {
+        transition: transform .3s $ease-out;
+    }
+}

@@ -1,6 +1,7 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .blogPostImage {
   width: 100%;
@@ -17,20 +18,27 @@
 .articleContainer {
   max-width: 768px;
   margin:0 auto;
+
+  // Links in the articles come out of markdown and cannot carry a class.
+  p a,
+  li a {
+    text-decoration: underline;
+  }
 }
 
 .articleHeader {
-  color: color(accent);
+  @include page-title(clamp(34px, 4vw, 58px));
+  margin-top: 56px;
 }
 
 .articleDate {
-  margin-top: -12px;
-  margin-bottom: spacing(32);
+  margin-top: spacing(12);
+  margin-bottom: spacing(40);
 }
 
 .articleFooterCard {
   padding: spacing(64) 0;
   text-align: center;
   margin-top: spacing(64);
-  border-top: 1px solid color(contrast-50);
+  border-top: 1px solid $hairline;
 }

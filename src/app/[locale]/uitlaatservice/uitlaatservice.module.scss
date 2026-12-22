@@ -1,170 +1,271 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
-.heroImageInner {
-  object-fit: cover;
-  object-position: 50% 60%;
+.header {
+  // On a phone the size follows the screen: "Hondenuitlaatservice" cannot wrap.
+  @include page-title(max(min(8.2vw, 36px), min(3.6vw, 54px)));
 }
 
-.contentHero {
-  margin-top: spacing(64);
+.sectionHeading {
+  @include section-title;
 }
 
-.stepsCard {
-  width: 100%;
-  position: relative;
-  margin: spacing(12);
-  background-color: color(primary);
+.textLink {
+  @include text-link;
+}
+
+.intro {
+  @include wrap;
+  display: grid;
+  gap: spacing(32) spacing(64);
+  padding-block: 56px spacing(80);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 56px 120px;
+  }
+}
+
+.introText {
+  @include lead;
+}
+
+.benefits {
+  @include wrap;
+  display: grid;
+  gap: 56px spacing(80);
+  align-items: center;
+  padding-bottom: 104px;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding-bottom: 136px;
+  }
+}
+
+.benefitsIntro {
+  margin: spacing(20) 0 28px;
+  max-width: 640px;
+}
+
+.map {
+  padding: clamp(28px, 3.4vw, 48px);
+  background-color: color(accentBackground);
   border-radius: radius(regular);
-  padding: spacing(32);
-}
 
-@media screen and (min-width: 768px) {
-
-  .stepsCard {
-    width: calc(50% - 24px);
+  p {
+    margin: spacing(12) 0 spacing(32);
   }
 
+  img {
+    display: block;
+    width: min(300px, 100%);
+    height: auto;
+    margin: 0 auto;
+  }
 }
 
-.stepsContent {
+.mapHeading {
+  margin: 0;
+  font-size: 24px;
+  line-height: 36px;
+}
+
+.subscription {
+  background-color: color(primary);
+  padding-block: spacing(80);
+
+  @include split-up {
+    padding-block: 104px 88px;
+  }
+}
+
+.subscriptionInner {
+  @include wrap;
+}
+
+.subscriptionText {
+  display: grid;
+  gap: spacing(24) spacing(64);
+  margin-bottom: spacing(64);
+
+  p {
+    margin: 0;
+  }
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.subscriptionActions {
   display: flex;
-  margin: 0 -12px 0 -12px;
   flex-wrap: wrap;
-}
-
-.heroIntroBlock {
-  max-width: 768px;
-  margin: 0 auto;
-  padding-bottom: 64px;
-}
-
-.calendarIcon {
-  color: color(accent);
+  align-items: center;
+  gap: spacing(20) spacing(40);
+  margin-top: 56px;
 }
 
 .calendarLink {
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  color: color(accent);
-  margin: spacing(8) spacing(12);
-}
-
-.header {
-  margin-top: spacing(64);
-  text-align: center;
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.stepHeader {
-  display: flex;
-}
-
-/**
- * benefitsHeading, mapHeading, subscriptionHeading, galleryHeading and
- * stepsHeading were bare, unclassed <h3>s directly under the <h1> above --
- * no <h2> in between. Promoted to <h2> so the outline doesn't skip a level
- * (stepHeader, one level below stepsHeading, correctly stays <h3>). This
- * class pins them at the h3 size, line-height and UA-default margin (1em,
- * resolved against this element's own pinned font-size) they had before, so
- * nothing moves or resizes.
- */
-.sectionHeading {
-  font-size: font-size(h3);
-  line-height: line-height(h3);
-  margin: 1em 0;
-}
-
-.stepCircle {
-  top: spacing(12);
-  left: spacing(12);
-  background: color(accent);
-  width: 40px;
-  height: 40px;
   display: inline-flex;
-  margin-right: spacing(12);
-  border-radius: radius(round);
   align-items: center;
-  justify-content: center;
+  gap: spacing(12);
+  min-height: 44px;
+  @include text-link;
 
-  p {
-    font-size: 20px;
-    color: color(black);
+  svg {
+    flex: none;
+    stroke: color(accent);
   }
-
 }
 
-.heroImage {
-  height: 700px;
-  position: relative;
-  overflow: hidden;
-}
+.gallery {
+  @include wrap;
+  padding-block: 88px;
 
-.contentRow {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-@media screen and (min-width: 768px) {
-
-  .contentRow {
-    flex-direction: row;
+  @include split-up {
+    padding-block: spacing(128);
   }
-
 }
 
-.arnhemMapBlock {
-  background-color: color(accentBackground);
-  padding: spacing(20);
-  border-radius: radius(regular);
-  max-width: 500px;
-}
-
-.contentBlock {
-  max-width: 768px;
-}
-/**
- * Replaces react-grid-gallery, which rendered its <img> tags only after mount.
- * A plain grid of next/image server-renders the markup, so the photographs are
- * in the HTML a crawler sees and are served resized rather than at source size.
- */
 .galleryGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: spacing(8);
-  margin-top: spacing(24);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 46vw;
+  grid-auto-flow: dense;
+  gap: spacing(12);
+  margin-top: spacing(40);
+
+  @include tablet-up {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(220px, 28vw, 410px);
+    grid-auto-flow: row;
+    gap: spacing(24);
+  }
+}
+
+.galleryItemWide {
+  grid-column: 1 / -1;
 }
 
 .galleryItem {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: radius(regular);
+  @include tablet-up {
+    grid-column: span var(--columns);
+  }
 }
 
-.galleryImage {
-  object-fit: cover;
-  object-position: 50% 50%;
+.galleryPhoto {
+  height: 100%;
 }
 
-@media screen and (min-width: 768px) {
+.steps {
+  @include wrap;
+  padding-bottom: 104px;
 
-  .galleryGrid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: spacing(12);
+  @include split-up {
+    padding-bottom: 160px;
+  }
+}
+
+.stepsIntro {
+  margin: spacing(16) 0 56px;
+  max-width: 640px;
+}
+
+.stepsContent {
+  // The paw trail follows the scroll position of this whole list.
+  view-timeline: --trail;
+  display: grid;
+  gap: 48px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  @media screen and (min-width: 1101px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-@media screen and (min-width: 1200px) {
+.stepsCard {
+  padding-right: spacing(24);
 
-  .galleryGrid {
-    grid-template-columns: repeat(5, 1fr);
+  p {
+    margin: spacing(12) 0 0;
+  }
+}
+
+.stepHeader {
+  margin: spacing(24) 0 0;
+  font-size: 22px;
+  line-height: 32px;
+}
+
+.stepTrail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.stepCircle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-weight: font-weight(semibold);
+  font-size: 18px;
+  color: color(black);
+  background-color: color(accent);
+  border-radius: radius(round);
+}
+
+// Left and right paws alternate along the line to the next step.
+.paw {
+  transform: translateY(-7px) rotate(82deg);
+
+  &:nth-child(odd) {
+    transform: translateY(7px) rotate(98deg);
+  }
+}
+
+@keyframes step {
+  from {
+    opacity: .14;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @include motion {
+    .paw {
+      animation: step linear both;
+      animation-timeline: --trail;
+      animation-range: cover calc(8% + var(--i) * 1.15%) cover calc(10% + var(--i) * 1.15%);
+    }
+  }
+}
+
+.stepsFooter {
+  display: grid;
+  gap: 56px spacing(80);
+  align-items: center;
+  margin-top: spacing(64);
+
+  > :first-child {
+    justify-self: start;
   }
 
+  @include split-up {
+    grid-template-columns: auto minmax(0, 680px);
+  }
 }

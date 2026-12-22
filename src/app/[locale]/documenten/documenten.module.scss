@@ -1,6 +1,7 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .docSectionExplain {
     flex: 3;
@@ -12,9 +13,13 @@
 }
 
 .docWrapper {
-  padding-top: $global-navbar-height;
-  max-width: 700px;
+  max-width: 740px;
   margin: 0 auto;
+  padding: calc(#{$global-navbar-height} + 56px) spacing(20) 104px;
+
+  h1 {
+    @include page-title(clamp(40px, 4.6vw, 66px));
+  }
 }
 
 .docList {
@@ -22,17 +27,23 @@
 
   li {
     list-style-type: none;
-    padding: spacing(12);
+    padding: spacing(8) 0;
   }
 
 }
 
 .docDownloadBtn {
-    background-color: color(white);
-    padding: spacing(12);
-    color: color(black);
     display: block;
-    text-align: center;
     width: 100%;
+    padding: spacing(16) spacing(24);
+    color: color(white);
+    background-color: color(primary);
     border-radius: radius(regular);
+    transition: background-color .3s;
+
+    &:hover {
+        color: color(white);
+        text-decoration: none;
+        background-color: color(accentBackground);
+    }
 }

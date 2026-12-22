@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const t = await getTranslations('voorwaarden');
 
     return (
-        <main>
+        <>
             <div className={Styles.docWrapper}>
 
                 <h1 className={Styles.docTitle}>{t('title')}</h1>
@@ -42,6 +42,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             </div>
 
-        </main>
+        </>
     );
 }

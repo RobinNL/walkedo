@@ -1,58 +1,172 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
+
+$columns-breakpoint: 1001px;
+
+.layout {
+  display: grid;
+
+  @media screen and (min-width: $columns-breakpoint) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.photo {
+  position: relative;
+  // Short on a phone, where the form is what people came for.
+  height: 94vw;
+  max-height: 620px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: 38% 12%;
+  }
+
+  // Sized by the window, never by the column: the form grows with every service
+  // that is ticked, and a photo that fills the column would zoom along with it.
+  // It stays in view beside the form instead.
+  @media screen and (min-width: $columns-breakpoint) {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: none;
+
+    img {
+      object-position: 38% 0;
+    }
+  }
+}
+
+.content {
+  padding: spacing(40) clamp(20px, 5.6vw, 80px) 88px;
+
+  @media screen and (min-width: $columns-breakpoint) {
+    padding-top: 156px;
+    padding-bottom: spacing(128);
+  }
+}
 
 .formWrapper {
-  // Wider than the old single-column form: the grouped sections need the room,
-  // and postcode/city sit side by side above the small breakpoint.
   max-width: 720px;
   margin: 0 auto;
-  padding-top: $global-navbar-height * 1.5;
-  padding-bottom: spacing(64);
+
+  @media screen and (min-width: $columns-breakpoint) {
+    margin: 0;
+  }
 }
 
 .formHeader {
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  hyphens: auto;
-  overflow-wrap: break-word;
+  @include page-title(clamp(40px, 4.6vw, 66px));
+}
+
+.formPlaceholder {
+  min-height: 1000px;
 }
 
 .formIntro {
-  margin-bottom: spacing(32);
-}
-
-.formElement {
-  padding-bottom: spacing(32);
+  @include lead;
+  margin: spacing(20) 0 spacing(40);
 }
 
 .formResultErrorWrapper {
-  background-color: color(error);
-  padding: spacing(12);
+  background-color: color(errorDark);
+  padding: spacing(12) spacing(20);
   color: color(white);
   border-radius: radius(regular);
   margin-top: spacing(20);
 
   p {
-    color: color(white);
     margin: 0;
   }
 }
 
 .formSuccess {
+  margin-top: spacing(32);
+  padding: spacing(32);
   background-color: color(primary);
   border: 1px solid color(accent);
   border-radius: radius(regular);
-  padding: spacing(32);
-  margin-bottom: spacing(64);
   outline: 0;
+  // The focus moves here after sending; keep it clear of the fixed navbar.
+  scroll-margin-top: 220px;
 
   h2 {
-    margin-top: 0;
+    margin: 0;
+    line-height: 1.35;
   }
 
   p {
-    margin-bottom: 0;
+    margin: spacing(12) 0 0;
   }
+}
+
+/**
+What happens after sending
+ */
+
+.next {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid $hairline;
+}
+
+.nextHeading {
+  margin: 0;
+  font-size: 24px;
+  line-height: 36px;
+}
+
+.nextService {
+  margin-top: spacing(24);
+
+  h3 {
+    margin: 0 0 spacing(16);
+    font-size: 18px;
+    line-height: 28px;
+    color: color(accent);
+  }
+}
+
+.nextList {
+  display: grid;
+  gap: spacing(20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: spacing(16);
+  }
+
+  h4 {
+    margin: 0;
+    font-size: font-size(p);
+    line-height: 32px;
+    font-weight: font-weight(semibold);
+  }
+
+  p {
+    margin: spacing(4) 0 0;
+  }
+
+  a {
+    @include text-link;
+  }
+}
+
+.nextNumber {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-weight: font-weight(semibold);
+  color: color(black);
+  background-color: color(accent);
+  border-radius: radius(round);
 }

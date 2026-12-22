@@ -2,8 +2,6 @@ import React from "react";
 import Styles from "./form.module.scss";
 
 export interface FormSectionProps {
-    /** Position in the form, shown in the numbered circle. */
-    step: number;
     title: string;
     description?: string;
     children: React.ReactNode;
@@ -14,12 +12,9 @@ export interface FormSectionProps {
  * a styled heading, so assistive technology announces which group a field
  * belongs to when the visitor tabs into it.
  */
-export const WalkedoFormSection = ({ step, title, description, children }: FormSectionProps) => (
+export const WalkedoFormSection = ({ title, description, children }: FormSectionProps) => (
     <fieldset className={Styles.formSection}>
-        <legend className={Styles.formSectionLegend}>
-            <span className={Styles.formSectionStep} aria-hidden={true}>{step}</span>
-            <span className={Styles.formSectionTitle}>{title}</span>
-        </legend>
+        <legend className={Styles.formSectionLegend}>{title}</legend>
         {description ? <p className={Styles.formSectionDescription}>{description}</p> : null}
         <div className={Styles.fieldGrid}>{children}</div>
     </fieldset>

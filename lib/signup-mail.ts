@@ -41,7 +41,6 @@ const COPY: Record<MailLocale, {
         interestedIn: "Interesse in",
         sections: {
             person: "Contactgegevens",
-            address: "Adres",
             dog: "Over de hond",
             casting: "Project",
             puppy: "Motivatie",
@@ -82,7 +81,6 @@ const COPY: Record<MailLocale, {
         interestedIn: "Interested in",
         sections: {
             person: "Contact details",
-            address: "Address",
             dog: "About the dog",
             casting: "Project",
             puppy: "Motivation",
@@ -222,7 +220,7 @@ export async function handleSignup(request: Request): Promise<Response> {
     // The browser blocks an incomplete submit, but it is not the only way to
     // reach this route, so the same rule is applied again here.
     const missing = activeFields(services)
-        .filter((field) => String(body[field.name] ?? "").trim() === "")
+        .filter((field) => field.required && String(body[field.name] ?? "").trim() === "")
         .map((field) => field.name);
 
     if (missing.length > 0) {

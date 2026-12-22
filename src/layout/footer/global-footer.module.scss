@@ -1,144 +1,225 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .footer {
-    margin-top: 200px;
-    padding: spacing(32);
     position: relative;
     background: color(accentBackground);
     color: color(white);
+
+    a:hover {
+        text-underline-offset: 4px;
+    }
+}
+
+/**
+Closing band: the last chance to get in touch, on every page.
+ */
+
+.contactBand {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 900px;
+    overflow: clip;
+    background-color: color(primary);
+
+    @include split-up {
+        align-items: center;
+        min-height: 820px;
+    }
+}
+
+.contactPhoto {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 74%;
+
+    img {
+        object-fit: cover;
+        object-position: 47% 0;
+    }
+
+    @include split-up {
+        height: 100%;
+
+        img {
+            object-position: 50% 12%;
+        }
+    }
+}
+
+.contactShade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, color(primary) 24%, rgba(50, 68, 59, .92) 46%, rgba(50, 68, 59, 0) 72%);
+
+    @include split-up {
+        background:
+            linear-gradient(0deg, color(primary) 0%, rgba(57, 80, 73, .86) 16%, rgba(57, 80, 73, 0) 46%),
+            linear-gradient(270deg, rgba(30, 42, 30, .72) 0%, rgba(30, 42, 30, .5) 34%, rgba(30, 42, 30, 0) 56%);
+    }
+}
+
+.contactInner {
+    @include wrap;
+    position: relative;
+}
+
+.contactContent {
+    padding-bottom: 200px;
+
+    @include split-up {
+        margin-left: 58%;
+        padding-bottom: 170px;
+    }
+}
+
+.contactHeading {
+    @include section-title;
+    font-size: clamp(32px, 3.3vw, 48px);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.contactOptions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: spacing(24);
+    margin-top: spacing(32);
+}
+
+.contactQr {
+    display: block;
+    border-radius: radius(regular);
+}
+
+.contactMail {
+    font-size: 18px;
+    @include text-link;
+}
+
+.contactDogs {
+    position: absolute;
+    right: -34px;
+    bottom: -2px;
+    width: 400px;
+    height: auto;
+    pointer-events: none;
+
+    @include split-up {
+        right: 20px;
+        width: 640px;
+    }
+}
+
+/**
+Details
+ */
+
+.footerWrapper {
+    @include wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+    gap: 48px 40px;
+    padding-top: spacing(64);
+    padding-bottom: spacing(40);
+}
+
+.footerHeading {
+    margin: 0 0 spacing(20);
+    font-size: font-size(h3);
+    line-height: line-height(h3);
+}
+
+.footerSectionSpaced {
+    margin-top: 36px;
 }
 
 .footerCertificateArea {
+    display: grid;
+    gap: spacing(12);
+    max-width: 190px;
+}
+
+// The marks are drawn for a light background.
+.footerCertificate {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: spacing(20);
-
-    > div {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: 1 1 80px;
-        max-width: 160px;
-    }
+    height: 84px;
+    background-color: #e7e8e9;
+    border-radius: radius(regular);
 
     img {
-        width: 100%;
+        width: auto;
         height: auto;
-        object-fit: contain;
+        max-width: 120px;
+        max-height: 64px;
     }
 }
 
-.footerMainSection {
-    width: 100%;
-    text-align: center;
-    margin-bottom: spacing(12);
-    padding-bottom: spacing(32);
-    border-bottom: 1px solid color(background-accent);
-}
-
-.footerContainer {
-    max-width: $container-width;
-    width: 100%;
-}
-
-.footerDogImage {
-    position: absolute;
-    right: -32px;
-    top: -200px;
-}
-
-.footerWrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-}
-
-.footerLabel {
-    font-weight: 700;
-    margin-bottom: -8px;
-}
-
-.footerValue {
-    line-height: 24px;
-    display: block;
-    margin: spacing(12) 0;
-    margin-bottom: spacing(12);
-}
-
-.footerSection {
-    width: 100%;
-    padding: spacing(12);
-}
-
-@media screen and (min-width: 768px) {
-    .footerWrapper {
-        flex-direction: row;
-    }
-
-    .footerCertificateArea {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-    }
-
-    .footerCertificateArea > div {
-        flex: 0 0 auto;
-        width: 200px;
-        max-width: 100%;
-    }
-}
-
-.footerHeader {
-    text-align: center;
+.footerList,
+.linksList,
+.socialMediaList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .footerList {
-    padding-left: 0;
-
-    li {
-        list-style-type: none;
-    }
-
+    display: grid;
+    gap: spacing(16);
 }
 
 .linksList {
-    padding-left: 0;
+    display: grid;
+    gap: spacing(12);
+}
 
-    li {
-        margin-bottom: spacing(12);
-        list-style-type: none;
+.socialMediaList {
+    display: flex;
+    gap: spacing(12);
+
+    a {
+        display: block;
     }
 
+    img {
+        display: block;
+    }
+}
+
+.footerLabel {
+    margin: 0;
+    font-weight: font-weight(semibold);
+}
+
+.footerValue {
+    margin: 0;
+}
+
+.footerPrivacy {
+    margin: 0;
+    font-size: 15px;
+    line-height: 26px;
 }
 
 .languageActive {
-    font-weight: 700;
+    font-weight: font-weight(semibold);
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-
-.socialMediaList {
-    margin: 0;
-    padding-left: 0;
-
-    li {
-        float: left;
-        margin-right: spacing(12);
-        list-style-type: none;
-    }
-
-}
-
-@media screen and (min-width: 768px) {
-
-    .footerDogImage {
-        right: spacing(20);
-    }
-
+.photoCredit {
+    @include wrap;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: spacing(20);
+    padding-bottom: spacing(32);
+    font-size: 14px;
+    line-height: 24px;
+    color: color(contrast-150);
 }

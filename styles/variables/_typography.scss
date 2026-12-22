@@ -1,3 +1,6 @@
+// Published by next/font in src/app/fonts.ts; the rest is only the fallback.
+$font-family: var(--font-sora), "Avenir Next", sans-serif;
+
 $font-sizes: (
     h1: 54px,
     h2: 32px,
@@ -22,6 +25,7 @@ $font-weights: (
     light: 300,
     normal: 400,
     medium: 500,
+    semibold: 600,
     bold: 700,
 );
 

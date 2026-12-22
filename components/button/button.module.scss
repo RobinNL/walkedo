@@ -1,21 +1,49 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .button {
-    padding: spacing(20) spacing(32);
-    outline: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: spacing(12) spacing(32);
     cursor: pointer;
     box-shadow: none;
     border: 0;
-    transition: all 0.2s ease-in-out;
     background: color(white);
-    font-weight: 700;
+    font-family: $font-family;
+    font-size: font-size(p);
+    line-height: line-height(h5);
+    font-weight: font-weight(bold);
+    text-align: center;
     color: color(primary);
     border-radius: radius(round);
 
     &:hover {
-        transform: scale(1.1);
+        color: color(primary);
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid color(accent);
+        outline-offset: 3px;
+    }
+}
+
+@include motion {
+    .button {
+        transition: transform .35s $ease-out;
+
+        &:hover {
+            transform: scale(1.04);
+        }
+    }
+
+    // A wide button grows by the same number of pixels, not the same share.
+    .fullWidthButton:hover {
+        transform: scale(1.015);
     }
 }
 
@@ -23,14 +51,10 @@
     width: 100%;
 }
 
-.disabledButton {
+.disabledButton,
+.disabledButton:hover {
     background: color(contrast-50);
     color: color(contrast-150);
     cursor: not-allowed;
-}
-// The rule above clears the outline, which would otherwise leave keyboard
-// users with no visible focus at all.
-.button:focus-visible {
-    outline: 2px solid color(accent);
-    outline-offset: 3px;
+    transform: none;
 }

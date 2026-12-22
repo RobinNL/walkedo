@@ -4,7 +4,6 @@ import Styles from "./form.module.scss";
 export interface ChoiceOption {
     value: string;
     label: string;
-    description?: string;
 }
 
 export interface ChoiceGroupProps {
@@ -18,17 +17,19 @@ export interface ChoiceGroupProps {
     label?: string;
     error?: string;
     requiredLabel?: string;
+    /** Shown behind the label of a question that may be skipped. */
+    optionalLabel?: string;
 }
 
 /**
  * The service checklist and the dog's yes/no questions.
  *
- * The native input stays in the accessibility tree and keeps its keyboard
- * behaviour — it is only visually replaced by the styled indicator beside it,
- * because a checkbox cannot be given the site's colours directly.
+ * Shown as pills that fill with colour when picked. The native input stays in the
+ * accessibility tree and keeps its keyboard behaviour; it lies invisibly over its
+ * pill, so the whole pill is the target.
  */
 export const WalkedoChoiceGroup = ({
-    name, type, options, selected, onToggle, label, error, requiredLabel,
+    name, type, options, selected, onToggle, label, error, requiredLabel, optionalLabel,
 }: ChoiceGroupProps) => {
     const labelId = `${name}-label`;
     const errorId = `${name}-error`;
@@ -50,6 +51,7 @@ export const WalkedoChoiceGroup = ({
                             <span className={Styles.visuallyHidden}>{` ${requiredLabel}`}</span>
                         </span>
                     ) : null}
+                    {optionalLabel ? <span className={Styles.formOptional}>{` (${optionalLabel})`}</span> : null}
                 </span>
             ) : null}
 
@@ -65,16 +67,7 @@ export const WalkedoChoiceGroup = ({
                             checked={selected.includes(option.value)}
                             onChange={() => onToggle(option.value)}
                         />
-                        <span
-                            className={`${Styles.choiceIndicator} ${type === "radio" ? Styles.choiceIndicatorRound : ""}`}
-                            aria-hidden={true}
-                        />
-                        <span className={Styles.choiceText}>
-                            <span className={Styles.choiceLabel}>{option.label}</span>
-                            {option.description
-                                ? <span className={Styles.choiceDescription}>{option.description}</span>
-                                : null}
-                        </span>
+                        {option.label}
                     </label>
                 ))}
             </div>

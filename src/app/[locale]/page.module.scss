@@ -1,333 +1,607 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
-.heroImageInner {
-  object-fit: cover;
-  object-position: 0% 0%;
-}
+/**
+Hero: a portrait of Koda under the logo that was drawn from it.
 
-.indexHeader {
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-align: center;
-  hyphens: auto;
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
+The stage holds the photo and the logo at one fixed ratio, so the logo stays on
+his face at every width; the hero crops the stage.
+ */
 
-.heroImage {
-  width: 100%;
-  // taller crop on mobile so the subject stays visible in a narrow viewport
-  aspect-ratio: 1 / 0.7625;
-  // the navbar is fixed, so offset the hero to keep the top of the video clear of it
-  margin: $global-navbar-height auto 0;
+.hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  height: 812px;
+  overflow: clip;
+
+  @include tablet-up {
+    height: 840px;
+  }
 }
 
-@media screen and (min-width: 768px) {
-    .heroImage {
-      aspect-ratio: 16 / 9;
-      margin-top: 0;
-      padding-top: 0;
-    }
+.heroStage {
+  position: absolute;
+  // Up a little under the low phone navbar, clear of the title below.
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%, 440px);
+  aspect-ratio: 1080 / 1994;
+
+  @include tablet-up {
+    top: 0;
+    left: 36%;
+    transform: translateX(-36%);
+    width: max(100%, 1511px);
+    aspect-ratio: 2200 / 1253;
+  }
 }
 
-.heroImageMobile {
-  height: 540px;
-  position: relative;
-  background-color: #15201a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.indexTextWrap {
-  margin: 0 auto;
-  columns: 3;
-}
-
-.heroVideo {
-  position: relative;
+.heroPhoto {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.serviceHeader {
-  color: color(accent);
-}
-
-.heroSignupBtn {
+.heroLogo {
   position: absolute;
-  align-items: center;
-  width: 100%;
-  margin-top: -360px;
-  justify-content: center;
-  display: flex;
-}
+  left: 18.94%;
+  top: 17.33%;
+  width: 62.73%;
 
-@media screen and (min-width: 997px) {
-  .heroSignupBtn {
-    margin-top: -460px;
+  @include tablet-up {
+    left: 24.18%;
+    top: 18.18%;
+    width: 24.38%;
   }
 }
 
-.heroSignupInner {
+.heroMist {
+  position: absolute;
+  left: -20%;
+  bottom: -4%;
+  width: 140%;
+  height: 52%;
+  background:
+    radial-gradient(closest-side at 30% 66%, rgba(231, 232, 233, .5), rgba(231, 232, 233, 0)),
+    radial-gradient(closest-side at 74% 58%, rgba(231, 232, 233, .34), rgba(231, 232, 233, 0));
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0 0 -2px;
+  background: linear-gradient(0deg, color(background) 1%, rgba(50, 68, 59, .9) 32%, rgba(50, 68, 59, 0) 62%);
+  pointer-events: none;
+
+  @include tablet-up {
+    background:
+      linear-gradient(270deg, rgba(50, 68, 59, .86) 0%, rgba(50, 68, 59, .68) 34%, rgba(50, 68, 59, 0) 58%),
+      linear-gradient(0deg, color(background) 1%, rgba(50, 68, 59, 0) 32%);
+  }
+}
+
+.heroText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  // Clears the sign-up bar, which covers the lowest 84px of a phone screen.
+  bottom: 96px;
+  padding-inline: 20px;
+
+  @include tablet-up {
+    left: 56%;
+    right: auto;
+    top: 300px;
+    bottom: auto;
+    width: min(540px, 40%);
+    padding-inline: 0;
+  }
+}
+
+.heroTitle {
+  margin: 0;
+  font-weight: font-weight(light);
+  font-size: clamp(42px, 4.9vw, 72px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.heroDescription {
+  margin: spacing(24) 0 0;
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 31px;
+  text-wrap: pretty;
+}
+
+// Phones have this button in the bar at the bottom of the screen already.
+.heroSignup.heroSignup {
   display: none;
-  width: 500px;
-  flex-direction: column;
-}
-
-.heroSignupTitle {
-  // This is marketing copy, not a heading -- it's a <p> now, not an <h2>.
-  // These three lines pin it at exactly what the h2 tag/weight/size rules in
-  // styles/global/_fonts.scss produced, including the UA-default h2 margin
-  // (0.83em), which now resolves against this element's own pinned
-  // font-size instead of disappearing. Appearance is unchanged.
-  font-size: font-size(h2);
-  line-height: line-height(h2);
-  font-weight: font-weight(bold);
-  margin: 0.83em 0;
-  text-align: center;
-  text-shadow: 2px 2px 10px color(black);
-}
-
-.heroSignupDescription {
-  text-shadow: 2px 2px 10px color(black);
-}
-
-.heroSignupInnerBtn {
-  align-items: center;
-  display: flex;
   margin-top: spacing(32);
-  justify-content: center;
-  width: 100%;
+
+  @include tablet-up {
+    display: inline-flex;
+  }
 }
 
-.heroSignupIconIcon {
-  animation: pulsingChevron 2s normal infinite;
+.heroScroll {
+  display: none;
+  margin-top: 28px;
+  padding: 10px 10px 10px 0;
+
+  @include tablet-up {
+    display: table;
+  }
 }
 
-.heroSignupIconIconBottom {
-  margin-top: -12px;
+@keyframes mist {
+  from {
+    transform: translateX(-7%);
+  }
+  to {
+    transform: translateX(7%);
+  }
 }
 
-@keyframes pulsingChevron {
-  0% {
-    opacity: 0.1;
+@keyframes cue {
+  0%, 100% {
     transform: translateY(0);
+    opacity: .45;
   }
-  100% {
+  50% {
+    transform: translateY(8px);
     opacity: 1;
-    transform: translateY(20px);
   }
 }
 
-.heroSignupIconWrapper {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-}
-
-.serviceSection {
-  border-top: 3px solid color(contrast-50);
-  padding-top: spacing(64);
-  margin: 0 auto;
-  margin-top: spacing(64);
-}
-
-.serviceTextSection {
-  margin: 0 auto;
-  align-items: center;
-  display: flex;
-  justify-content: center;
-}
-
-.serviceSectionImageRow {
-  height: 600px;
-  display: flex;
-  flex-direction: column;
-  //margin-bottom: 128px;
-  width: 100%;
-  position: relative;
-}
-
-.northernInuitDogImage {
-  display: flex;
-  position: relative;
-  aspect-ratio: 3840 / 2976;
-  margin: 0 auto;
-}
-
-.castingImageBackdrop {
-  background-color: black;
-}
-
-.serviceSectionImage {
-  width: 100%;
-  display: flex;
-  position: relative;
-  height: 600px;
-}
-
-.expoLink {
-  float: right;
-  margin-right: 12px;
-  font-style: italic;
-  font-size: 12px;
-
-  a {
-    font-style: italic;
-    font-size: 12px;
-  }
-}
-
-@media screen and (min-width: 768px) {
-
-  .serviceSectionImage {
-    width: 33.3%;
+@include motion {
+  .heroMist {
+    animation: mist 28s ease-in-out infinite alternate;
   }
 
-  .serviceSectionImageRow {
-    flex-direction: row;
+  .heroScroll {
+    animation: cue 3.2s ease-in-out infinite;
   }
-
-}
-
-.serviceTextBlock {
-  margin-bottom: spacing(32);
-}
-
-.indexServiceBlockWrapper {
-  display: flex;
-}
-
-.indexServiceBlockImage {
-  padding: 0 spacing(32);
-  position: relative;
-}
-
-.indexServiceDescription {
-  max-width: 768px;
-  margin-bottom: spacing(64);
-}
-
-
-.learnMoreLink {
-  color: color(white);
-  margin-top: spacing(32);
-  position: relative;
-  display: block;
-  text-align: center;
-  background-color: color(contrast-50);
-  padding: spacing(12) spacing(20);
-  border-radius: radius(regular);
-
-  &:hover {
-    text-decoration: none;
-
-    .learnMoreLinkIcon {
-      transform: translateX(4px);
-    }
-
-    .learnMoreLinkText {
-      transform: translateX(-4px);
-    }
-
-  }
-}
-
-.learnMoreLinkText {
-  transition: all 0.3s ease-in-out;
-  position: relative;
-}
-
-.learnMoreLinkIcon {
-  fill: color(white);
-  transition: all 0.3s ease-in-out;
-  justify-content: center;
-  margin-left: spacing(16);
-  position: absolute;
-  margin-top: spacing(4);
-}
-
-.indexImageVerticalSlideshow {
-  height: 1200px;
-  margin: spacing(20);
-  width: 70%;
-  background-color: black;
-}
-
-.indexDescriptionWrapper {
-  // Intro copy, not a heading -- it's a <p> now, not an <h3>. Pins the h3
-  // size/line-height/weight that styles/global/_fonts.scss used to supply by
-  // tag; margin was already explicit above, so it needed no change.
-  font-size: font-size(h3);
-  line-height: line-height(h3);
-  font-weight: font-weight(bold);
-  display: flex;
-  max-width: 768px;
-  margin: 0 auto;
-  flex-direction: row;
-
-  div {
-    width: 50%;
-  }
-}
-
-.pageContainer {
-  padding: spacing(12);
-}
-
-.container {
-  max-width: $container-width;
-  margin: 0 auto;
-}
-
-.halfImage {
-  width: 50vw;
-  height: 400px;
-}
-
-@media screen and (min-width: 768px) {
-  .heroSignupInner {
-    display: flex;
-  }
-
-  .pageContainer {
-    padding: spacing(32);
-  }
-
 }
 
 /**
-NAVIGATION
+Shared by the service sections
  */
 
-.desktopNav {
+.serviceTitle,
+.featureTitle {
+  margin: 0;
+  color: color(accent);
+  font-size: clamp(32px, 3.3vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+.featureTitle {
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+.serviceSubtitle {
+  margin: spacing(16) 0 0;
+  font-size: 22px;
+  line-height: 33px;
+  text-wrap: balance;
+}
+
+.serviceBody {
+  margin: spacing(24) 0 0;
+}
+
+.serviceLinks {
+  display: grid;
+  gap: spacing(12);
+  margin-top: spacing(32);
+}
+
+/**
+Introduction
+ */
+
+.intro {
+  display: grid;
+  align-items: center;
+  row-gap: 44px;
+  padding-block: spacing(32) 88px;
+  // The navbar is fixed, so an anchor jump has to stop short of the top.
+  scroll-margin-top: $global-navbar-height;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    padding-block: spacing(64) 104px;
+  }
+}
+
+.introText {
+  padding-inline: $container-horizontal-spacing;
+
+  @include split-up {
+    // Lines the text up with the page column while the photo runs to the edge.
+    padding-left: max(#{$container-horizontal-spacing}, calc((100vw - #{$container-width}) / 2 + 64px));
+    padding-right: spacing(24);
+  }
+}
+
+.introTitle {
+  @include page-title(clamp(38px, 4.2vw, 60px));
+}
+
+.introBody {
+  margin: 28px 0 0;
+  max-width: 500px;
+  font-size: 20px;
+  line-height: 34px;
+  text-wrap: pretty;
+}
+
+.introPhoto {
+  aspect-ratio: 1800 / 1186;
+}
+
+/**
+Reviews
+ */
+
+.reviews {
+  @include wrap;
+  display: grid;
+  gap: spacing(40) spacing(64);
+  align-items: center;
+  padding-bottom: 104px;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-bottom: spacing(128);
+  }
+}
+
+.reviewsPhoto {
+  aspect-ratio: 1 / 1;
+
+  @include split-up {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.reviewsTitle {
+  @include section-title;
+  margin-bottom: spacing(32);
+  color: color(accent);
+}
+
+/**
+Walking service
+ */
+
+.walking {
+  padding-bottom: 112px;
+}
+
+.walkingPhoto {
+  height: clamp(320px, 52vw, 860px);
+
+  @include split-up {
+    margin-right: max(13vw, calc((100vw - #{$container-width}) / 2 + 64px));
+  }
+}
+
+.walkingRow {
+  @include wrap;
+  display: grid;
+  gap: spacing(40) spacing(32);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  }
+}
+
+.walkingPair {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: spacing(24);
+  align-items: start;
+  order: 1;
+
+  @include split-up {
+    order: 0;
+    padding-top: spacing(24);
+  }
+}
+
+.walkingPairPhoto {
+  height: clamp(220px, 24vw, 344px);
+}
+
+.walkingPanel {
+  position: relative;
+  padding-top: 36px;
+
+  @include split-up {
+    // Slides up over the corner of the large photo.
+    margin-top: -240px;
+    padding: 56px 0 0 56px;
+    background-color: color(background);
+  }
+}
+
+/**
+Boarding
+ */
+
+.boarding {
+  padding-bottom: 112px;
+}
+
+.waterBand {
+  position: relative;
+  overflow: clip;
+
+  @media screen and (min-width: 1180px) {
+    min-height: 900px;
+  }
+}
+
+.waterStage {
+  position: relative;
+  left: -35%;
+  width: 150%;
+  aspect-ratio: 2000 / 1233;
+
+  @media screen and (min-width: 1180px) {
+    position: absolute;
+    top: 0;
+    left: 30%;
+    transform: translateX(-30%);
+    width: max(100%, 1525px);
+  }
+}
+
+.waterPhoto {
+  height: 100%;
+}
+
+.waterShade {
   display: none;
+
+  @media screen and (min-width: 1180px) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 16, 8, .78) 0%, rgba(20, 16, 8, .55) 30%, rgba(20, 16, 8, 0) 52%);
+  }
 }
 
-.mobileNav {
-  display: flex;
-}
+.waterText {
+  @include wrap;
+  position: relative;
+  padding-top: spacing(40);
 
-// Navbar control
-@media screen and (min-width: $navbar-breakpoint-to-desktop) {
-
-  .desktopNav {
+  @media screen and (min-width: 1180px) {
+    position: absolute;
+    inset: 0;
     display: flex;
+    align-items: flex-end;
+    padding-top: 0;
+    padding-bottom: spacing(64);
+  }
+}
+
+.waterTextInner {
+  max-width: 680px;
+
+  @media screen and (min-width: 1180px) {
+    max-width: 432px;
+  }
+}
+
+// Rings that spread from where his nose touches the water.
+.ripples {
+  display: none;
+  position: absolute;
+  left: 41%;
+  top: 55.8%;
+  width: 25%;
+  aspect-ratio: 4.8;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid rgba(255, 240, 214, .6);
+    border-radius: 50%;
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(.03);
+    opacity: 0;
+  }
+  10% {
+    opacity: .75;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@include motion {
+  .ripples {
+    display: block;
+
+    i {
+      animation: ripple 7.5s cubic-bezier(.15, .55, .35, 1) infinite;
+    }
+
+    i:nth-child(2) {
+      animation-delay: 2.5s;
+    }
+
+    i:nth-child(3) {
+      animation-delay: 5s;
+    }
+  }
+}
+
+.boardingPhotos {
+  @include wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(24);
+  padding-top: spacing(24);
+
+  > :first-child {
+    grid-column: 1 / -1;
   }
 
-  .mobileNav {
-    display: none;
+  @include tablet-up {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+
+    > :first-child {
+      grid-column: auto;
+    }
+  }
+}
+
+.boardingPhoto {
+  height: clamp(230px, 30vw, 440px);
+}
+
+/**
+Northern Inuit kennel
+ */
+
+.kennel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  background-color: #14120a;
+
+  @include split-up {
+    min-height: clamp(880px, 52vw, 1080px);
+  }
+}
+
+.kennelPhoto.kennelPhoto {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 112vw;
+
+  @include split-up {
+    height: 100%;
+  }
+}
+
+.kennelShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(16, 14, 6, .94) 0%, rgba(16, 14, 6, .8) 28%, rgba(16, 14, 6, 0) 58%);
+}
+
+.kennelText {
+  @include wrap;
+  position: relative;
+  display: grid;
+  gap: spacing(24) spacing(80);
+  align-items: end;
+  padding-top: 92vw;
+  padding-bottom: spacing(64);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    padding-top: 0;
+  }
+}
+
+.kennelBody {
+  margin: 0;
+}
+
+/**
+Casting
+ */
+
+.casting {
+  background-color: color(black);
+  padding-bottom: 72px;
+}
+
+.castingRow {
+  display: grid;
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.castingStudio.castingStudio {
+  height: 112vw;
+  background-color: color(black);
+  // The studio backdrop is not quite black, so its edges fade out.
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 78%, transparent), linear-gradient(0deg, transparent, #000 10%);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 78%, transparent), linear-gradient(0deg, transparent, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+
+  @include split-up {
+    height: 760px;
+  }
+}
+
+.castingText {
+  max-width: 648px;
+  padding: spacing(40) $container-horizontal-spacing;
+}
+
+.castingPhotos {
+  @include wrap;
+  display: grid;
+  gap: spacing(24);
+  padding-top: spacing(24);
+
+  @media screen and (min-width: 641px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  }
+}
+
+.castingPhotoTall {
+  height: clamp(420px, 40vw, 620px);
+}
+
+.castingPhotoWide {
+  height: clamp(280px, 40vw, 620px);
+}
+
+.castingExpo {
+  margin: 0;
+
+  figcaption {
+    margin-top: spacing(12);
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  a {
+    font-size: inherit;
+    @include text-link;
   }
 }

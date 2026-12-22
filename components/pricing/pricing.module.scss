@@ -1,26 +1,27 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .serviceToggle {
   display: flex;
-  margin: 0 auto spacing(8) auto;
+  width: min(440px, 100%);
   padding: spacing(4);
-  width: 100%;
   border: 1px solid color(accent);
   border-radius: radius(round);
-  background-color: color(contrast-50);
 }
 
 .serviceOption {
   flex: 1;
+  min-height: 52px;
   padding: spacing(12) spacing(16);
   border: 0;
   border-radius: radius(round);
   background-color: transparent;
   color: color(text);
-  font-family: sora, sans-serif;
+  font-family: $font-family;
   cursor: pointer;
+  transition: background-color .35s, color .35s;
 
   &:focus-visible {
     outline: 2px solid color(accent);
@@ -34,87 +35,64 @@
 }
 
 .subscriptionIntro {
-  margin: 0;
-  text-align: center;
+  margin: spacing(20) 0 spacing(40);
 }
 
 .subscriptionRow {
-  display: flex;
-  flex-direction: column;
-  outline: 0;
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px color(accent);
-    border-radius: radius(regular);
-  }
+  display: grid;
 }
 
+/** One frequency: a row on a phone, a column with a hairline from there up. */
 .subscriptionBlock {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: spacing(8);
-  padding: spacing(16) spacing(12);
-  margin-top: spacing(20);
-  background-color: color(contrast-50);
-  text-align: center;
-  min-height: 140px;
-  width: 100%;
-  border-radius: radius(regular);
-  border: 1px solid color(accent);
+  justify-content: space-between;
+  gap: spacing(16);
+  padding: 18px 0;
+  border-top: 1px solid $hairline;
 }
 
 /** What the subscription buys: the visits per week. */
 .frequency {
   margin: 0;
-  font-size: font-size(h5);
-  line-height: line-height(h5);
+  font-size: font-size(p);
+  line-height: 24px;
 }
 
 /** What it costs, with the billing period tied to the amount. */
 .amount {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin: 0;
-  font-size: font-size(h2);
-  line-height: line-height(h4);
-  font-weight: font-weight(bold);
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.2;
+  font-weight: font-weight(light);
+  letter-spacing: -.02em;
+  text-align: right;
 }
 
 .period {
-  font-size: font-size(h6);
-  line-height: line-height(h6);
+  display: block;
+  margin-top: spacing(4);
+  font-size: 14px;
+  line-height: 22px;
   font-weight: font-weight(normal);
-  color: color(contrast-150);
+  letter-spacing: 0;
 }
 
 @media screen and (min-width: 768px) {
-
-  .serviceToggle {
-    width: fit-content;
-  }
-
-  .serviceOption {
-    min-width: 200px;
-  }
-
-  .subscriptionIntro {
-    margin-bottom: spacing(8);
-  }
-
   .subscriptionRow {
-    justify-content: space-between;
-    margin-left: -12px;
-    margin-right: -12px;
-    flex-direction: row;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    row-gap: spacing(32);
   }
 
   .subscriptionBlock {
-    padding: spacing(16) spacing(12);
-    margin: spacing(12);
-    min-height: 160px;
+    display: block;
+    padding: spacing(4) spacing(12) spacing(8) spacing(20);
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, .35);
   }
 
+  .amount {
+    margin-top: 28px;
+    text-align: left;
+  }
 }

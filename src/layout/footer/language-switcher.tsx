@@ -42,8 +42,8 @@ export const LanguageSwitcher = () => {
     const pathname = usePathname();
 
     return (
-        <div className={Styles.footerSection}>
-            <h3>{t('language')}</h3>
+        <div className={Styles.footerSectionSpaced}>
+            <h3 className={Styles.footerHeading}>{t('language')}</h3>
             <ul className={Styles.linksList}>
                 {locales.map((locale) => {
                     const isActive = locale === active;

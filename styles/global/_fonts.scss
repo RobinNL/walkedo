@@ -1,40 +1,24 @@
 /**
 FONTS for use on the site
+
+Sora is loaded through next/font in src/app/fonts.ts, which publishes it as the
+--font-sora variable on <html>. $font-family (styles/variables/_typography.scss)
+is the only place that variable is read.
  */
-
-@font-face {
-  font-family: 'sora';
-  font-style: normal;
-  font-weight: 400;
-  src: url(../../public/fonts/sora/sora-regular.ttf) format('ttf');
-}
-
-@font-face {
-  font-family: 'sora';
-  font-weight: 700;
-  src: url(../../public/fonts/sora/sora-bold.ttf) format('ttf');
-}
-
-@font-face {
-  font-family: 'sora';
-  font-weight: 200;
-  src: url(../../public/fonts/sora/sora-extralight.ttf) format('ttf');
-}
-
 
 /**
 Declarations
  */
 
-h1, h2, h3 {
-  font-family: sora, sans-serif;
-  font-weight: 700;
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family;
+  font-weight: 400;
   color: color(text);
   font-style: normal;
 }
 
-p, a, li, ul, code, h4, h5, h6, span, table {
-  font-family: sora, sans-serif;
+p, a, li, ul, code, table {
+  font-family: $font-family;
   font-weight: 400;
   color: color(text);
   font-style: normal;
@@ -70,9 +54,13 @@ h6 {
   line-height: line-height(h6);
 }
 
-p, li, ul, a, span, table, tr, td {
+p, li, ul, a, table, tr, td {
   font-size: font-size(p);
   line-height: line-height(p);
+}
+
+strong, b {
+  font-weight: font-weight(semibold);
 }
 
 a {
@@ -82,4 +70,16 @@ a {
     text-decoration : underline;
   }
 
+  &:focus-visible {
+    outline: 2px solid color(accent);
+    outline-offset: 4px;
+  }
+
+}
+
+// Running text that contains a link: the link has to be recognisable without
+// hovering, which on this palette (white on white) means an underline.
+p a, li a, td a {
+  text-underline-offset: 5px;
+  text-decoration-color: color(accent);
 }

@@ -1,119 +1,76 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
+@import "styles/pages/stay";
 
-.heroImageInner {
-  object-fit: cover;
-  object-position: 0% 50%;
+.hero {
+  --hero-height-small: 560px;
+  --hero-height: 860px;
+  --hero-fade: 24%;
 }
 
-.subheader {
-  text-align: center;
-}
+.ratesRow {
+  display: grid;
+  gap: spacing(40) 96px;
+  align-items: end;
 
-.rulesLink {
-  color: color(accent);
-}
-
-.crossLink {
-  margin-top: spacing(16);
-}
-
-.priceNote {
-  margin-top: spacing(16);
-}
-
-@media screen and (max-width: 560px) {
-
-  .tablePricingRow {
-    overflow-y: scroll;
-    margin-left: spacing(20) * -1;
-    margin-right: spacing(20) * -1;
-  }
-
-}
-
-.opvangDisclaimer {
-  padding: spacing(12) spacing(32);
-  max-width: 768px;
-  margin: 0 auto;
-  background-color: color(accent);
-  border-radius: radius(regular);
-  margin-top :spacing(64);
-
-  h3 {
-    margin-top: spacing(8);
-  }
-
-  h2, h3, h4, h5, h6, p {
-    color: color(black);
+  @include split-up {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
 
-.contentHero {
-  margin-top: spacing(64);
-}
+.ratesTable {
+  margin: spacing(24) 0 0;
+  border: 0;
 
-.heroIntroBlock {
-  max-width: 768px;
-  margin: 0 auto;
-  padding-bottom: 64px;
-}
-
-.header {
-  margin-top: spacing(64);
-  text-align: center;
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  hyphens: auto;
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
-.stepHeader {
-  display: flex;
-}
-
-.heroImage {
-  height: 700px;
-  position: relative;
-  overflow: hidden;
-}
-
-.contentRow {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.opvangHondImage {
-  width: 100%;
-  height: 500px;
-  position: relative;
-}
-
-@media screen and (min-width: 995px) {
-  .contentRow {
-    flex-direction: row;
+  thead {
+    background: none;
   }
 
-  .opvangHondImage {
-    height: 600px;
+  th,
+  td {
+    padding: 22px spacing(16) 22px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+    text-align: left;
+    font-weight: 400;
+    color: color(text);
   }
 
+  th {
+    font-size: font-size(p);
+    line-height: 24px;
+  }
+
+  td {
+    font-weight: font-weight(light);
+    font-size: clamp(24px, 2.5vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
 }
 
-.opvangHondImageInner {
-  object-fit: cover;
+// Three columns of prices on the narrowest phones.
+@media screen and (max-width: 374px) {
+  .ratesTable {
+    th,
+    td {
+      padding-right: spacing(8);
+    }
+
+    th {
+      font-size: 14px;
+    }
+  }
 }
 
-.contentBlock {
-  max-width: 768px;
+.ratesText {
+  p {
+    margin: 0 0 spacing(20);
+  }
 }
+
 .signupCta {
-  display: block;
-  max-width: 480px;
-  margin: spacing(32) auto 0 auto;
+  margin-top: spacing(16);
 }

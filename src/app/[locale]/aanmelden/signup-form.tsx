@@ -3,6 +3,7 @@
 import Styles from "./aanmelden.module.scss";
 import React, { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import NextSteps from "./next-steps";
 import { WalkedoButton } from "../../../../components/button/button";
 import { WalkedoFormSection } from "../../../../components/form/form-section";
 import { WalkedoTextField } from "../../../../components/form/text-field";
@@ -36,13 +37,30 @@ function validate(services: SignupService[], values: Record<FieldName, string>):
 
     for (const field of activeFields(services)) {
         if (values[field.name].trim() === "") {
-            errors[field.name] = "required";
+            if (field.required) errors[field.name] = "required";
         } else if (field.kind === "email" && !isValidEmail(values[field.name].trim())) {
             errors[field.name] = "invalidEmail";
         }
     }
 
     return errors;
+}
+
+/**
+ * Two half-width fields share a row. Which fields are asked depends on the
+ * chosen services, so a field can lose its partner; it then takes the full row
+ * instead of leaving a gap.
+ */
+function withPairs(fields: FieldSpec[]): FieldSpec[] {
+    const result: FieldSpec[] = [];
+    for (let i = 0; i < fields.length; i++) {
+        if (fields[i].half && fields[i + 1]?.half) {
+            result.push(fields[i], fields[++i]);
+        } else {
+            result.push({ ...fields[i], half: false });
+        }
+    }
+    return result;
 }
 
 export default function SignupForm({ initialServices }: { initialServices: SignupService[] }) {
@@ -147,10 +165,14 @@ export default function SignupForm({ initialServices }: { initialServices: Signu
 
     if (status === 'success') {
         return (
-            <div className={Styles.formSuccess} role={'status'} tabIndex={-1} ref={successRef}>
-                <h2>{t('success.title')}</h2>
-                <p>{t('success.body')}</p>
-            </div>
+            <>
+                <div className={Styles.formSuccess} role={'status'} tabIndex={-1} ref={successRef}>
+                    <h2>{t('success.title')}</h2>
+                    <p>{t('success.body')}</p>
+                </div>
+                {/* For casting the next step is exactly the sentence above. */}
+                <NextSteps services={services.filter((service) => service !== 'casting')}/>
+            </>
         );
     }
 
@@ -164,7 +186,8 @@ export default function SignupForm({ initialServices }: { initialServices: Signu
                     name={field.name}
                     type={'radio'}
                     label={t(`fields.${field.name}.label`)}
-                    requiredLabel={t('required')}
+                    requiredLabel={field.required ? t('required') : undefined}
+                    optionalLabel={field.required ? undefined : t('optional')}
                     options={field.options.map((option) => ({
                         value: option,
                         label: t(`options.${field.name}.${option}`),
@@ -181,7 +204,8 @@ export default function SignupForm({ initialServices }: { initialServices: Signu
                 key={field.name}
                 id={field.name}
                 label={t(`fields.${field.name}.label`)}
-                requiredLabel={t('required')}
+                requiredLabel={field.required ? t('required') : undefined}
+                optionalLabel={field.required ? undefined : t('optional')}
                 placeholder={t(`fields.${field.name}.placeholder`)}
                 value={values[field.name]}
                 onChange={setField(field.name)}
@@ -199,58 +223,58 @@ export default function SignupForm({ initialServices }: { initialServices: Signu
     const invalidCount = Object.keys(errors).length;
 
     return (
-        <form name={'aanmelden'} onSubmit={submitForm} className={Styles.formElement} noValidate={true}>
+        <>
+            <p className={Styles.formIntro}>{t('intro')}</p>
+            <form name={'aanmelden'} onSubmit={submitForm} className={Styles.formElement} noValidate={true}>
 
-            <WalkedoFormSection
-                step={1}
-                title={t('sections.services.title')}
-                description={t('sections.services.description')}
-            >
-                <WalkedoChoiceGroup
-                    name={'services'}
-                    type={'checkbox'}
-                    options={SIGNUP_SERVICES.map((service) => ({
-                        value: service,
-                        label: t(`services.${service}.label`),
-                        description: t(`services.${service}.description`),
-                    }))}
-                    selected={services}
-                    onToggle={toggleService}
-                    error={errorMessage(errors.services)}
-                />
-            </WalkedoFormSection>
-
-            {sections.map((section, index) => (
                 <WalkedoFormSection
-                    key={section.key}
-                    step={index + 2}
-                    title={t(`sections.${section.key}.title`)}
-                    description={section.key === 'dog' ? t('sections.dog.description') : undefined}
+                    title={t('sections.services.title')}
+                    description={t('sections.services.description')}
                 >
-                    {section.fields.map(renderField)}
+                    <WalkedoChoiceGroup
+                        name={'services'}
+                        type={'checkbox'}
+                        options={SIGNUP_SERVICES.map((service) => ({
+                            value: service,
+                            label: t(`services.${service}.label`),
+                        }))}
+                        selected={services}
+                        onToggle={toggleService}
+                        error={errorMessage(errors.services)}
+                    />
                 </WalkedoFormSection>
-            ))}
 
-            <div aria-hidden={true} style={{ position: 'absolute', left: '-9999px' }}>
-                <label htmlFor={'website'}>Website</label>
-                <input id={'website'} name={'website'} type={'text'} tabIndex={-1} autoComplete={'off'}
-                       value={website} onInput={(e) => setWebsite((e.target as HTMLInputElement).value)}/>
-            </div>
+                {sections.map((section) => (
+                    <WalkedoFormSection
+                        key={section.key}
+                        title={t(`sections.${section.key}.title`)}
+                    >
+                        {withPairs(section.fields).map(renderField)}
+                    </WalkedoFormSection>
+                ))}
 
-            <WalkedoButton disabled={status === 'loading'} label={t('submit')} type={'submit'} fullWidth={true}/>
-
-            {submitted && invalidCount > 0 ? (
-                <div role={'alert'} className={Styles.formResultErrorWrapper}>
-                    <p>{t('errors.summary')}</p>
+                <div aria-hidden={true} style={{ position: 'absolute', left: '-9999px' }}>
+                    <label htmlFor={'website'}>Website</label>
+                    <input id={'website'} name={'website'} type={'text'} tabIndex={-1} autoComplete={'off'}
+                           value={website} onInput={(e) => setWebsite((e.target as HTMLInputElement).value)}/>
                 </div>
-            ) : null}
 
-            {status === 'error' ? (
-                <div role={'alert'} className={Styles.formResultErrorWrapper}><p>{t('error')}</p></div>
-            ) : null}
+                <WalkedoButton disabled={status === 'loading'} label={t('submit')} type={'submit'} fullWidth={true}/>
 
-            {status === 'loading' ? <div role={'status'}><p>{t('loading')}</p></div> : null}
+                {submitted && invalidCount > 0 ? (
+                    <div role={'alert'} className={Styles.formResultErrorWrapper}>
+                        <p>{t('errors.summary')}</p>
+                    </div>
+                ) : null}
 
-        </form>
+                {status === 'error' ? (
+                    <div role={'alert'} className={Styles.formResultErrorWrapper}><p>{t('error')}</p></div>
+                ) : null}
+
+                {status === 'loading' ? <div role={'status'}><p>{t('loading')}</p></div> : null}
+
+            </form>
+            <NextSteps services={services}/>
+        </>
     );
 }

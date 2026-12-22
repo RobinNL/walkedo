@@ -480,13 +480,47 @@ the types describe the React that actually runs.
 
 ---
 
+## The 2027 design
+
+- **Sora comes from `src/app/fonts.ts`** (`next/font/local`, woff2) and is read
+  through `$font-family`. The old `@font-face` rules said `format('ttf')`, which
+  no browser recognises, so visitors without Sora installed never saw it.
+- **Shared patterns are mixins** in `styles/mixins` (`wrap`, `page-title`,
+  `section-title`, `split-up`, `hero-fade`, `motion`). Put every animation inside
+  `@include motion`, which is what makes "reduce motion" work.
+- **Scroll-linked effects need `overflow: clip`, never `hidden`,** on every
+  ancestor up to `<body>`. `hidden` creates a scroll container and
+  `animation-timeline: view()` then follows a box that does not scroll. It fails
+  silently: the photo just stays at 110%.
+- **Do not override a component's CSS module with a single class from a page
+  module.** The two have equal specificity and the winner depends on load order.
+  Use a custom property (see `page-hero.module.scss`) or double the class.
+- **The home hero's logo lands on the dog's face** because `.heroStage` keeps
+  photo and logo at one ratio. Another crop of that photo means new `.heroLogo`
+  percentages.
+- **The footer's QR code is `images/whatsapp-walkedo-qr.png`** and holds a plain
+  `wa.me` link. The old `whatsapp-walkedo.png` went through me-qr.com, which shows
+  an advert before the chat. Give a replacement a new file name: optimised images
+  are cached for 30 days.
+- **The sign-up form is driven by the table in `lib/signup-fields.ts`:** which
+  questions each service gets (`shownFor`), which are `required`, and which next
+  steps are listed (`nextSteps`). The API route and the mail read the same table.
+
+---
+
 ## Known, deliberately not done
 
 - **`public/` is 97 MB**, almost all photographs, with the largest stored as
   PNG (`honden-3.png` is 5.4 MB). No WebP/AVIF sources anywhere. Recompressing
   and downscaling the sources is the single biggest remaining win — it would cut
   both the cold-transform time and the deploy size. Deferred as an explicit
-  scope decision, not an oversight.
+  scope decision, not an oversight. The 2027 redesign added WebP exports at
+  1920px or less (`images/portretten/`, `uitlaatservice/honden-uitlaten-arnhem-*`)
+  and stopped using the `honden-*.png` files, `opvang/hond-op-bank.png`,
+  `opvang/dagopvang-walkedo-arnhem.png`, the old heroes, the home page video with
+  its poster, and the TTFs in `fonts/sora`. Those are still there, and so are the
+  camera originals in `images/2027-portrets` (86 MB): nothing references them, but
+  everything in `public/` ships with each deploy.
 - **21 files / 15.6 MB in `public/` are unreferenced.** Scan them with a
   basename grep across `src components lib styles messages _posts`, plus
   `next.config.mjs` and `public/favicon/site.webmanifest`. **Beware dynamic
@@ -497,11 +531,6 @@ the types describe the React that actually runs.
   `inuit-dog/northern-inuit-grass.jpeg` (3.8 MB),
   `opvang/hond-genieten-zon.jpeg` (3.4 MB), and several near-duplicate pairs
   (`opvang-3.jpg` is used, `opvang-3.jpeg` is not).
-- **Four hero images still pass `objectPosition` as a prop while their CSS class
-  also sets `object-position: 0% 0%`** (`opvang:18`, `casting:26`,
-  `dagopvang:20`, `northern-Inuit-dog:28`). The inline style wins, so the props
-  are what render. Left alone because rationalising them is an art-direction
-  decision, not a performance one.
 - **`getAllPosts()` fully parses every markdown file** — including shiki
   highlighting via `rehype-pretty-code` — just to render the news listing, which
   only needs title/date/slug. Build-time cost only, 14 files, not currently

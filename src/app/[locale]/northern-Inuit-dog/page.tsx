@@ -1,10 +1,9 @@
-import Styles from "@/app/[locale]/northern-Inuit-dog/norhern-inuit.module.scss";
-import Image from "next/image";
-import React from "react";
+import Styles from "./norhern-inuit.module.scss";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { WalkedoButtonLink } from "../../../../components/button/button-link";
 import { WalkedoList } from "../../../../components/list/list";
-import { Link } from "@/i18n/navigation";
-import { WalkedoButton } from "../../../../components/button/button";
+import { PageHero } from "../../../../components/page-hero/page-hero";
+import { Photo } from "../../../../components/photo/photo";
 import type { Locale } from "@/i18n/routing";
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,50 +20,46 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     ];
 
     return (
-        <main>
-            <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')}
-                       objectPosition={'50% 50%'}
-                       src={'/images/inuit-dog/northern-inuit-sand.jpg'}/>
-            </div>
-            <div className={'container'}>
+        <>
+            <PageHero src={'/images/portretten/northern-inuit-rotsen-sonsbeek-arnhem.webp'} alt={t('heroAlt')}
+                      position={'50% 60%'} positionSmall={'44% 50%'} className={Styles.hero}>
+                <div className={Styles.heroLight} aria-hidden={true}></div>
+            </PageHero>
 
+            <section className={Styles.intro}>
                 <h1 className={Styles.header}>{t('title')}</h1>
+                <p className={Styles.introText}>{t('intro')}</p>
+            </section>
 
-                <p className={Styles.mainHeroContentWrap}>{t('intro')}</p>
-
-                <div className={Styles.contentRow}>
-
-                    <div className={Styles.contentBlock}>
-                        <h2 className={Styles.sectionHeading}>{t('traitsHeading')}</h2>
-                        <WalkedoList items={benefitRace}/>
-                    </div>
-
-                    <div className={Styles.asideBlock}>
-                        {/*
-                          * `.contentRow` is a column until 768px and a row above
-                          * it, with `.asideBlock` capped at max-width 768px.
-                          * Without a `sizes`, next/image would assume 100vw and
-                          * fetch the widest variant for a 300px-tall aside.
-                          */}
-                        <Image fill={true} className={Styles.asideBlockImage}
-                               sizes={'(min-width: 768px) 50vw, 100vw'}
-                               src={'/images/inuit-dog/pups-northern-inuit-dog.jpeg'}
-                               alt={t('pupsAlt')}/>
-                    </div>
-
+            <section className={Styles.traits}>
+                <Photo src={'/images/portretten/northern-inuit-koda-winterheide-staand.webp'}
+                       alt={t('portraitAlt')}
+                       sizes={'(min-width: 901px) 50vw, 100vw'} position={'50% 12%'}
+                       className={Styles.traitsPhoto}/>
+                <div className={Styles.traitsText}>
+                    <h2 className={Styles.sectionHeading}>{t('traitsHeading')}</h2>
+                    <WalkedoList items={benefitRace}/>
                 </div>
+            </section>
 
-                <div className={Styles.puppyContainer}>
-                    <h2 className={Styles.sectionHeading}>{t('puppyHeading')}</h2>
-                    <p>{t('puppyBody')}</p>
-                    <Link className={Styles.puppyContainerCta} href={'/aanmelden?service=puppy'}>
-                        <WalkedoButton fullWidth={true} label={t('puppyCta')}/>
-                    </Link>
+            <section className={Styles.puppies}>
+                <div>
+                    <Photo src={'/images/inuit-dog/northern-inuit-dog-parent-child.jpg'}
+                           alt={t('motherAlt')}
+                           sizes={'(min-width: 1440px) 756px, (min-width: 901px) 55vw, 100vw'}
+                           className={Styles.motherPhoto}/>
+                    <div className={Styles.puppiesText}>
+                        <h2 className={Styles.puppiesHeading}>{t('puppyHeading')}</h2>
+                        <p>{t('puppyBody')}</p>
+                        <WalkedoButtonLink href={'/aanmelden?service=puppy'} label={t('puppyCta')}
+                                           fullWidth={true}/>
+                    </div>
                 </div>
-
-            </div>
-        </main>
+                <Photo src={'/images/inuit-dog/pups-northern-inuit-dog.jpeg'}
+                       alt={t('pupsAlt')}
+                       sizes={'(min-width: 1440px) 540px, (min-width: 901px) 40vw, 100vw'} position={'42% 50%'}
+                       className={Styles.pupsPhoto}/>
+            </section>
+        </>
     );
 }

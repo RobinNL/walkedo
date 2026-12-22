@@ -61,7 +61,7 @@ export async function pageMetadata({
     const url = `${SITE_URL}/${locale}${path === "/" ? "" : path}`;
     // Every page gets a card. Falling back to the home one is still better
     // than declaring summary_large_image with nothing to fill it.
-    const card = image ?? ogImage("home");
+    const card = image ?? ogImage("home-2027");
 
     return {
         title,

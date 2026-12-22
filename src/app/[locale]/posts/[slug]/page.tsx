@@ -6,8 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import Styles from "@/app/[locale]/news/news.module.scss";
 import InnerStyle from "./page.module.scss";
-import { Link } from "@/i18n/navigation";
-import { WalkedoButton } from "../../../../../components/button/button";
+import { WalkedoButtonLink } from "../../../../../components/button/button-link";
 import { RenderDate } from "@/app/shared/render-data";
 import { getPostBySlug, getPostSlugs, localesForPost } from "../../../../../lib/blog-posts";
 import { alternates, SITE_URL } from "@/i18n/metadata";
@@ -94,9 +93,7 @@ export default async function Post({ params }: Params) {
                     </p>
                 </article>
                 <div className={InnerStyle.articleFooterCard}>
-                    <Link href={'/news'}>
-                        <WalkedoButton label={t('back')}/>
-                    </Link>
+                    <WalkedoButtonLink href={'/news'} label={t('back')}/>
                 </div>
             </div>
         );
@@ -110,7 +107,7 @@ export default async function Post({ params }: Params) {
                 { name: post.title, path: `/posts/${post.slug}` },
             ])} />
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                <Image loading={'eager'} fetchPriority={'high'} sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={post.imageAlt ?? t('heroAlt')} src={post.image}/>
             </div>
             <div className={'container'}>
@@ -122,9 +119,7 @@ export default async function Post({ params }: Params) {
                     <div dangerouslySetInnerHTML={{ __html: post.html }}/>
                 </article>
                 <div className={InnerStyle.articleFooterCard}>
-                    <Link href={'/news'}>
-                        <WalkedoButton label={t('back')}/>
-                    </Link>
+                    <WalkedoButtonLink href={'/news'} label={t('back')}/>
                 </div>
             </div>
         </div>

@@ -23,7 +23,7 @@ export function localBusiness(locale: Locale) {
         "@id": BUSINESS_ID,
         name: "Walkedo",
         url: `${SITE_URL}/${locale}`,
-        image: `${SITE_URL}/images/og/home.jpg`,
+        image: `${SITE_URL}/images/og/home-2027.jpg`,
         logo: `${SITE_URL}/images/brand/walkedo-logo.svg`,
         email: "woof@walkedo.com",
         address: {

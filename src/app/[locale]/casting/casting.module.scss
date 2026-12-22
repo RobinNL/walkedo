@@ -1,121 +1,204 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
-.heroImageInner {
-  object-fit: cover;
-  object-position: 0% 50%;
+.page {
+  background-color: color(black);
 }
 
-.contentHero {
-  margin-top: spacing(64);
-}
-
-.subHeader {
-  text-align: center;
-}
-
-.heroIntroBlock {
-  max-width: 768px;
+.hero {
+  display: flex;
+  flex-direction: column;
+  max-width: 1600px;
   margin: 0 auto;
-  padding-bottom: 64px;
+  padding-top: $global-navbar-height;
+
+  @include split-up {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 960px;
+    padding-top: 0;
+  }
 }
 
-.signupBtn {
-  display: block;
-  padding-top: spacing(32);
-}
+.heroText {
+  padding: spacing(32) $container-horizontal-spacing 72px;
 
-.carouselImage {
-  position: relative;
-  margin: 0 spacing(20);
-  // Matches the 2:3 portrait ratio of the source images, so `cover` never crops
-  // or distorts them at any viewport width.
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  background-color: color(card);
-
-  img {
-    object-fit: cover;
-    object-position: center;
-    transition: all 0.2s ease-in-out;
-    &:hover {
-      scale: 1.1;
-    }
+  > * {
+    max-width: 540px;
   }
 
+  p {
+    margin: spacing(32) 0 spacing(40);
+  }
+
+  @include split-up {
+    padding-top: 140px;
+    padding-bottom: spacing(64);
+    // The photo area is capped at 1600px, wider than the text column of the
+    // other pages, so the text keeps the same left edge.
+    padding-left: max(#{$container-horizontal-spacing}, calc((min(100vw, 1600px) - #{$container-width}) / 2 + 64px));
+  }
 }
 
 .header {
-  margin-top: spacing(64);
-  text-align: center;
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  @include page-title(clamp(48px, 7vw, 104px));
+  line-height: 1.05;
 }
 
-.expoTitle {
-  font-weight: 700;
-  margin: 0 0 spacing(4) 0;
+.subHeader {
+  margin: spacing(16) 0 0;
+  font-weight: font-weight(light);
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.35;
 }
 
-.expoArtistRow {
-  display: flex;
-  flex-direction: column;
+.heroPhoto {
+  position: relative;
+  order: -1;
+  height: 118vw;
+  // The studio backdrop is not quite black, so its sides fade out.
+  -webkit-mask-image: linear-gradient(270deg, transparent, #000 8%, #000 82%, transparent);
+  mask-image: linear-gradient(270deg, transparent, #000 8%, #000 82%, transparent);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  @include split-up {
+    order: 0;
+    height: 960px;
+  }
 }
 
-.carouselBanner {
-  padding: spacing(32) 0;
-  background-color: black;
+// A studio lamp that flickers on.
+@keyframes lamp {
+  0% {
+    filter: brightness(.04);
+  }
+  12% {
+    filter: brightness(.5);
+  }
+  20% {
+    filter: brightness(.16);
+  }
+  100% {
+    filter: brightness(1);
+  }
 }
 
-.expoArtist {
-  margin: spacing(4) spacing(12) 0 0;
-  font-size: font-size(h6);
+@include motion {
+  .heroPhoto img {
+    animation: lamp 2.6s cubic-bezier(.3, .1, .2, 1) .35s backwards;
+  }
+}
 
-  a {
-    font-size: font-size(h6);
+.shoot {
+  padding-block: spacing(80);
+  background-color: color(accentBackground);
+
+  @include split-up {
+    padding-block: 120px;
+  }
+}
+
+.shootRow {
+  @include wrap;
+  display: grid;
+  gap: spacing(40) 72px;
+  align-items: center;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.shootPhoto {
+  aspect-ratio: 1800 / 1186;
+}
+
+.shootText {
+  @include lead;
+}
+
+.shootPhotos {
+  @include wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(12);
+  padding-top: spacing(64);
+
+  > * {
+    height: 66vw;
+  }
+
+  > :last-child {
+    grid-column: 1 / -1;
+    height: 64vw;
+  }
+
+  @include split-up {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 8fr);
+    gap: spacing(24);
+    padding-top: 72px;
+
+    > :nth-child(n) {
+      grid-column: auto;
+      height: clamp(300px, 35vw, 500px);
+    }
+  }
+}
+
+.expo {
+  padding-block: spacing(80);
+
+  @include split-up {
+    padding-block: 112px 120px;
   }
 }
 
 .expoWrapper {
-  padding: spacing(12) spacing(32);
-  margin-bottom: spacing(32);
-}
-
-
-
-.heroImage {
-  height: 700px;
-  position: relative;
-  overflow: hidden;
-}
-
-.contentRow {
+  @include wrap;
   display: flex;
-  position: relative;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
+  gap: spacing(16) spacing(64);
+  margin-bottom: spacing(40);
 }
 
-@media screen and (min-width: 995px) {
-  .contentRow {
-    flex-direction: row;
-  }
-
-
-  .expoArtistRow {
-    display: flex;
-    flex-direction: row;
-  }
-
+.expoTitle {
+  @include section-title;
 }
 
-.opvangHondImage {
-  width: calc(50% - 24px);
+.expoArtistRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(4) spacing(32);
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    @include text-link;
+  }
+}
+
+.carouselImage {
   position: relative;
-}
+  margin: 0 spacing(12);
+  // Matches the 2:3 portrait ratio of the source images, so `cover` never crops
+  // or distorts them at any viewport width.
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: color(accentBackground);
 
-.contentBlock {
-  max-width: 768px;
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
 }

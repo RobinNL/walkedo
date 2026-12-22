@@ -1,10 +1,12 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 .blogPostTitle {
-    font-weight: 700;
     margin: 0;
+    font-size: 18px;
+    line-height: 30px;
 }
 
 .blogPostDate {
@@ -20,10 +22,20 @@
     justify-content: space-between;
     align-items: center;
     padding: spacing(12) 0;
+
+    &:hover {
+        text-decoration: none;
+
+        p {
+            color: color(accent);
+        }
+    }
 }
 
 .blogCard {
-    border-top: 1px solid color(contrast-50);
-    padding: 0 spacing(12);
-    border-bottom: 1px solid color(contrast-50);
+    border-top: 1px solid $hairline;
+
+    &:last-child {
+        border-bottom: 1px solid $hairline;
+    }
 }

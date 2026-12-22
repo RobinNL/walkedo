@@ -1,8 +1,10 @@
-import Image from "next/image";
 import Styles from "./opvang.module.scss";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { WalkedoButtonLink } from "../../../../components/button/button-link";
 import { WalkedoList } from "../../../../components/list/list";
-import { WalkedoButton } from "../../../../components/button/button";
+import { PageHero } from "../../../../components/page-hero/page-hero";
+import { Photo } from "../../../../components/photo/photo";
+import { Reviews } from "../../../../components/reviews/reviews";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 
@@ -11,119 +13,91 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const t = await getTranslations('opvang');
 
     return (
-        <main>
-            <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')}
-                       objectPosition={'80% 90%'}
-                       src={'/images/opvang/hond-op-bank.png'}/>
-            </div>
+        <>
+            <PageHero src={'/images/portretten/hond-rust-heide-rode-mantel.webp'} alt={t('heroAlt')}
+                      position={'50% 4%'} positionSmall={'46% 50%'} className={Styles.hero}/>
 
-            <div className={'container'}>
-
-                <div className={Styles.heroIntroBlock}>
+            <section className={Styles.intro}>
+                <div>
                     <h1 className={Styles.header}>{t('title')}</h1>
                     <h2 className={Styles.subheader}>{t('subtitle')}</h2>
+                </div>
+                <div className={Styles.introText}>
                     <p>{t('intro')}</p>
                     <p className={Styles.crossLink}>
                         {t.rich('crossLinkText', {
                             link: (chunks) => (
-                                <Link className={Styles.rulesLink} href={'/dagopvang'}>{chunks}</Link>
+                                <Link className={Styles.textLink} href={'/dagopvang'}>{chunks}</Link>
                             ),
                         })}
                     </p>
                 </div>
+            </section>
 
-                <div className={Styles.contentRow}>
-
-                    <div className={Styles.contentBlock}>
-                        <h3>{t('benefitsHeading')}</h3>
-                        <p>{t('benefitsIntro')}</p>
-                        <WalkedoList items={[
-                            t('benefits.weekendOrHoliday'),
-                            t('benefits.fixedRate'),
-                            t('benefits.company'),
-                            t('benefits.joinsWalks'),
-                            t('benefits.insideOutside'),
-                        ]}/>
-                    </div>
-
-                    <div className={Styles.opvangHondImage}>
-                        {/*
-                          * The fix here is `sizes`. It was 'max-width: 100vw',
-                          * which is not valid media-query syntax -- the browser
-                          * discarded it and fell back to assuming the image
-                          * spans the viewport, so it fetched the widest
-                          * variant. `.contentRow` becomes a row at 995px,
-                          * putting this beside the text block at roughly half
-                          * the width.
-                          *
-                          * `objectPosition` was moved from a prop into `style`
-                          * at the same time. That is cosmetic only: next/image
-                          * still honours it as a legacy prop and folds it into
-                          * the inline style, and the emitted style attribute is
-                          * identical either way (verified against production).
-                          * object-fit: cover comes from the CSS class.
-                          */}
-                        <Image sizes={'(min-width: 995px) 50vw, 100vw'}
-                               style={{ objectPosition: '50% 50%' }}
-                               fill={true}
-                               className={Styles.opvangHondImageInner}
-                               src={'/images/opvang/koda-christmas-northern-inuit-dog.jpeg'}
-                               alt={t('dogImageAlt')}/>
-                    </div>
-
+            <section className={Styles.benefits}>
+                <div className={Styles.benefitsText}>
+                    <h2 className={Styles.sectionHeading}>{t('benefitsHeading')}</h2>
+                    <p>{t('benefitsIntro')}</p>
+                    <WalkedoList items={[
+                        t('benefits.weekendOrHoliday'),
+                        t('benefits.fixedRate'),
+                        t('benefits.company'),
+                        t('benefits.joinsWalks'),
+                        t('benefits.insideOutside'),
+                    ]}/>
                 </div>
+                <Photo src={'/images/opvang/opvang-2.jpeg'} alt={t('sofaImageAlt')}
+                       sizes={'(min-width: 901px) 78vw, 100vw'} position={'62% 50%'}
+                       className={Styles.benefitsPhoto}/>
+            </section>
 
-                <div>
-                    <h3>{t('pricingHeading')}</h3>
-                    <div className={Styles.tablePricingRow}>
-                        <table>
+            <section className={Styles.rates}>
+                <div className={Styles.ratesRow}>
+                    <div>
+                        <h2 className={Styles.sectionHeading}>{t('pricingHeading')}</h2>
+                        <table className={Styles.ratesTable}>
                             <thead>
                             <tr>
-                                <th>{t('table.rates')}</th>
-                                <th>{t('table.highSeason')}</th>
-                                <th>{t('table.lowSeason')}</th>
+                                <th scope={'col'}>{t('table.rates')}</th>
+                                <th scope={'col'}>{t('table.highSeason')}</th>
+                                <th scope={'col'}>{t('table.lowSeason')}</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr>
-                                <td>{t('table.daysOneToSix')}</td>
+                                <th scope={'row'}>{t('table.daysOneToSix')}</th>
                                 <td>€30,-</td>
                                 <td>€25,-</td>
                             </tr>
                             <tr>
-                                <td>{t('table.daysSevenPlus')}</td>
+                                <th scope={'row'}>{t('table.daysSevenPlus')}</th>
                                 <td>€25,-</td>
                                 <td>€20,-</td>
                             </tr>
                             </tbody>
                         </table>
-
                     </div>
-                    <p className={Styles.priceNote}>
-                        {t.rich('dayCarePricingText', {
-                            link: (chunks) => (
-                                <Link className={Styles.rulesLink} href={'/dagopvang'}>{chunks}</Link>
-                            ),
-                        })}
-                    </p>
-                    <p>
-                        {t.rich('rulesText', {
-                            link: (chunks) => (
-                                <Link className={Styles.rulesLink} href={'/opvang/voorwaarden'}>{chunks}</Link>
-                            ),
-                        })}
-                    </p>
-
-                    <Link className={Styles.signupCta} href={'/aanmelden?service=opvang'}>
-                        <WalkedoButton fullWidth={true} label={t('cta')}/>
-                    </Link>
-
+                    <div className={Styles.ratesText}>
+                        <p>
+                            {t.rich('dayCarePricingText', {
+                                link: (chunks) => (
+                                    <Link className={Styles.textLink} href={'/dagopvang'}>{chunks}</Link>
+                                ),
+                            })}
+                        </p>
+                        <p>
+                            {t.rich('rulesText', {
+                                link: (chunks) => (
+                                    <Link className={Styles.textLink} href={'/opvang/voorwaarden'}>{chunks}</Link>
+                                ),
+                            })}
+                        </p>
+                        <WalkedoButtonLink href={'/aanmelden?service=opvang'} label={t('cta')}
+                                           fullWidth={true} className={Styles.signupCta}/>
+                    </div>
                 </div>
-
-            </div>
-
-        </main>
+                <Reviews items={['jacco']} className={Styles.review}/>
+            </section>
+        </>
     );
 }

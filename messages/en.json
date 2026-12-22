@@ -50,6 +50,7 @@
         "news": "News",
         "signup": "Sign up",
         "menu": "Menu",
+        "close": "Close",
         "signupIntro": "Sign up for an introduction, so we can work out together what suits your dog best.",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
@@ -59,8 +60,7 @@
     },
     "footer": {
         "contactHeading": "Get in touch, no strings attached",
-        "whatsappAlt": "WhatsApp QR code",
-        "dogSilhouetteAlt": "silhouette of a group of dogs",
+        "whatsappAlt": "Walkedo WhatsApp QR code",
         "certificates": "Certifications",
         "certificateAlt": {
             "groeneNorm": "Groene Norm certification",
@@ -78,20 +78,19 @@
         "linkDagopvang": "Daycare",
         "linkDocumenten": "Documents",
         "follow": "Follow us",
-        "instagramAlt": "Instagram",
-        "facebookAlt": "Facebook",
+        "instagramAlt": "Walkedo on Instagram",
+        "facebookAlt": "Walkedo on Facebook",
         "privacy": "Privacy",
         "privacyText": "Walkedo does not store any data online. We treat your personal details and belongings with the greatest care. This website uses no cookies other than Google Analytics for basic statistics.",
         "language": "Language",
         "languageNl": "Nederlands",
-        "languageEn": "English"
+        "languageEn": "English",
+        "contactImageAlt": "Koda, a Northern Inuit dog, on the heath at sunrise",
+        "photoCredit": "Photos of Koda in Sonsbeek park: Nanuq Dog Photography"
     },
     "home": {
-        "heroVideoFallbackAlt": "dogs running in a field",
         "heroTitle": "Looking after your dog, wholeheartedly",
         "heroDescription": "Let your dog discover the best spots around Arnhem with a group where they feel completely at home. And head off on holiday with peace of mind thanks to our boarding service.",
-        "scrollAlt": "arrow pointing down",
-        "arrowAlt": "arrow pointing right",
         "title": "Dog Services in Arnhem North",
         "intro": "Find the service you are looking for and sign up for an introduction, no strings attached. Your dog is my client, and together we will make it a great experience.",
         "uitlaatservice": {
@@ -100,9 +99,9 @@
             "body": "Have your dog picked up once or several times a week. Dogs walk for at least an hour and never spend more than an hour in the van. Each group has six fixed slots, plus two kept free for dogs staying in boarding or for clients whose schedule does not fit the regular rounds. Groups are put together with care — there is a puppy group on Fridays and even a full doodle group. To keep travel time short, my service area is limited to Arnhem North, Schaarsbergen and the surrounding area.",
             "cta": "Dog walking in Arnhem North",
             "imageAlt": {
-                "1": "Red-brown dog lying in the sun against a brick wall, waiting to be picked up",
-                "2": "Two dogs on the heath at sunrise during the walking round in Arnhem North",
-                "3": "Shadow of the dog walker and a dog on the lead along a forest path"
+                "path": "Koda on a frosted sandy path through the heath, ready for the walk",
+                "group": "A group of dogs from the walking service exploring the heath together",
+                "ball": "A Weimaraner holding a ball in the flowering heather"
             }
         },
         "opvang": {
@@ -110,31 +109,44 @@
             "subheading": "For a day, a week, or a full holiday.",
             "body": "Everyone gets away now and then, and however nice it is to take your dog along, sometimes you want something different. Since January 2025, Walkedo clients can use the boarding service. Let your dog run and play in a 25 square metre kennel while you and your family enjoy your holiday. Boarding dogs automatically join the walking groups.",
             "cta": "Boarding service",
+            "dagOpvangCta": "Daycare",
             "imageAlt": {
-                "1": "Two boarding dogs resting together on a dog bed indoors",
-                "2": "Black and white dog on the sofa during a stay at Walkedo",
-                "3": "Dog relaxing in the green garden of the boarding home"
-            },
-            "dagOpvangCta": "Daycare"
+                "water": "Koda drinking from a still pond in Sonsbeek park in Arnhem",
+                "sofa": "A doodle curled up asleep on the sofa during a stay",
+                "collie": "A border collie peering through beech leaves",
+                "garden": "A shepherd looking up happily in the garden of the boarding home"
+            }
         },
         "northernInuit": {
             "heading": "Northern Inuit Dog",
             "subheading": "A rare breed known from Game of Thrones, now in the Netherlands.",
             "body": "The Walkedo kennel is the first in the Netherlands to keep this rare breed. Get to know it. We expect a litter of pups in the coming years — join the waiting list without obligation. Once plans firm up, you will be first in line to reserve a place and become the owner of a best friend from this beautiful breed.",
-            "cta": "Join the puppy waiting list"
+            "cta": "Join the puppy waiting list",
+            "imageAlt": "Koda on the boulders of Sonsbeek park in Arnhem among golden autumn leaves"
         },
         "casting": {
             "heading": "Casting",
             "subheading": "A wolf lookalike for photo or video",
             "body": "Northern Inuit dogs look strikingly like wolves, are very patient, and pick up instructions quickly. That makes them an ideal match for film and photo productions, large and small.",
-            "cta": "Casting"
+            "cta": "Casting",
+            "imageAlt": {
+                "paw": "Koda sits in the studio and gives a paw",
+                "cloak": "Koda leaning up against a woman in a long red cloak among frosted trees"
+            }
         },
         "castingImageAlt": "Northern Inuit dog posing beside Little Red Riding Hood in a photo production",
-        "expo": "Expo: Little Red Riding Hood 2025. <link>Meet the artists</link>"
+        "expo": "Expo: Little Red Riding Hood 2025. <link>Meet the artists</link>",
+        "heroAlt": "Koda, a Northern Inuit dog, sits in the frosted heather and looks straight at the camera",
+        "scrollLabel": "Go to the services",
+        "introImageAlt": "Koda stands nose to nose with a woman in golden morning light on the heath",
+        "reviews": {
+            "heading": "What clients say",
+            "imageAlt": "The Walkedo dog walker with three dogs on a sandy path in Arnhem"
+        }
     },
     "uitlaatservice": {
-        "heroAlt": "dogs walking in Arnhem",
-        "title": "Dog walking service",
+        "heroAlt": "Koda among the frosted heather near Arnhem",
+        "title": "Dog walking service in Arnhem",
         "intro": "From €13.50 a week, I walk your dog once or several times a week in one of the Walkedo groups. Time slots are booked in advance, so you always know when your dog will be picked up. Less to worry about for you, and a happy dog waiting at home or greeting you at the door. Discover everything the walking service offers.",
         "benefitsHeading": "The benefits at a glance",
         "benefitsIntro": "Walkedo is an exclusive dog walking service. We keep groups smaller than most, so your dog spends less time in the van and gets more personal attention on the walk. Here is what that means in practice.",
@@ -150,20 +162,19 @@
         "mapAlt": "map of Arnhem",
         "subscriptionHeading": "Simple and dependable",
         "subscriptionBody": "Walkedo works with straightforward subscriptions based on the number of walks. No occasional invoices to keep track of, and no strip cards that may or may not have expired. Monthly amounts are calculated with six weeks' allowance built in. Here is how it works: <link>subscriptions explained</link>",
-        "calendarAlt": "calendar",
         "calendarLink": "Days off in 2026",
         "galleryHeading": "Fancy joining us for a walk?",
         "galleryAlt": {
-            "1": "A group of dogs running across an open field in Arnhem",
-            "2": "Dog looking up at the camera during the walk",
-            "3": "Two dogs playing together in the woods",
-            "4": "Dogs walking in a line along a forest path",
-            "5": "Dog sniffing through tall grass",
-            "6": "A group of dogs waiting together for the off",
-            "7": "Dog running eagerly through autumn leaves",
-            "8": "Two dogs greeting each other on the walking round",
-            "9": "Dogs resting in the shade after the walk",
-            "10": "A group of dogs posing together at the end of the walk"
+            "1": "Three dogs greeting each other at the edge of a field",
+            "2": "A blond doodle walking through a snowy field",
+            "3": "A Weimaraner with a stick peeking out from behind a tree in the misty woods",
+            "4": "Two doodles in the woods, casting long shadows in the low sun",
+            "5": "Two dogs coming down a path beside the flowering heather",
+            "6": "Three dogs resting and playing together in the sand",
+            "7": "A Weimaraner holding a ball in the heather",
+            "8": "A young Northern Inuit sitting nicely on a forest path",
+            "9": "A terrier resting on a green park bench",
+            "10": "A group of dogs exploring the heather together"
         },
         "stepsHeading": "The first steps",
         "stepsIntro": "Your dog can join sooner than you might think. Four small steps and you are a member.",
@@ -187,7 +198,7 @@
         }
     },
     "opvang": {
-        "heroAlt": "Boarding dog resting its head on a lap in the living room",
+        "heroAlt": "Koda resting in the heather while a woman in a red cloak lays a hand on his shoulder",
         "title": "Dog boarding in Arnhem",
         "subtitle": "Off to the sun with the family, while your dog enjoys the woods in good company.",
         "intro": "A dog is a friend for life. But sometimes you need or want to travel, and taking your dog along is not always possible. Clients of the Walkedo walking service can have their dog stay with me at home. Your dog gets a spacious green garden and a spot of their own for the duration of the stay, so they can retreat when they want to. And when they are in the mood, there is plenty of company from my own dogs and sometimes other guests.",
@@ -201,7 +212,6 @@
             "joinsWalks": "Your dog joins the walking group every weekday",
             "insideOutside": "Your dog can stay both indoors and outdoors"
         },
-        "dogImageAlt": "Northern Inuit dog relaxing in an armchair by the Christmas tree during a boarding stay",
         "pricingHeading": "Rates",
         "table": {
             "rates": "Boarding rates",
@@ -212,7 +222,8 @@
         },
         "rulesText": "For a healthy and enjoyable stay at Walkedo dog boarding in Arnhem, we have set out house rules. <link>Click here to read them</link>",
         "dayCarePricingText": "Looking for care during the day only? Daycare has its own rates. <link>See the daycare rates</link>",
-        "cta": "Sign up for boarding"
+        "cta": "Sign up for boarding",
+        "sofaImageAlt": "A black and white boarding dog sitting on the living room sofa"
     },
     "dagopvang": {
         "heroAlt": "Dog walker with a group of dogs in a sunny meadow near Arnhem",
@@ -268,7 +279,7 @@
         "p11": "* High season covers all school holidays and national public holidays."
     },
     "casting": {
-        "heroAlt": "The set of a film production",
+        "heroAlt": "Studio portrait of Koda, a dog with the look of a wolf, against a black background",
         "title": "Casting",
         "subtitle": "Lights, camera, Walkedo!",
         "body1": "Do you need a dog with the look of a wolf for a production, film, music video, photo shoot, or marketing campaign? Walkedo can help with the Northern Inuit Dog. These dogs have a striking presence because of how closely they resemble a wolf — the breed was used in the production of Game of Thrones for exactly that reason.",
@@ -287,10 +298,16 @@
             "portrait": "Wolf-lookalike dog looking away from the camera",
             "together": "Wolf-lookalike dog together with Little Red Riding Hood",
             "solo": "Northern Inuit dog posing as a wolf in the forest"
+        },
+        "imageAlt": {
+            "nose": "Koda with his front paws in the hands of a woman in a red coat, in golden backlight",
+            "hand": "A woman in a long red cloak lets Koda sniff her hand among frosted trees",
+            "embrace": "Koda standing on his hind legs against a woman in a long red cloak",
+            "rest": "Koda lying in the heather beside a woman in a red hood"
         }
     },
     "northernInuit": {
-        "heroAlt": "Northern Inuit dog in the dunes",
+        "heroAlt": "Koda climbing between the dark boulders of Sonsbeek park in Arnhem",
         "title": "Northern Inuit Dog",
         "intro": "This beautiful breed is still little known worldwide, and even less so in the Netherlands. These dogs are highly social and do well in groups and around other dogs. The breed is best known from the TV series Game of Thrones. The Northern Inuit Dog is a cross of Siberian Husky, German Shepherd, Samoyed and Alaskan Malamute. There is no recent wolf DNA in the Northern Inuit Dog, which is what makes them well suited to life as a family pet.",
         "traitsHeading": "Breed characteristics",
@@ -305,7 +322,9 @@
         "pupsAlt": "Northern Inuit puppies playing together outside",
         "puppyHeading": "Interested in a puppy?",
         "puppyBody": "We expect a litter of Northern Inuits within the next few years. If you are interested in a Northern Inuit, put your name down without obligation — the final list is still to come. If you would simply like to experience the breed, feel free to get in touch.",
-        "puppyCta": "Join the Northern Inuit puppy list"
+        "puppyCta": "Join the Northern Inuit puppy list",
+        "portraitAlt": "Portrait of Koda with amber eyes and a grey and white coat",
+        "motherAlt": "A Northern Inuit pup sitting beneath its mother and looking up at her"
     },
     "documenten": {
         "title": "Documents",
@@ -340,12 +359,8 @@
             "person": {
                 "title": "Your details"
             },
-            "address": {
-                "title": "Address"
-            },
             "dog": {
-                "title": "About your dog",
-                "description": "These questions are about the dog you want to sign up."
+                "title": "About your dog"
             },
             "casting": {
                 "title": "Your project"
@@ -356,20 +371,16 @@
         },
         "services": {
             "uitlaten": {
-                "label": "Dog walking",
-                "description": "Out and about together every day in Arnhem Noord."
+                "label": "Dog walking"
             },
             "opvang": {
-                "label": "Boarding & daycare",
-                "description": "Care for a day, a weekend or a holiday."
+                "label": "Boarding & daycare"
             },
             "casting": {
-                "label": "Casting",
-                "description": "A dog for your film, photo or video production."
+                "label": "Casting"
             },
             "puppy": {
-                "label": "Northern Inuit puppy",
-                "description": "Interest in a pup from a future litter."
+                "label": "Northern Inuit puppy"
             }
         },
         "fields": {
@@ -455,6 +466,59 @@
         "success": {
             "title": "Woof! We have received your sign-up.",
             "body": "You will get a confirmation by email. I will get in touch as soon as possible."
+        },
+        "imageAlt": "Koda calmly sniffing the hand of a woman in a red cloak",
+        "optional": "optional",
+        "next": {
+            "heading": "The first steps",
+            "uitlaten": {
+                "meet": {
+                    "title": "Introduction",
+                    "body": "I will call or email you about your sign-up to arrange a free introduction, with no obligation. This takes place at your home. I like to get to know your dog a little, and during the conversation we can work out together when and how often they can join the group."
+                },
+                "trial": {
+                    "title": "Trial walk",
+                    "body": "The first walk can be a little daunting for a dog. I take your dog out for a trial walk so we can start building a bond. There is a small one-off fee for this walk. If it feels right on both sides afterwards, you can become a member and we can draw up a key agreement."
+                },
+                "subscription": {
+                    "title": "Subscription",
+                    "body": "From this point your dog is a fixed part of the group. At the start of each month a set amount is debited, depending on the number of walks per month."
+                }
+            },
+            "opvang": {
+                "meet": {
+                    "title": "Introduction",
+                    "body": "Clients of the Walkedo walking service can have their dog stay with me at home. I will call or email you about your sign-up to arrange a free introduction, with no obligation. This takes place at your home. I like to get to know your dog a little, and during the conversation we can work out together when and how often they can join the group."
+                },
+                "documents": {
+                    "title": "Documents",
+                    "body": "During the intake we go through a few documents that matter for a safe and successful arrangement for you and your dog. <link>You can read them here in advance</link>."
+                },
+                "rules": {
+                    "title": "House rules",
+                    "body": "For a healthy and enjoyable stay at Walkedo dog boarding in Arnhem, we have set out house rules. <link>Click here to read them</link>"
+                }
+            },
+            "casting": {
+                "contact": {
+                    "title": "Get in touch",
+                    "body": "You will get a confirmation by email. I will get in touch as soon as possible."
+                }
+            },
+            "puppy": {
+                "list": {
+                    "title": "Waiting list",
+                    "body": "You join the waiting list without obligation (the final list is still to follow)."
+                },
+                "reserve": {
+                    "title": "Reserving a place",
+                    "body": "Once plans firm up, you will be first in line to reserve a place and become the owner of a best friend from this beautiful breed."
+                },
+                "meet": {
+                    "title": "Meeting the breed",
+                    "body": "If you would simply like to experience the breed, feel free to get in touch."
+                }
+            }
         }
     },
     "notFound": {
@@ -462,5 +526,22 @@
         "body": "We could not find that page. But we have asked a labradoodle to help look for it.",
         "ballLabel": "Is this the ball?",
         "found": "{count, plural, one {Found it! Good dog. 🐾} other {Again! Fetched # times. 🐾}}"
+    },
+    "reviews": {
+        "items": {
+            "floef": {
+                "author": "AM",
+                "text": "Melody takes my dog Floef for a proper walk twice a week. He is always very happy to go along and content after the walk. A lovely walking service, highly recommended!"
+            },
+            "huub": {
+                "author": "Huub Pelders",
+                "text": "A great walking service: reliable, precise, flexible, and quick to think along when a situation looks tricky. Our dog benefits a lot from it, and that is what matters."
+            },
+            "jacco": {
+                "author": "Jacco Engel",
+                "text": "A great boarding and walking service. I especially like the small, tailored groups. The dog really comes first. Keep it up!"
+            }
+        },
+        "note": "Translated from Dutch."
     }
 }

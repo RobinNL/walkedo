@@ -9,7 +9,7 @@ export async function generateMetadata(
         locale: (await params).locale as Locale,
         key: 'aanmelden',
         path: '/aanmelden',
-        image: ogImage('aanmelden'),
+        image: ogImage('aanmelden-2027'),
     });
 }
 

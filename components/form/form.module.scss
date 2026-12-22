@@ -1,6 +1,7 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
 /**
 Sections
@@ -8,60 +9,37 @@ Sections
 
 .formSection {
   border: 0;
-  margin: 0 0 spacing(24) 0;
-  padding: spacing(24);
-  background-color: color(primary);
-  border-radius: radius(regular);
+  margin: 0 0 spacing(40) 0;
+  padding: 0;
+  // A fieldset is otherwise never narrower than its content.
+  min-width: 0;
 }
 
 .formSectionLegend {
-  display: flex;
-  align-items: center;
   padding: 0;
   // A legend is not a flex child of the fieldset, so the gap below it has to
   // come from the legend itself rather than from a parent gap.
   margin-bottom: spacing(20);
-}
-
-.formSectionStep {
-  background: color(accent);
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: inline-flex;
-  margin-right: spacing(12);
-  border-radius: radius(round);
-  align-items: center;
-  justify-content: center;
-  color: color(black);
-  font-weight: 700;
-}
-
-.formSectionTitle {
-  font-family: sora, sans-serif;
-  font-size: font-size(h4);
-  line-height: line-height(h4);
-  font-weight: 700;
+  font-family: $font-family;
+  font-size: 22px;
+  line-height: 32px;
   color: color(text);
 }
 
 .formSectionDescription {
-  margin-top: 0;
-  margin-bottom: spacing(20);
-  color: color(contrast-150);
-  font-size: font-size(h5);
+  margin: -12px 0 spacing(20);
 }
 
 /**
 Fields
  */
 
-// Two columns on wider screens; paired fields (first/last name, postcode/city)
-// opt in with .formGroupHalf, everything else spans the full width.
+// Two columns on wider screens; paired fields (first/last name) opt in with
+// .formGroupHalf, everything else spans the full width.
 .fieldGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: spacing(20);
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(24) spacing(20);
 }
 
 .formGroup {
@@ -73,7 +51,7 @@ Fields
   display: block;
   color: color(text);
   margin-bottom: spacing(8);
-  font-family: sora, sans-serif;
+  font-family: $font-family;
 }
 
 .formRequired {
@@ -81,29 +59,51 @@ Fields
   margin-left: spacing(4);
 }
 
+.formOptional {
+  color: color(contrast-150);
+}
+
 .formField {
-  // The global input rule already sets padding, radius and full width; only
-  // the invalid ring and the focus outline are added here.
+  // The global input rule already sets padding, radius, font and full width.
+  display: block;
+  min-height: 56px;
+  background-color: color(white);
+  color: color(accentBackground);
   outline: 0;
 
-  &:focus-visible {
-    box-shadow: 0 0 0 2px color(accent);
+  &::placeholder {
+    color: color(contrast-200);
+    opacity: 1;
   }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color(accent);
+  }
+}
+
+textarea.formField {
+  resize: vertical;
 }
 
 .formFieldInvalid {
-  box-shadow: 0 0 0 2px color(error);
+  box-shadow: 0 0 0 3px color(error);
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px color(error);
+    box-shadow: 0 0 0 3px color(error);
   }
 }
 
+// The system red is too dark to read as text on the green background, so the
+// message is white on red.
 .fieldError {
-  color: color(error);
-  font-size: font-size(h6);
-  line-height: line-height(h6);
-  margin: spacing(8) 0 0 0;
+  display: table;
+  margin: spacing(12) 0 0 0;
+  padding: spacing(4) spacing(12);
+  font-size: 14px;
+  line-height: 22px;
+  color: color(white);
+  background-color: color(errorDark);
+  border-radius: radius(regular);
 }
 
 /**
@@ -112,86 +112,48 @@ Checkboxes and radios
 
 .choiceList {
   display: flex;
-  flex-direction: column;
-  gap: spacing(8);
+  flex-wrap: wrap;
+  gap: spacing(12);
 }
 
 .choice {
-  display: flex;
-  align-items: flex-start;
   position: relative;
-  padding: spacing(12);
-  border-radius: radius(regular);
-  background-color: color(contrast-50);
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: spacing(8) 22px;
+  color: color(text);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: radius(round);
   cursor: pointer;
-  transition: background-color 0.15s ease-in-out;
+  transition: background-color .3s, border-color .3s, color .3s;
 
   &:hover {
-    background-color: color(accentBackground);
+    border-color: color(accent);
+  }
+
+  &:has(.choiceInput:checked) {
+    color: color(black);
+    background-color: color(accent);
+    border-color: color(accent);
+  }
+
+  &:has(.choiceInput:focus-visible) {
+    outline: 2px solid color(accent);
+    outline-offset: 4px;
   }
 }
 
-// Kept in the accessibility tree and focusable; only visually replaced.
+// Kept in the accessibility tree and focusable; it covers its pill unseen.
 .choiceInput {
   position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
-}
-
-.choiceIndicator {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  margin-right: spacing(12);
-  border: 2px solid color(contrast-150);
-  border-radius: 6px;
-  background-color: color(white);
-  position: relative;
-}
-
-.choiceIndicatorRound {
-  border-radius: radius(round);
-}
-
-.choiceInput:checked + .choiceIndicator {
-  background-color: color(accent);
-  border-color: color(accent);
-}
-
-// The tick, drawn as a rotated corner so it needs no icon asset.
-.choiceInput:checked + .choiceIndicator::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 2px;
-  width: 5px;
-  height: 11px;
-  border: solid color(black);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.choiceInput:focus-visible + .choiceIndicator {
-  outline: 2px solid color(accent);
-  outline-offset: 2px;
-}
-
-.choiceText {
-  display: flex;
-  flex-direction: column;
-}
-
-.choiceLabel {
-  color: color(text);
-  font-family: sora, sans-serif;
-}
-
-.choiceDescription {
-  color: color(contrast-150);
-  font-size: font-size(h6);
-  line-height: line-height(h6);
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .visuallyHidden {
@@ -208,12 +170,8 @@ Checkboxes and radios
 
 @media screen and (min-width: 662px) {
 
-  .formSection {
-    padding: spacing(32);
-  }
-
   .fieldGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .formGroup {

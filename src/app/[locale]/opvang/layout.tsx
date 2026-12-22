@@ -12,7 +12,7 @@ export async function generateMetadata(
         locale: (await params).locale as Locale,
         key: 'opvang',
         path: '/opvang',
-        image: ogImage('opvang'),
+        image: ogImage('opvang-2027'),
     });
 }
 
@@ -29,7 +29,7 @@ export default async function Layout(
         name: t('opvang.title'),
         description: t('opvang.description'),
         path: '/opvang',
-        image: '/images/og/opvang.jpg',
+        image: '/images/og/opvang-2027.jpg',
         lowPrice: 20,
         highPrice: 30,
         offerCount: 3,

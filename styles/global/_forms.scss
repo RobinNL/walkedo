@@ -1,3 +1,7 @@
+input, textarea, button, select {
+  font: inherit;
+}
+
 input, textarea {
   padding: spacing(12) spacing(20);
   border-radius: radius(regular);

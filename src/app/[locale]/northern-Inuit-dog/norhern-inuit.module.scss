@@ -1,106 +1,126 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
-.heroImageInner {
-  object-fit: cover;
-  object-position: 0% 50%;
+.hero {
+  --hero-height-small: 600px;
+  --hero-height: 900px;
+  --hero-fade: 26%;
 }
 
-.mainHeroContentWrap {
-  max-width: 768px;
-  margin: 0 auto;
+// Low sun between the rocks, slowly coming and going.
+.heroLight {
+  position: absolute;
+  left: 24%;
+  top: 12%;
+  width: 44%;
+  height: 74%;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, .17), rgba(255, 214, 150, 0));
+  pointer-events: none;
 }
 
-.contentHero {
-  margin-top: spacing(64);
+@keyframes light {
+  from {
+    opacity: .2;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.heroIntroBlock {
-  max-width: 768px;
-  margin: 0 auto;
-  padding-bottom: 64px;
+@include motion {
+  .heroLight {
+    animation: light 9s ease-in-out infinite alternate;
+  }
 }
 
 .header {
-  margin-top: spacing(64);
-  text-align: center;
-  background-image: linear-gradient(color(accent), color(accentDark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  @include page-title(clamp(38px, 5vw, 74px));
 }
 
-/**
- * `traitsHeading` and `puppyHeading` were bare, unclassed <h3>s directly
- * under the <h1> above -- no <h2> in between. Promoted to <h2> so the
- * outline doesn't skip a level; this class pins them at the h3 size,
- * line-height and UA-default margin (1em, resolved against this element's
- * own pinned font-size) they had before, so nothing moves or resizes.
- */
 .sectionHeading {
-  font-size: font-size(h3);
-  line-height: line-height(h3);
-  margin: 1em 0;
+  @include section-title;
+  margin-bottom: spacing(32);
 }
 
-.heroImage {
-  height: 700px;
-  position: relative;
-  overflow: hidden;
+.intro {
+  @include wrap;
+  display: grid;
+  gap: spacing(32) spacing(64);
+  padding-block: 56px spacing(80);
+
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 56px 136px;
+  }
 }
 
-.contentRow {
-  display: flex;
+.introText {
+  @include lead;
+}
+
+.traits {
+  display: grid;
   align-items: center;
-  flex-direction: column;
-  margin-top: spacing(64);
-  justify-content: space-between;
-}
+  background-color: color(accentBackground);
 
-.asideBlock {
-  padding: spacing(20);
-  width: 100%;
-  height: 500px;
-  position: relative;
-  max-width: 768px;
-}
-
-.asideBlockImage {
-  width: 100%;
-  height: 300px;
-}
-
-.contentBlock {
-  max-width: 768px;
-  width: 100%;
-}
-
-.puppyContainer {
-  max-width: 768px;
-  margin: 0 auto;
-  padding-top: spacing(32);
-  padding-bottom: spacing(64);
-}
-
-.puppyContainerCta {
-  top: spacing(32);
-  position: relative;
-}
-
-
-@media screen and (min-width: 768px) {
-  .blogPreviewCard {
-    width: calc(50% - 24px);
-    margin: spacing(8);
+  @include split-up {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+}
 
-  .contentRow {
-    align-items: center;
-    flex-direction: row;
+.traitsPhoto {
+  height: 120vw;
+
+  @include split-up {
+    height: 860px;
   }
+}
 
-  .blogWrapper {
-    display: flex;
-    flex-direction: row;
+.traitsText {
+  max-width: 720px;
+  padding: 72px clamp(20px, 5.6vw, 80px);
+}
+
+.puppies {
+  @include wrap;
+  display: grid;
+  gap: spacing(64) spacing(24);
+  align-items: start;
+  padding-block: 88px 104px;
+
+  @include split-up {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding-block: 136px 152px;
+  }
+}
+
+.motherPhoto {
+  aspect-ratio: 1290 / 860;
+}
+
+.puppiesText {
+  max-width: 640px;
+  padding-top: 56px;
+
+  p {
+    margin: spacing(20) 0 36px;
+    font-size: 18px;
+    line-height: 32px;
+  }
+}
+
+.puppiesHeading {
+  @include section-title;
+  font-size: clamp(32px, 3.3vw, 48px);
+  line-height: 1.2;
+}
+
+.pupsPhoto {
+  aspect-ratio: 1 / 1;
+
+  @include split-up {
+    margin-top: 184px;
   }
 }

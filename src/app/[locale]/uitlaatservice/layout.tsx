@@ -12,7 +12,7 @@ export async function generateMetadata(
         locale: (await params).locale as Locale,
         key: 'uitlaatservice',
         path: '/uitlaatservice',
-        image: ogImage('uitlaatservice'),
+        image: ogImage('uitlaatservice-2027'),
     });
 }
 
@@ -28,7 +28,7 @@ export default async function Layout(
         name: t('uitlaatservice.title'),
         description: t('uitlaatservice.description'),
         path: '/uitlaatservice',
-        image: '/images/og/uitlaatservice.jpg',
+        image: '/images/og/uitlaatservice-2027.jpg',
         lowPrice: 51.75,
         highPrice: 257.75,
         offerCount: 5,
