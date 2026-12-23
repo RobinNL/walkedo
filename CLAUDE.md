@@ -518,9 +518,9 @@ the types describe the React that actually runs.
   1920px or less (`images/portretten/`, `uitlaatservice/honden-uitlaten-arnhem-*`)
   and stopped using the `honden-*.png` files, `opvang/hond-op-bank.png`,
   `opvang/dagopvang-walkedo-arnhem.png`, the old heroes, the home page video with
-  its poster, and the TTFs in `fonts/sora`. Those are still there, and so are the
-  camera originals in `images/2027-portrets` (86 MB): nothing references them, but
-  everything in `public/` ships with each deploy.
+  its poster, and the TTFs in `fonts/sora`. Those are still there: nothing
+  references them, but everything in `public/` ships with each deploy. The camera
+  originals (`images/2027-portrets`) were removed and are kept outside the repo.
 - **21 files / 15.6 MB in `public/` are unreferenced.** Scan them with a
   basename grep across `src components lib styles messages _posts`, plus
   `next.config.mjs` and `public/favicon/site.webmanifest`. **Beware dynamic
