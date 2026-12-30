@@ -276,6 +276,35 @@ The news hero alone: 706 KB → 225 KB.
 
 ---
 
+## The home page video
+
+The still image behind the video is the largest element on the page, so it decides
+the LCP. Measured on a throttled phone (1.6 Mbit/s, 150 ms, CPU 4x, local build,
+median of 3), December 2026:
+
+| | before | after |
+|---|---|---|
+| LCP | 3.8 s | 1.7 s |
+| Still image on a phone | 284 KB | 46 KB |
+| Video on a phone | 3157 KB | 1463 KB (AV1) / 1374 KB (HEVC) |
+| Video on a desktop | 3157 KB | 1807 KB (AV1) |
+
+- **The still is a `<picture>` behind the video, not its `poster`.** A poster is one
+  file for all screens and cannot get `fetchPriority`. With a 102 KB WebP as `poster`
+  the LCP was still 3.3 s: it competed with the scripts and the video.
+- **Sources, in this order:** AV1 720p from 768px, AV1 540p, HEVC 540p on phones
+  (iPhones without AV1), and `walkedo-intro.mp4` (H.264) for the rest, such as Safari
+  on an M1 or M2 Mac.
+- **Encode from the 1080p version in git**, not from the file in `public/`:
+  `git show 19fd68f:public/videos/walkedo-intro.mp4`. The older, larger ones are
+  different cuts. Settings: `libsvtav1 -preset 4 -crf 56` (720p) and `-crf 54` (540p),
+  `libx265 -preset slow -crf 36 -tag:v hvc1`, all `fps=25`, `-g 300`, `+faststart`.
+- **VMAF against that source:** 69.5 for AV1 720p, 73.3 for a fresh H.264 encode with
+  the settings of the current file.
+- `walking-dogs-hero-poster.jpg` is not used any more; it is the source of both WebPs.
+
+---
+
 ## The image cache could be poisoned by a HEAD request (FIXED in Next 16)
 
 This is the bug the upgrade was for. **Reproduced on 14.2.4 before upgrading and
@@ -522,7 +551,7 @@ the types describe the React that actually runs.
 
 ## Known, deliberately not done
 
-- **`public/` is 26 MB; keep it that way.** It was 140 MB until the photos in use
+- **`public/` is 30 MB; keep it that way.** It was 140 MB until the photos in use
   were exported to WebP (1920px wide, portraits 1440px) and the unused ones were
   moved out of the repo. Put a new photo through the same export before adding it:
   phone and camera originals are megabytes each and **carry the GPS location** where
