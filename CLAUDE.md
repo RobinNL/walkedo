@@ -334,6 +334,31 @@ export and variable name, so keep one of the two when merging.
 
 ---
 
+## Google Tag Manager loads last
+
+**`src/app/shared/tag-manager.tsx` loads it with `lazyOnload`**, after the page has
+finished loading. It only loads Google Analytics here, but that is about 300 KB.
+`<GoogleTagManager>` from `@next/third-parties` cannot do this, so that package is gone.
+The `feature/2027-redesign` branch still imports it.
+
+Same conditions as the video table, median of 3, December 2026:
+
+| | LCP before | LCP after | visit recorded before | after |
+|---|---|---|---|---|
+| `/nl` | 1.7 s | 1.4 s | 6.5 s | 7.9 s |
+| `/nl/uitlaatservice` | 1.9 s | 1.7 s | 4.2 s | 4.6 s |
+| `/nl/northern-Inuit-dog` | 2.5 s | 1.9 s | 4.5 s | 4.9 s |
+| `/nl`, desktop, 10 Mbit/s | 0.5 s | 0.4 s | 1.2 s | 1.5 s |
+
+- On `/nl` the video also starts sooner on a phone: 6.5 s to 5.2 s.
+- **Someone who leaves before "visit recorded" is not counted**, so expect slightly
+  fewer short visits in Analytics from this change on.
+- Someone who clicks on within the first moments is counted, but not their first page.
+- **Block `*google-analytics.com*` when testing**, also on localhost: the tag fires
+  there too, so test visits can end up in the statistics.
+
+---
+
 ## The image cache could be poisoned by a HEAD request (FIXED in Next 16)
 
 This is the bug the upgrade was for. **Reproduced on 14.2.4 before upgrading and
