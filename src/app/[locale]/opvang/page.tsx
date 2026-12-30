@@ -11,7 +11,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const t = await getTranslations('opvang');
 
     return (
-        <main>
+        <>
             <div className={Styles.heroImage}>
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <div className={Styles.contentRow}>
 
                     <div className={Styles.contentBlock}>
-                        <h3>{t('benefitsHeading')}</h3>
+                        <h2 className={Styles.sectionHeading}>{t('benefitsHeading')}</h2>
                         <p>{t('benefitsIntro')}</p>
                         <WalkedoList items={[
                             t('benefits.weekendOrHoliday'),
@@ -76,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
 
                 <div>
-                    <h3>{t('pricingHeading')}</h3>
+                    <h2 className={Styles.sectionHeading}>{t('pricingHeading')}</h2>
                     <div className={Styles.tablePricingRow}>
                         <table>
                             <thead>
@@ -124,6 +124,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             </div>
 
-        </main>
+        </>
     );
 }

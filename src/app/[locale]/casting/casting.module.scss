@@ -3,6 +3,8 @@
 @import "styles/functions";
 
 .page {
+  display: flex;
+  flex-direction: column;
   background-color: color(black);
 }
 
@@ -13,7 +15,7 @@
 .hero {
   display: flex;
   flex-direction: column;
-  // `main` is a flex column, where auto margins would shrink this to its content.
+  // `.page` is a flex column, where auto margins would shrink this to its content.
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;

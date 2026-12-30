@@ -1,11 +1,14 @@
 import Styles from './global-footer.module.scss';
 import Image from 'next/image';
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { MAPS_URL, PHONE, PHONE_DISPLAY, WHATSAPP_URL } from "../../../lib/contact";
 import LanguageSwitcher from "./language-switcher";
 
 export const GlobalFooter = () => {
     const t = useTranslations('footer');
+    const locale = useLocale() as Locale;
 
     return (
         <footer className={Styles.footer}>
@@ -15,6 +18,9 @@ export const GlobalFooter = () => {
             <div className={Styles.footerMainSection}>
                 <h3>{t('contactHeading')}</h3>
                 <Image src={'/images/whatsapp-walkedo.png'} width={200} height={200} alt={t('whatsappAlt')}/>
+                {/* The QR code is no use to someone who is already on their phone. */}
+                <a className={Styles.whatsappLink} href={WHATSAPP_URL} target={'_blank'}
+                   rel={'noopener noreferrer'}>{t('whatsappLink')}</a>
             </div>
 
             <div className={Styles.footerWrapper}>
@@ -45,7 +51,7 @@ export const GlobalFooter = () => {
                         <li>
                             <p className={Styles.footerLabel}>{t('address')}</p>
                             <a target={'_blank'} rel={'noopener noreferrer'}
-                               href={'https://www.google.nl/maps/place/Walkedo/@52.0084452,5.8862349,17z'}
+                               href={MAPS_URL}
                                className={Styles.footerValue}>Karmelitessenlaan 26, 6816PK Arnhem</a>
                         </li>
                         <li>
@@ -62,6 +68,15 @@ export const GlobalFooter = () => {
                             <p className={Styles.footerLabel}>{t('email')}</p>
                             <a href={"mailto:woof@walkedo.com"}
                                className={Styles.footerValue}>woof@walkedo.com</a>
+                        </li>
+                        <li>
+                            <p className={Styles.footerLabel}>{t('phone')}</p>
+                            <a href={`tel:${PHONE}`}
+                               className={Styles.footerValue}>{PHONE_DISPLAY[locale]}</a>
+                        </li>
+                        <li>
+                            <p className={Styles.footerLabel}>{t('openingHours')}</p>
+                            <p className={Styles.footerValue}>{t('openingHoursValue')}</p>
                         </li>
                     </ul>
                 </div>

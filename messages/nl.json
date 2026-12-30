@@ -1,16 +1,16 @@
 {
     "metadata": {
         "home": {
-            "title": "Hondenservice",
+            "title": "Hondenservice in Arnhem: uitlaten & opvang",
             "description": "Walkedo is een alles omvattende hondenservice in Arnhem Noord. Laat je hond uitlaten, vind opvang voor je hond, of cast een wolf lookalike hond voor op de foto of video."
         },
         "uitlaatservice": {
-            "title": "Uitlaatservice Arnhem Noord & Oosterbeek",
+            "title": "Hondenuitlaatservice Arnhem Noord & Oosterbeek",
             "description": "Laat je hond uitgelaten worden met zorg samengestelde speciale kleine groepen. Zo kunnen ze de energie kwijt en lekker socialiseren in Arnhem Noord en Oosterbeek"
         },
         "opvang": {
             "title": "Hondenopvang in Arnhem",
-            "description": "Een hond is een vriend voor het leven. Maar soms moet of wil je ook even ver weg van huis en dan is het niet altijd mogelijk om je hond mee te nemen."
+            "description": "Hondenopvang bij Walkedo thuis in Arnhem: ruime tuin, een eigen plekje en elke werkdag mee wandelen. Voor klanten van de uitlaatservice, vanaf €20 per dag."
         },
         "dagopvang": {
             "title": "Hondendagopvang in Arnhem",
@@ -64,6 +64,7 @@
     "footer": {
         "contactHeading": "Neem vrijblijvend contact op",
         "whatsappAlt": "whatsapp QR code",
+        "whatsappLink": "Stuur een WhatsApp-bericht",
         "dogSilhouetteAlt": "silhouette van honden",
         "certificates": "Certificaten",
         "certificateAlt": {
@@ -76,8 +77,11 @@
         "kvk": "KVK",
         "bank": "Bankgegevens",
         "email": "Email",
+        "phone": "Telefoon",
+        "openingHours": "Openingstijden",
+        "openingHoursValue": "Maandag t/m vrijdag, 08:30 - 17:30",
         "links": "Links",
-        "linkUitlaatservice": "Honden Uitlaatservice",
+        "linkUitlaatservice": "Hondenuitlaatservice",
         "linkOpvang": "Opvang",
         "linkDagopvang": "Dagopvang",
         "linkFreeDays": "Vrije dagen",
@@ -139,7 +143,7 @@
     },
     "uitlaatservice": {
         "heroAlt": "honden in arnhem",
-        "title": "Honden uitlaatservice",
+        "title": "Hondenuitlaatservice in Arnhem",
         "intro": "Al vanaf €15 per week loop ik één of meerdere keren met je hond in een van de leuke Walkedo groepen. We reserveren van tevoren vaste tijdslots zodat je zeker weet wanneer je hond wordt opgehaald. Minder zorgen voor jou en een blije hond die thuis op je wacht of je thuis weer begroet. Ontdek alle voordelen van de uitlaatservice.",
         "benefitsHeading": "Alle voordelen op een rijtje",
         "benefitsIntro": "Walkedo is een exclusieve hondenuitlaatservice. Wij hanteren kleinere groepen dan de meeste partijen zodat je hond minder lang in de bus zit en meer persoonlijke aandacht krijgt tijdens de wandeling. Ontdek alle voordelen van de Walkedo hondenuitlaatservice.",

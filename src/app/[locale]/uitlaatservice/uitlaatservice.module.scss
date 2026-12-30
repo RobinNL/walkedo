@@ -58,6 +58,17 @@
   background-image: linear-gradient(color(accent), color(accentDark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+/**
+ * "Hondenuitlaatservice" is one word of 11em, wider than a phone at the normal
+ * h1 size. It is the term people search for, so it scales down to fit on one
+ * line rather than being hyphenated.
+ */
+.header:lang(nl) {
+  font-size: min(#{font-size(h1)}, calc((100vw - 2 * #{$container-horizontal-spacing}) / 11.2));
+  line-height: 1.125;
 }
 
 .stepHeader {

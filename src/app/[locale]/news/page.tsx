@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const { wide, wideSizes, tall: { alt, ...tall } } = heroImage(t('heroAlt'));
 
     return (
-        <main>
+        <>
             <div className={Styles.hero}>
                 <div className={Styles.heroStage}>
                     <picture>
@@ -61,6 +61,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         {posts.map((post) => <ArticlePreview post={post} key={post.slug}/>)}
                     </div>}
             </div>
-        </main>
+        </>
     );
 }

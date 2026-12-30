@@ -41,6 +41,23 @@
     border-bottom: 1px solid color(background-accent);
 }
 
+.whatsappLink {
+    display: block;
+    width: fit-content;
+    margin: spacing(12) auto 0;
+    padding: spacing(12) spacing(32);
+    border-radius: radius(round);
+    background: color(white);
+    color: color(primary);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:focus-visible {
+        outline: 2px solid color(accent);
+        outline-offset: 3px;
+    }
+}
+
 .footerContainer {
     max-width: $container-width;
     width: 100%;

@@ -190,8 +190,13 @@ proper fix that note anticipated.
 
 ## Locale detection
 
-`src/proxy.ts`. Order: `NEXT_LOCALE` cookie → geo header → `Accept-Language`
-→ `en`.
+`src/proxy.ts`. Order: `NEXT_LOCALE` cookie → geo header → `Accept-Language`.
+Another language than Dutch or English gets `en`; **no language at all gets `nl`**.
+
+That last case is Googlebot, which sends no `Accept-Language`. It used to get
+`en`, and Search Console (December 2026) showed the result: Google had indexed
+`https://walkedo.com/` with the English home page as its content and dropped `/en`
+as a duplicate of it.
 
 **The file is `proxy.ts`, not `middleware.ts`.** Next 16 renamed the convention
 and warns on every build if you use the old name (`The "middleware" file
@@ -216,6 +221,10 @@ The unprefixed redirect is content-negotiated per visitor, so it sets
 `Cache-Control: private, no-store` and `Vary: Accept-Language, Cookie`. Do not
 let that redirect become shared-cacheable — one cached copy pins every later
 visitor to one language.
+
+**hreflang lives in the HTML and the sitemap only** (`nl-NL`, `en`, `x-default` =
+`/nl`). `alternateLinks: false` in `src/i18n/routing.ts` stops next-intl adding an
+HTTP `Link` header that said `nl` and an unprefixed `x-default`.
 
 **The `NEXT_LOCALE` cookie is written client-side, by the footer language
 switcher** (`src/layout/footer/language-switcher.tsx`), not by the proxy.
@@ -485,8 +494,8 @@ the types describe the React that actually runs.
 - **Rates and the monthly formula live in `lib/pricing.ts`** (rate x days per
   week x (52 - 8) weeks / 12, rounded up to whole euros). The pricing blocks, the
   JSON-LD offers and `/vrije-dagen` all read from it. Some texts repeat the numbers by hand: the
-  `uitlaatservice` `intro` and `subscriptionBody` and the `voorwaarden`
-  paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
+  `uitlaatservice` `intro` and `subscriptionBody`, the `opvang` description under
+  `metadata` and the `voorwaarden` paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
 - **The 5x per week tier is hidden on purpose** (`TIERS`), although Walkedo works
   Monday to Friday.
 - **Every year: replace the dates in `lib/free-days.ts`.** The year, weekdays and
@@ -494,6 +503,20 @@ the types describe the React that actually runs.
   `vrije-dagen-<year>` posts, which redirect to it.
 - **When a PDF in `public/files/` changes, bump the `?v=` in the link to it.**
   Files there are cached for 7 days and the CDN keys on the query string.
+
+---
+
+## Contact details
+
+- **`lib/contact.ts` holds the phone number, opening hours and map link** for the
+  footer and the LocalBusiness data. Keep them the same as in the Google Business
+  Profile. The opening hours are also written out in `footer.openingHoursValue` in
+  both message files.
+- **The WhatsApp QR code goes through `me-qr.com`**, a third party. The link below it
+  goes straight to `wa.me`.
+- **The sign-up form in the HTML is an `inert` copy**, the `Suspense` fallback in
+  `aanmelden/page.tsx`. It gives crawlers the text. Do not make it interactive:
+  without JavaScript, submitting it would put the answers in the URL.
 
 ---
 
@@ -578,6 +601,7 @@ curl -sI -H 'RSC: 1' localhost:3210/nl/opvang | grep -iE '^HTTP|location'  # -> 
 # locale detection
 curl -sI -H 'Accept-Language: nl-NL' localhost:3210/ | grep -i location   # -> /nl
 curl -sI -H 'Accept-Language: de-DE' localhost:3210/ | grep -i location   # -> /en
+curl -sI localhost:3210/ | grep -i location                               # -> /nl (Googlebot)
 
 # static checks
 npm run lint && npm run typecheck && npm audit

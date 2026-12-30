@@ -50,6 +50,16 @@
   }
 }
 
+/**
+ * The section headings were <h3>s. They are <h2>s now, so the outline shows them
+ * as main sections; this pins them at the size and margin they had as <h3>.
+ */
+.sectionHeading {
+  font-size: font-size(h3);
+  line-height: line-height(h3);
+  margin: 1em 0;
+}
+
 .contentHero {
   margin-top: spacing(64);
 }

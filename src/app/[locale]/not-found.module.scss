@@ -3,6 +3,8 @@
 @import "styles/functions";
 
 .notHereContainer {
+    display: flex;
+    flex-direction: column;
     top: $global-navbar-height;
     padding: spacing(64);
     text-align: center;
