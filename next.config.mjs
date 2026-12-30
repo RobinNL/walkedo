@@ -64,6 +64,15 @@ const renamedSegments = [
     ['/:locale(nl|en)/berichten/:slug', '/:locale/posts/:slug'],
 ];
 
+// The yearly "vrije dagen" posts, replaced by the /vrije-dagen page. These must
+// come before the two lists above: /berichten/:slug would otherwise match first
+// and send visitors through an extra redirect.
+const retiredPosts = [
+    ['/berichten/vrije-dagen-(2025|2026)', '/nl/vrije-dagen'],
+    ['/:locale(nl|en)/berichten/vrije-dagen-(2025|2026)', '/:locale/vrije-dagen'],
+    ['/:locale(nl|en)/posts/vrije-dagen-(2025|2026)', '/:locale/vrije-dagen'],
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
@@ -281,7 +290,7 @@ const nextConfig = {
             // 301 is what every crawler and SEO tool understands without
             // ambiguity, and these are the redirects carrying the site's
             // existing rankings across.
-            ...[...legacyPaths, ...renamedSegments].map(([source, destination]) => ({
+            ...[...retiredPosts, ...legacyPaths, ...renamedSegments].map(([source, destination]) => ({
                 source,
                 destination,
                 statusCode: 301,

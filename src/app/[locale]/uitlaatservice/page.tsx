@@ -49,7 +49,6 @@ export default function Page() {
                         <WalkedoList items={[
                             t('benefits.smallGroups'),
                             t('benefits.shortTravel'),
-                            t('benefits.puppyGroups'),
                             t('benefits.curatedGroups'),
                             t('benefits.extraServices'),
                         ]}/>
@@ -71,7 +70,7 @@ export default function Page() {
                         <p>
                             {t.rich('subscriptionBody', {
                                 link: (chunks) => (
-                                    <Link href={'/posts/introductie-abonnementen'}>{chunks}</Link>
+                                    <Link href={'/vrije-dagen'}>{chunks}</Link>
                                 ),
                             })}
                         </p>
@@ -80,7 +79,7 @@ export default function Page() {
                     <div className={Styles.calendarLink}>
                         <Image src={'/images/calendar.svg'} className={Styles.calendarIcon}
                                alt={t('calendarAlt')} width={20} height={20}/>
-                        <Link href={'/posts/vrije-dagen-2026'} className={Styles.calendarLink}>
+                        <Link href={'/vrije-dagen'} className={Styles.calendarLink}>
                             {t('calendarLink')}
                         </Link>
                     </div>

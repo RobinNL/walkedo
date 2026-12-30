@@ -24,3 +24,12 @@ export const RenderDate = ({ date, short, locale }: {
         timeZone: 'UTC',
     }).format(value);
 }
+
+/** An ISO yyyy-mm-dd date with its weekday and without the year: "maandag 29 maart". */
+export const renderWeekdayDate = (date: string, locale: Locale) =>
+    new Intl.DateTimeFormat(LOCALE_TAG[locale], {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC',
+    }).format(new Date(date));

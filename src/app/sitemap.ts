@@ -13,6 +13,7 @@ const STATIC_PATHS = [
     "/opvang",
     "/opvang/voorwaarden",
     "/dagopvang",
+    "/vrije-dagen",
     "/northern-Inuit-dog",
     "/casting",
     "/news",

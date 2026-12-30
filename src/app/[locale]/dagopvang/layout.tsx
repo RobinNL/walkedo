@@ -4,6 +4,7 @@ import { ogImage, pageMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 import { JsonLd } from "@/app/shared/json-ld";
 import { service } from "@/app/shared/structured-data";
+import { monthlyPrice, TIERS } from "../../../../lib/pricing";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ locale: string }> },
@@ -22,17 +23,16 @@ export default async function Layout(
     const locale = (await params).locale as Locale;
     const t = await getTranslations({ locale, namespace: 'metadata' });
 
-    // The subscription prices the page shows: five monthly tiers, from one day
-    // a week at €71,10 up to five days a week at €335,50.
+    // The subscription tiers priced on the page, cheapest to most expensive.
     const schema = service({
         locale,
         name: t('dagopvang.title'),
         description: t('dagopvang.description'),
         path: '/dagopvang',
         image: '/images/og/dagopvang.jpg',
-        lowPrice: 71.10,
-        highPrice: 335.50,
-        offerCount: 5,
+        lowPrice: monthlyPrice('dagopvang', TIERS[0]),
+        highPrice: monthlyPrice('dagopvang', TIERS[TIERS.length - 1]),
+        offerCount: TIERS.length,
         unitCode: 'MON',
     });
 
