@@ -2,9 +2,11 @@
 title: "Introducing subscriptions"
 date: 2024-11-09
 image: /images/berichten/introductie-abonnementen.jpg
-description: "From 1 January, Walkedo moves from strip cards to straightforward monthly subscriptions, with six weeks of days off already built into the price."
-alt: "A calendar and a dog lead on a table"
+description: "From 1 January, Walkedo moves from strip cards to straightforward monthly subscriptions, with days off already built into the price."
+alt: "A wolf-like dog looking to the side among the heather in soft sunlight"
 ---
+
+**Please note:** the amounts and the six weeks off in this post from 2024 no longer apply. See the [current rates](/en/uitlaatservice) and read how [days off](/en/vrije-dagen) are accounted for now.
 
 The last newsletter announced that from 1 January I will be moving to subscriptions.
 

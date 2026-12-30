@@ -480,31 +480,49 @@ the types describe the React that actually runs.
 
 ---
 
+## Prices and free days
+
+- **Rates and the monthly formula live in `lib/pricing.ts`** (rate x days per
+  week x (52 - 8) weeks / 12, rounded up to whole euros). The pricing blocks, the
+  JSON-LD offers and `/vrije-dagen` all read from it. Some texts repeat the numbers by hand: the
+  `uitlaatservice` `intro` and `subscriptionBody` and the `voorwaarden`
+  paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
+- **The 5x per week tier is hidden on purpose** (`TIERS`), although Walkedo works
+  Monday to Friday.
+- **Every year: replace the dates in `lib/free-days.ts`.** The year, weekdays and
+  count on `/vrije-dagen` follow from them. That page replaced the yearly
+  `vrije-dagen-<year>` posts, which redirect to it.
+- **When a PDF in `public/files/` changes, bump the `?v=` in the link to it.**
+  Files there are cached for 7 days and the CDN keys on the query string.
+
+---
+
 ## Known, deliberately not done
 
-- **`public/` is 97 MB**, almost all photographs, with the largest stored as
-  PNG (`honden-3.png` is 5.4 MB). No WebP/AVIF sources anywhere. Recompressing
-  and downscaling the sources is the single biggest remaining win — it would cut
-  both the cold-transform time and the deploy size. Deferred as an explicit
-  scope decision, not an oversight.
-- **21 files / 15.6 MB in `public/` are unreferenced.** Scan them with a
-  basename grep across `src components lib styles messages _posts`, plus
-  `next.config.mjs` and `public/favicon/site.webmanifest`. **Beware dynamic
-  paths**: `ogImage(name)` in `src/i18n/metadata.ts` builds
-  `/images/og/${name}.jpg`, and `site.webmanifest` references the
-  `web-app-manifest-*.png` icons. Neither shows up in a naive path grep.
-  Current list includes `walking-dogs-hero.jpg` (2.3 MB),
-  `inuit-dog/northern-inuit-grass.jpeg` (3.8 MB),
-  `opvang/hond-genieten-zon.jpeg` (3.4 MB), and several near-duplicate pairs
-  (`opvang-3.jpg` is used, `opvang-3.jpeg` is not).
-- **Four hero images still pass `objectPosition` as a prop while their CSS class
-  also sets `object-position: 0% 0%`** (`opvang:18`, `casting:26`,
-  `dagopvang:20`, `northern-Inuit-dog:28`). The inline style wins, so the props
+- **`public/` is 26 MB; keep it that way.** It was 140 MB until the photos in use
+  were exported to WebP (1920px wide, portraits 1440px) and the unused ones were
+  moved out of the repo. Put a new photo through the same export before adding it:
+  phone and camera originals are megabytes each and **carry the GPS location** where
+  they were taken, and everything in `public/` can be downloaded.
+- **The post photos in `images/berichten/` stay JPG on purpose.** They double as the
+  `og:image` of the article, and not every app shows a WebP in a link preview.
+- **Two unused photos are still there for the `feature/2027-redesign*` branches:**
+  `news/news-header.jpg` and `inuit-dog/northern-inuit-dog-parent-child.jpg`. Those
+  branches also still use the old `.jpg`/`.png` names of the exported photos, so
+  after a merge their paths need the `.webp` ones.
+- **To find unreferenced files**, grep their paths across `src components lib styles
+  messages _posts`, plus `next.config.mjs` and `public/favicon/site.webmanifest`.
+  **Beware dynamic paths**: `ogImage(name)` in `src/i18n/metadata.ts` builds
+  `/images/og/${name}.jpg`, and the galleries on `/uitlaatservice` and `/dagopvang`
+  build theirs from a photo number.
+- **Two hero images still pass `objectPosition` as a prop while their CSS class
+  also sets `object-position: 0% 0%`** (`opvang:18`,
+  `dagopvang:20`). The inline style wins, so the props
   are what render. Left alone because rationalising them is an art-direction
   decision, not a performance one.
 - **`getAllPosts()` fully parses every markdown file** — including shiki
   highlighting via `rehype-pretty-code` — just to render the news listing, which
-  only needs title/date/slug. Build-time cost only, 14 files, not currently
+  only needs title/date/slug. Build-time cost only, 10 files, not currently
   worth fixing.
 - **The SCSS is still on `@import`, not `@use`/`@forward`.** 21 files, silenced
   via `sassOptions.silenceDeprecations: ['import']`. Dart Sass will remove
@@ -548,7 +566,7 @@ curl -s -o /dev/null -w '%{http_code}\n' 'localhost:3210/_next/image?url=%2Fimag
 
 # HEAD must NOT poison the image cache: both lines must show the same
 # non-zero Content-Length. A zero here is the Next 14 regression coming back.
-IMG='localhost:3210/_next/image?url=%2Fimages%2Fcasting%2Ffilm-productie.jpg&w=1080&q=75'
+IMG='localhost:3210/_next/image?url=%2Fimages%2Fcasting%2Fkoda-casting-highfive.webp&w=1080&q=75'
 curl -sI -H 'Accept: image/webp,*/*' "$IMG" | grep -i content-length
 curl -s -D- -o /dev/null -H 'Accept: image/webp,*/*' "$IMG" | grep -i content-length
 
@@ -574,3 +592,10 @@ above 1024px, 2 above 600px and 1 below, autoplay every 7s, pause on hover, and
 loop past the last photo without a visible jump. The loop works by rendering the
 slides three times and silently correcting the scroll position back to the
 middle copy — if you see it snap, that correction is the thing to look at.
+
+The second carousel there (nature expedition 2026) uses the `wide` variant: one
+large landscape photo with its neighbours peeking in. So does the third (Ede
+2026), where the two portrait photos share one slide. The photographers'
+watermarks at the bottom of the expedition photos must stay visible, so do not crop them
+and do not add the hover zoom of the first carousel. On the Northern Inuit page,
+check that the navbar does not cover Koda's head in the hero.

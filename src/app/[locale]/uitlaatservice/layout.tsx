@@ -4,6 +4,7 @@ import { ogImage, pageMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 import { JsonLd } from "@/app/shared/json-ld";
 import { service } from "@/app/shared/structured-data";
+import { monthlyPrice, TIERS } from "../../../../lib/pricing";
 
 export async function generateMetadata(
     { params }: { params: Promise<{ locale: string }> },
@@ -22,16 +23,16 @@ export default async function Layout(
     const locale = (await params).locale as Locale;
     const t = await getTranslations({ locale, namespace: 'metadata' });
 
-    // The five subscription tiers priced on the page, €51,75 to €257,75 a month.
+    // The subscription tiers priced on the page, cheapest to most expensive.
     const schema = service({
         locale,
         name: t('uitlaatservice.title'),
         description: t('uitlaatservice.description'),
         path: '/uitlaatservice',
         image: '/images/og/uitlaatservice.jpg',
-        lowPrice: 51.75,
-        highPrice: 257.75,
-        offerCount: 5,
+        lowPrice: monthlyPrice('uitlaatservice', TIERS[0]),
+        highPrice: monthlyPrice('uitlaatservice', TIERS[TIERS.length - 1]),
+        offerCount: TIERS.length,
         unitCode: 'MON',
     });
 

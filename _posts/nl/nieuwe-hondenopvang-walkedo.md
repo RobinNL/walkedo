@@ -3,7 +3,7 @@ title: "De nieuwe hondenopvang van Walkedo"
 date: 2025-12-31
 image: /images/berichten/nieuwe-hondenopvang-walkedo.jpg
 description: "Een hondenopvang bouwen in Arnhem: de vergunningen, de fouten, en het geisoleerde, geventileerde en geluidsdichte resultaat dat eind maart klaar is."
-alt: "De bouwplaats van de nieuwe Walkedo hondenkennel"
+alt: "Een wolfachtige hond met een rode halsband rent vrolijk door het hoge gras op de camera af"
 ---
 
 Een hondenopvang starten brengt een hoop geregel met zich mee. Het bouwen van een geschikte kennel, vergunningen, papieren en een nieuwe manier van aanpak. In het kort neem ik jullie even mee in het proces van het ontstaan van de hondenkennel op de Karmelitessenlaan in Arnhem.

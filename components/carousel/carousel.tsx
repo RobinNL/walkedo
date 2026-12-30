@@ -51,6 +51,11 @@ const TRANSITION_MS = 1600;
 type CarouselProps = {
     /** One node per slide. Cloned internally; keys are assigned here. */
     slides: readonly { key: string; node: ReactNode }[];
+    /**
+     * For landscape photos: one large slide in the middle with its neighbours
+     * peeking in on both sides, instead of 3/2/1 slides per view.
+     */
+    wide?: boolean;
     /** ms between automatic advances. 0 disables autoplay entirely. */
     autoPlaySpeed?: number;
     /** Accessible name for the whole region, e.g. "Photo gallery". */
@@ -61,6 +66,7 @@ type CarouselProps = {
 
 export function Carousel({
     slides,
+    wide = false,
     autoPlaySpeed = 7000,
     label,
     previousLabel,
@@ -311,7 +317,7 @@ export function Carousel({
                     slides.map((slide, index) => (
                         <li
                             key={`${copy}-${slide.key}`}
-                            className={Styles.slide}
+                            className={`${Styles.slide} ${wide ? Styles.slideWide : ''}`}
                             // Only the middle copy is the real content; the other
                             // two exist to make the loop seamless and would
                             // otherwise be announced as duplicates.

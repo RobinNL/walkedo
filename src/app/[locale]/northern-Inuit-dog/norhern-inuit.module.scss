@@ -4,7 +4,7 @@
 
 .heroImageInner {
   object-fit: cover;
-  object-position: 0% 50%;
+  object-position: 50% 50%;
 }
 
 .mainHeroContentWrap {
@@ -44,9 +44,42 @@
 }
 
 .heroImage {
-  height: 700px;
+  height: 600px;
   position: relative;
   overflow: hidden;
+}
+
+// The low sun at the top right of the photo, slowly coming and going.
+.heroLight {
+  position: absolute;
+  right: -12%;
+  top: -20%;
+  width: 44%;
+  height: 74%;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, .17), rgba(255, 214, 150, 0));
+  pointer-events: none;
+}
+
+@keyframes light {
+  from {
+    opacity: .2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroLight {
+    animation: light 9s ease-in-out infinite alternate;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .heroImage {
+    // Grows with the photo, so that wide screens show all of Koda.
+    height: max(900px, calc(46vw + 140px));
+  }
 }
 
 .contentRow {

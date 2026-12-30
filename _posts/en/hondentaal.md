@@ -3,7 +3,7 @@ title: "Dog language"
 date: 2024-10-04
 image: /images/berichten/hondentaal.jpg
 description: "Dogs communicate constantly, mostly without a sound. A look at shaking off stress, how dogs approach one another, and the signals we tend to miss."
-alt: "Two dogs greeting each other on a walk"
+alt: "A brown dog with snow on its muzzle sitting next to a blond, long-haired dog in a snowy field"
 ---
 
 No two dogs are the same, and the differences between breeds can be enormous. Even so, all dogs share a universal language — with each other, and with their owners.

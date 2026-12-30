@@ -23,10 +23,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <main>
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                {/* Up to 900px the height (600px) decides how wide the 3:2 photo is drawn. */}
+                <Image priority sizes='(max-width: 900px) 900px, 100vw'
+                       className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
-                       objectPosition={'50% 50%'}
-                       src={'/images/inuit-dog/northern-inuit-sand.jpg'}/>
+                       src={'/images/casting/ede-2026/koda-zandpad-rijp.webp'}/>
+                <div className={Styles.heroLight} aria-hidden={true}></div>
             </div>
             <div className={'container'}>
 
@@ -50,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                           */}
                         <Image fill={true} className={Styles.asideBlockImage}
                                sizes={'(min-width: 768px) 50vw, 100vw'}
-                               src={'/images/inuit-dog/pups-northern-inuit-dog.jpeg'}
+                               src={'/images/inuit-dog/pups-northern-inuit-dog.webp'}
                                alt={t('pupsAlt')}/>
                     </div>
 

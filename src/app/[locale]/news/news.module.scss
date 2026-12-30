@@ -2,9 +2,63 @@
 @import "styles/maps";
 @import "styles/functions";
 
-.heroImageInner {
+.hero {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  max-width: 1920px;
+  margin: $global-navbar-height auto 0;
+  overflow: hidden;
+}
+
+/**
+ * Keeps the photo and the logo at one ratio, so that the logo stays on Koda's face
+ * at every width; the hero crops it. Never narrower than the height of the hero
+ * needs. On wide screens it moves up to keep the face in the middle: the last
+ * percentage is the middle of the face as a share of the width.
+ */
+.heroStage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 380px);
+  aspect-ratio: 1080 / 1994;
+  margin-top: min(0px, 350px - 65%);
+  transform: translateX(-50%);
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
+}
+
+// Where the face is in the photo. Another crop means new percentages.
+.heroLogo {
+  position: absolute;
+  top: 17.33%;
+  left: 18.94%;
+  width: 62.73%;
+}
+
+@media screen and (min-width: 768px) {
+
+  .heroStage {
+    left: 36%;
+    width: max(100%, 1230px);
+    aspect-ratio: 1920 / 1093;
+    margin-top: min(0px, 350px - 23.2%);
+    transform: translateX(-36%);
+  }
+
+  .heroLogo {
+    top: 18.18%;
+    left: 24.18%;
+    width: 24.38%;
+  }
+
 }
 
 .mainHeroContentWrap {
@@ -13,26 +67,11 @@
   text-align: center;
 }
 
-.heroImage {
-  height: 700px;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
 .blogCategoriesHeader {
   border-bottom: 1px solid color(contrast-50);
   padding-bottom: spacing(12);
   display: flex;
   justify-content: center;
-}
-
-.blogWrapper {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  margin: 0 auto;
-  max-width: 768px;
 }
 
 .categoryLink {
@@ -65,17 +104,28 @@
   -webkit-text-fill-color: transparent;
 }
 
-.heroImage {
-  height: 700px;
-  max-width: 1920px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: $global-navbar-height;
-  position: relative;
-  overflow: hidden;
+.empty {
+  text-align: center;
 }
 
-.blogPreviewCard {
-  width: 100%;
-  margin: 0 0 spacing(20) 0;
+.articleGrid {
+  display: grid;
+  gap: spacing(24);
+  margin-top: spacing(64);
+}
+
+@media screen and (min-width: 662px) {
+
+  .articleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media screen and (min-width: 992px) {
+
+  .articleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
 }

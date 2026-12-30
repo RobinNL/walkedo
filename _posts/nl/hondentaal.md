@@ -3,7 +3,7 @@ title: "Hondentaal"
 date: 2024-10-04
 image: /images/berichten/hondentaal.jpg
 description: "Honden communiceren voortdurend, meestal zonder geluid. Over stress van je af schudden, hoe honden elkaar benaderen, en de signalen die wij missen."
-alt: "Twee honden die elkaar begroeten tijdens de wandeling"
+alt: "Een bruine hond met sneeuw op de snuit zit naast een blonde, langharige hond in een besneeuwd veld"
 ---
 
 Geen één hond is hetzelfde, verschillen tussen rassen kunnen soms enorm zijn. Toch hebben alle honden een universele taal met elkaar maar ook met hun baasjes.

@@ -8,17 +8,28 @@ import { Link } from "@/i18n/navigation";
 import { WalkedoList } from "../../../../components/list/list";
 import { WalkedoPricing } from "../../../../components/pricing/pricing";
 
-const GALLERY_IMAGES = [
-    { src: '/images/uitlaatservice/honden-1.png', width: 1826, height: 1645 },
-    { src: '/images/uitlaatservice/honden-2.png', width: 1452, height: 1816 },
-    { src: '/images/uitlaatservice/honden-3.png', width: 1454, height: 1822 },
-    { src: '/images/uitlaatservice/honden-4.png', width: 1820, height: 1360 },
-    { src: '/images/uitlaatservice/honden-5.png', width: 1457, height: 1820 },
-    { src: '/images/uitlaatservice/honden-6.png', width: 1817, height: 1025 },
-    { src: '/images/uitlaatservice/honden-7.png', width: 1455, height: 1817 },
-    { src: '/images/uitlaatservice/honden-8.png', width: 1456, height: 1817 },
-    { src: '/images/uitlaatservice/honden-9.png', width: 1811, height: 1024 },
-    { src: '/images/uitlaatservice/honden-10.png', width: 1818, height: 1366 },
+/**
+ * For the 16:9 photos. Their box is narrower than that, so it is the row height
+ * that decides how wide the photo is drawn, not the number of columns.
+ */
+const WIDE_PHOTO_SIZES = '(min-width: 768px) 50vw, 82vw';
+
+/**
+ * The gallery in display order: the number of the photo (and of its alt text),
+ * and how many of the twelve columns it gets. Every row adds up to twelve.
+ * Phones show two columns, with the widest photos across both.
+ */
+const GALLERY: readonly { photo: number; columns: number; position?: string; sizes?: string }[] = [
+    { photo: 4, columns: 6 },
+    { photo: 5, columns: 3 },
+    { photo: 7, columns: 3 },
+    { photo: 2, columns: 3 },
+    { photo: 10, columns: 5, position: '50% 15%' },
+    { photo: 1, columns: 4 },
+    { photo: 9, columns: 4, sizes: WIDE_PHOTO_SIZES },
+    { photo: 3, columns: 2 },
+    { photo: 8, columns: 2 },
+    { photo: 6, columns: 4, sizes: WIDE_PHOTO_SIZES },
 ];
 
 const STEPS = ['signup', 'meet', 'trial', 'subscription'] as const;
@@ -31,7 +42,7 @@ export default function Page() {
             <div className={Styles.heroImage}>
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
-                       src={'/images/uitlaatservice/walkedo-uitlaatservice.jpg'}/>
+                       src={'/images/uitlaatservice/walkedo-uitlaatservice.webp'}/>
             </div>
 
             <div className={'container'}>
@@ -49,7 +60,6 @@ export default function Page() {
                         <WalkedoList items={[
                             t('benefits.smallGroups'),
                             t('benefits.shortTravel'),
-                            t('benefits.puppyGroups'),
                             t('benefits.curatedGroups'),
                             t('benefits.extraServices'),
                         ]}/>
@@ -71,7 +81,7 @@ export default function Page() {
                         <p>
                             {t.rich('subscriptionBody', {
                                 link: (chunks) => (
-                                    <Link href={'/posts/introductie-abonnementen'}>{chunks}</Link>
+                                    <Link href={'/vrije-dagen'}>{chunks}</Link>
                                 ),
                             })}
                         </p>
@@ -80,7 +90,7 @@ export default function Page() {
                     <div className={Styles.calendarLink}>
                         <Image src={'/images/calendar.svg'} className={Styles.calendarIcon}
                                alt={t('calendarAlt')} width={20} height={20}/>
-                        <Link href={'/posts/vrije-dagen-2026'} className={Styles.calendarLink}>
+                        <Link href={'/vrije-dagen'} className={Styles.calendarLink}>
                             {t('calendarLink')}
                         </Link>
                     </div>
@@ -90,13 +100,16 @@ export default function Page() {
                     <h2 className={Styles.sectionHeading}>{t('galleryHeading')}</h2>
 
                     <div className={Styles.galleryGrid}>
-                        {GALLERY_IMAGES.map((image, index) => (
-                            <div className={Styles.galleryItem} key={image.src}>
-                                <Image src={image.src}
-                                       alt={t(`galleryAlt.${index + 1}`)}
+                        {GALLERY.map(({ photo, columns, position, sizes }) => (
+                            <div key={photo}
+                                 className={`${Styles.galleryItem} ${columns >= 5 ? Styles.galleryItemWide : ''}`}
+                                 style={{ '--columns': columns } as React.CSSProperties}>
+                                <Image src={`/images/uitlaatservice/honden-uitlaten-arnhem-${photo}.webp`}
+                                       alt={t(`galleryAlt.${photo}`)}
                                        className={Styles.galleryImage}
+                                       style={position ? { objectPosition: position } : undefined}
                                        fill={true}
-                                       sizes="(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 20vw"/>
+                                       sizes={sizes ?? `(min-width: 768px) ${Math.max(columns * 8, 26)}vw, ${columns >= 5 ? 100 : 60}vw`}/>
                             </div>
                         ))}
                     </div>

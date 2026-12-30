@@ -39,6 +39,10 @@
         "documenten": {
             "title": "Documents",
             "description": "Download and read all the documents we go through during your dog's intake."
+        },
+        "freeDays": {
+            "title": "Days off",
+            "description": "Walkedo works Monday to Friday. Read when Walkedo is closed, which public holidays are days off, and how this is accounted for in your monthly amount."
         }
     },
     "nav": {
@@ -76,6 +80,7 @@
         "linkUitlaatservice": "Dog Walking",
         "linkOpvang": "Boarding",
         "linkDagopvang": "Daycare",
+        "linkFreeDays": "Days off",
         "linkDocumenten": "Documents",
         "follow": "Follow us",
         "instagramAlt": "Instagram",
@@ -97,7 +102,7 @@
         "uitlaatservice": {
             "heading": "Dog Walking",
             "subheading": "Burn off energy and socialise with other dogs.",
-            "body": "Have your dog picked up once or several times a week. Dogs walk for at least an hour and never spend more than an hour in the van. Each group has six fixed slots, plus two kept free for dogs staying in boarding or for clients whose schedule does not fit the regular rounds. Groups are put together with care — there is a puppy group on Fridays and even a full doodle group. To keep travel time short, my service area is limited to Arnhem North, Schaarsbergen and the surrounding area.",
+            "body": "Have your dog picked up once or several times a week. Dogs walk for at least an hour and never spend more than an hour in the van. Each group has six fixed slots, plus two kept free for dogs staying in boarding or for clients whose schedule does not fit the regular rounds. Groups are put together with care — there is even a full doodle group. To keep travel time short, my service area is limited to Arnhem North, Schaarsbergen and the surrounding area.",
             "cta": "Dog walking in Arnhem North",
             "imageAlt": {
                 "1": "Red-brown dog lying in the sun against a brick wall, waiting to be picked up",
@@ -135,13 +140,12 @@
     "uitlaatservice": {
         "heroAlt": "dogs walking in Arnhem",
         "title": "Dog walking service",
-        "intro": "From €13.50 a week, I walk your dog once or several times a week in one of the Walkedo groups. Time slots are booked in advance, so you always know when your dog will be picked up. Less to worry about for you, and a happy dog waiting at home or greeting you at the door. Discover everything the walking service offers.",
+        "intro": "From €15 a week, I walk your dog once or several times a week in one of the Walkedo groups. Time slots are booked in advance, so you always know when your dog will be picked up. Less to worry about for you, and a happy dog waiting at home or greeting you at the door. Discover everything the walking service offers.",
         "benefitsHeading": "The benefits at a glance",
         "benefitsIntro": "Walkedo is an exclusive dog walking service. We keep groups smaller than most, so your dog spends less time in the van and gets more personal attention on the walk. Here is what that means in practice.",
         "benefits": {
             "smallGroups": "Small groups of 6 to 8 dogs",
             "shortTravel": "Short travel times",
-            "puppyGroups": "Dedicated puppy groups",
             "curatedGroups": "Carefully matched groups, including the walkedoodles",
             "extraServices": "Extra services such as boarding while you are away"
         },
@@ -149,21 +153,21 @@
         "mapBody": "Together with the Walkedo group I have found the finest spots in Arnhem and Oosterbeek.",
         "mapAlt": "map of Arnhem",
         "subscriptionHeading": "Simple and dependable",
-        "subscriptionBody": "Walkedo works with straightforward subscriptions based on the number of walks. No occasional invoices to keep track of, and no strip cards that may or may not have expired. Monthly amounts are calculated with six weeks' allowance built in. Here is how it works: <link>subscriptions explained</link>",
+        "subscriptionBody": "Walkedo works with straightforward subscriptions based on the number of walks. No occasional invoices to keep track of, and no strip cards that may or may not have expired. Monthly amounts are calculated with eight weeks' allowance built in. Here is how it works: <link>days off explained</link>",
         "calendarAlt": "calendar",
-        "calendarLink": "Days off in 2026",
+        "calendarLink": "Days off and public holidays",
         "galleryHeading": "Fancy joining us for a walk?",
         "galleryAlt": {
-            "1": "A group of dogs running across an open field in Arnhem",
-            "2": "Dog looking up at the camera during the walk",
-            "3": "Two dogs playing together in the woods",
-            "4": "Dogs walking in a line along a forest path",
-            "5": "Dog sniffing through tall grass",
-            "6": "A group of dogs waiting together for the off",
-            "7": "Dog running eagerly through autumn leaves",
-            "8": "Two dogs greeting each other on the walking round",
-            "9": "Dogs resting in the shade after the walk",
-            "10": "A group of dogs posing together at the end of the walk"
+            "1": "Three dogs greeting each other at the edge of a field",
+            "2": "A blond doodle walking through a snowy field",
+            "3": "A Weimaraner with a stick peeking out from behind a tree in the misty woods",
+            "4": "Two doodles in the woods, casting long shadows in the low sun",
+            "5": "Two dogs coming down a path beside the flowering heather",
+            "6": "Three dogs resting and playing together in the sand",
+            "7": "A Weimaraner holding a ball in the heather",
+            "8": "A young Northern Inuit sitting nicely on a forest path",
+            "9": "A terrier resting on a green park bench",
+            "10": "A group of dogs exploring the heather together"
         },
         "stepsHeading": "The first steps",
         "stepsIntro": "Your dog can join sooner than you might think. Four small steps and you are a member.",
@@ -232,7 +236,24 @@
         "dogImageAlt": "Dog asleep on the sofa during a day at the dog daycare in Arnhem",
         "pricingHeading": "Rates",
         "rulesText": "For a healthy and enjoyable stay at Walkedo dog daycare in Arnhem, we have set out house rules. <link>Click here to read them</link>",
-        "cta": "Sign up for daycare"
+        "cta": "Sign up for daycare",
+        "galleryHeading": "Fancy a cosy day with us?",
+        "galleryAlt": {
+            "1": "A Northern Inuit and a wire-haired white dog lying side by side in their beds",
+            "2": "A blond doodle hanging its front paws over the arm of the garden sofa",
+            "3": "Two dogs playing with soft toys in the living room, one on the sofa and one in front of it",
+            "4": "A reddish-brown dog running happily through the colourful autumn leaves in the garden",
+            "5": "A brown and white dog resting a paw on the head of a black dog on the sofa",
+            "6": "A brown doodle in a dog bed looking up at a Northern Inuit on the windowsill beside the Christmas tree",
+            "7": "A dog fast asleep on its back in a large dog bed",
+            "8": "A brown doodle and a Northern Inuit sharing a bed",
+            "9": "Five dogs resting together on the grass in the sunny garden",
+            "10": "A Northern Inuit asleep in its bed with a paw on a soft toy",
+            "11": "A blond doodle stretched out on the outdoor sofa, with two dogs beside it on the patio",
+            "12": "A curly white dog lying with a soft toy on a chair with a red blanket",
+            "13": "A brown and white speckled dog lying on the sofa, looking into the living room",
+            "14": "A Northern Inuit stretched out asleep on the sofa"
+        }
     },
     "pricing": {
         "toggleLabel": "Choose a service",
@@ -248,11 +269,12 @@
             "uitlaatservice": "{count, plural, =1 {# walk} other {# walks}} per week",
             "dagopvang": "{count, plural, =1 {# day} other {# days}} per week"
         },
-        "perMonth": "per month"
+        "perMonth": "per month",
+        "roundedNote": "Monthly amounts are rounded up to whole euros."
     },
     "voorwaarden": {
         "title": "Dog boarding terms & conditions",
-        "published": "Published: 12-1-2026. Version 1.0",
+        "published": "Published: 30-12-2026. Version 1.1",
         "download": "Download the terms & conditions",
         "note": "This is a translation for convenience. The Dutch version of these terms is the binding one.",
         "p1": "Please note: available only to dogs of Walkedo daycare, Walkedo dog walking, and Walkedo Northern Inuit Kennel clients.",
@@ -265,10 +287,16 @@
         "p8": "Dogs must be vaccinated against kennel cough one month before their stay.",
         "p9": "Owners are asked to bring their own food and to explain how it should be given. Medication is no problem, but the dog must not be contagious.",
         "p10": "You are also asked to leave the pet passport with us. At handover the passport is checked for all vaccinations.",
+        "freeDays": "For dog walking and daycare subscriptions: Walkedo works Monday to Friday and takes 40 working days off per year, which comes to 8 weeks in practice. The Dutch national holidays are days off as well. The monthly amount is calculated with a reduction of 8 weeks without service. Days off and national holidays are not made up on another day.",
+        "codeRed": "When a code red weather warning is in force, Walkedo may decide not to work that day. We do this to guarantee the safety of your dog. The day is not replaced by another day and not refunded: the financial risk lies with the client.",
+        "castrationIntro": "For dog walking subscriptions, the following terms apply when a dog is in season or is neutered:",
+        "heat": "The very first season of a dog under 2 years old is credited, up to a maximum of 3 weeks. Any other season is at your own risk: the dog cannot come along, but the subscription continues. This also applies to a dog aged 2 or older, even if it is the first season during your subscription. Your dog can join again once the other dogs no longer react to them.",
+        "surgicalCastration": "If your dog cannot come along because of surgical neutering, you may make up the missed walks.",
+        "chemicalCastration": "With chemical neutering, your dog temporarily has elevated hormones. During this period the dog cannot join the walking service, to guarantee the safety of your dog. The missed walks are not credited and cannot be made up.",
         "p11": "* High season covers all school holidays and national public holidays."
     },
     "casting": {
-        "heroAlt": "The set of a film production",
+        "heroAlt": "Studio portrait of Koda, a dog with the look of a wolf, against a black background",
         "title": "Casting",
         "subtitle": "Lights, camera, Walkedo!",
         "body1": "Do you need a dog with the look of a wolf for a production, film, music video, photo shoot, or marketing campaign? Walkedo can help with the Northern Inuit Dog. These dogs have a striking presence because of how closely they resemble a wolf — the breed was used in the production of Game of Thrones for exactly that reason.",
@@ -287,10 +315,31 @@
             "portrait": "Wolf-lookalike dog looking away from the camera",
             "together": "Wolf-lookalike dog together with Little Red Riding Hood",
             "solo": "Northern Inuit dog posing as a wolf in the forest"
+        },
+        "expeditionTitle": "Nature expedition, 2026",
+        "photographers": "Photographers",
+        "expeditionLabel": "Nature expedition 2026 photo gallery",
+        "expeditionAlt": {
+            "autumn": "Northern Inuit Dog Koda with both front paws on a rock in front of golden autumn leaves",
+            "drinking": "Koda standing in a pond and drinking, reflected in the water",
+            "boulders": "Koda looking straight into the camera between large boulders in a yellow autumn forest",
+            "pond": "Koda standing on the rocks at the edge of a pond, gazing into the distance",
+            "cliff": "Koda in warm sunlight in front of a dark rock face"
+        },
+        "edeTitle": "Ede, 2026",
+        "edeLabel": "Ede 2026 photo gallery",
+        "edeAlt": {
+            "sunrise": "Koda sitting in the frosted heather near Ede at sunrise",
+            "nose": "Koda standing on her hind legs, nose to nose with a model in a red coat",
+            "path": "Koda standing on a frosted path in the morning light",
+            "portrait": "Portrait of Koda in the heather, looking straight at the camera",
+            "hands": "Koda sniffing the hands of a model in a red coat with a long pointed hood",
+            "kiss": "Koda giving the model in the red coat a kiss",
+            "heather": "Koda standing among the frosted heather near Ede"
         }
     },
     "northernInuit": {
-        "heroAlt": "Northern Inuit dog in the dunes",
+        "heroAlt": "Koda, a Northern Inuit dog, standing on a frosted path in the morning light",
         "title": "Northern Inuit Dog",
         "intro": "This beautiful breed is still little known worldwide, and even less so in the Netherlands. These dogs are highly social and do well in groups and around other dogs. The breed is best known from the TV series Game of Thrones. The Northern Inuit Dog is a cross of Siberian Husky, German Shepherd, Samoyed and Alaskan Malamute. There is no recent wolf DNA in the Northern Inuit Dog, which is what makes them well suited to life as a family pet.",
         "traitsHeading": "Breed characteristics",
@@ -314,12 +363,49 @@
         "terms": "Terms of service (.pdf)",
         "keyContract": "Key agreement (.pdf)"
     },
+    "freeDays": {
+        "heroAlt": "Diary with a pen on a wooden table",
+        "title": "Days off",
+        "intro": "This page explains which days Walkedo works, when Walkedo is closed, and how the days off are accounted for in your monthly amount. It applies to the dog walking service and daycare.",
+        "workdaysHeading": "Monday to Friday",
+        "workdaysBody": "Walkedo works five days a week, Monday to Friday. There are no walks and no daycare at the weekend.",
+        "daysOffHeading": "{days} days off per year",
+        "daysOffBody": "Walkedo takes {days} working days off every year. With five working days a week, that comes to {weeks} weeks in practice. You do not pay for these weeks: they are already deducted from your monthly amount. You pay for 52 − {weeks} = {paidWeeks} weeks, spread over twelve equal monthly amounts.",
+        "calculation": {
+            "uitlaatservice": "One walk per week: €{rate} × {paidWeeks} weeks / 12 months = {rounded, select, true {{calculated}, rounded to {price}} other {{price}}} per month",
+            "dagopvang": "One day of daycare per week: €{rate} × {paidWeeks} weeks / 12 months = {rounded, select, true {{calculated}, rounded to {price}} other {{price}}} per month"
+        },
+        "roundedNote": "Monthly amounts are rounded up to whole euros.",
+        "pricesText": "See all rates for <walks>dog walking</walks> and <daycare>daycare</daycare>.",
+        "holidaysHeading": "National holidays in {year}",
+        "holidaysBody": "Walkedo is also closed on the Dutch national holidays. These come on top of the {days} days off and are not made up on another day. In {year}, {count, plural, =1 {# holiday falls} other {# holidays fall}} on a Walkedo working day.",
+        "table": {
+            "holiday": "Holiday",
+            "date": "Date",
+            "workday": "Falls on a working day",
+            "yes": "Yes",
+            "no": "No"
+        },
+        "holidays": {
+            "newYear": "New Year's Day",
+            "goodFriday": "Good Friday",
+            "easterSunday": "Easter Sunday",
+            "easterMonday": "Easter Monday",
+            "kingsDay": "King's Day",
+            "liberationDay": "Liberation Day",
+            "ascensionDay": "Ascension Day",
+            "whitSunday": "Whit Sunday",
+            "whitMonday": "Whit Monday",
+            "christmasDay": "Christmas Day",
+            "boxingDay": "Boxing Day"
+        },
+        "termsText": "The agreements on days off are also part of the terms of service (in Dutch). You will find them under <link>documents</link>."
+    },
     "news": {
-        "heroAlt": "Two dogs on the heathland under a blue sky near Arnhem",
+        "heroAlt": "Koda, a Northern Inuit dog, sits in the frosted heather and looks straight at the camera",
         "title": "News",
         "intro": "Keep up with the latest Walkedo news",
-        "empty": "There are no posts in this language yet.",
-        "pawAlt": "dog paw"
+        "empty": "There are no posts in this language yet."
     },
     "post": {
         "postedOn": "Posted on",

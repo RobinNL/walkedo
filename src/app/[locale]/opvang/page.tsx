@@ -16,7 +16,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
                        objectPosition={'80% 90%'}
-                       src={'/images/opvang/hond-op-bank.png'}/>
+                       src={'/images/opvang/hond-op-bank.webp'}/>
             </div>
 
             <div className={'container'}>
@@ -69,7 +69,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                style={{ objectPosition: '50% 50%' }}
                                fill={true}
                                className={Styles.opvangHondImageInner}
-                               src={'/images/opvang/koda-christmas-northern-inuit-dog.jpeg'}
+                               src={'/images/opvang/koda-christmas-northern-inuit-dog.webp'}
                                alt={t('dogImageAlt')}/>
                     </div>
 
