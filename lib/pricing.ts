@@ -9,7 +9,7 @@ export type PricingService = "uitlaatservice" | "dagopvang";
 /** Price in euros of a single walk, or a single day of daycare. */
 export const RATES: Record<PricingService, number> = {
     uitlaatservice: 15,
-    dagopvang: 19,
+    dagopvang: 20,
 };
 
 const WEEKS_PER_YEAR = 52;
