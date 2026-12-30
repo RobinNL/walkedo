@@ -32,13 +32,26 @@ export const PAID_WEEKS = WEEKS_PER_YEAR - WEEKS_OFF;
  */
 export const TIERS = [1, 2, 3, 4] as const;
 
-/** rate x days per week x (52 - 8) weeks, spread over twelve equal months. */
-export function monthlyPrice(service: PricingService, daysPerWeek: number): number {
+/**
+ * rate x days per week x (52 - 8) weeks, spread over twelve equal months. Only for
+ * showing the calculation; what a client pays is `monthlyPrice`.
+ */
+export function calculatedMonthlyPrice(service: PricingService, daysPerWeek: number): number {
     const cents = (RATES[service] * 100 * daysPerWeek * PAID_WEEKS) / 12;
     return Math.round(cents) / 100;
 }
 
-/** €53,75. Dutch notation in both languages, as on the rest of the site. */
+/** What a subscription costs per month: the calculated amount, rounded up to whole euros. */
+export function monthlyPrice(service: PricingService, daysPerWeek: number): number {
+    return Math.ceil(calculatedMonthlyPrice(service, daysPerWeek));
+}
+
+/** Whether rounding changes the price, so whether it needs explaining. */
+export function isRounded(service: PricingService, daysPerWeek: number): boolean {
+    return monthlyPrice(service, daysPerWeek) !== calculatedMonthlyPrice(service, daysPerWeek);
+}
+
+/** €74 or €73,33. Dutch notation in both languages, as on the rest of the site. */
 export function formatPrice(amount: number): string {
-    return `€${amount.toFixed(2).replace(".", ",")}`;
+    return `€${Number.isInteger(amount) ? amount : amount.toFixed(2).replace(".", ",")}`;
 }

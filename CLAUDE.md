@@ -483,8 +483,8 @@ the types describe the React that actually runs.
 ## Prices and free days
 
 - **Rates and the monthly formula live in `lib/pricing.ts`** (rate x days per
-  week x (52 - 8) weeks / 12). The pricing blocks, the JSON-LD offers and
-  `/vrije-dagen` all read from it. Some texts repeat the numbers by hand: the
+  week x (52 - 8) weeks / 12, rounded up to whole euros). The pricing blocks, the
+  JSON-LD offers and `/vrije-dagen` all read from it. Some texts repeat the numbers by hand: the
   `uitlaatservice` `intro` and `subscriptionBody` and the `voorwaarden`
   paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
 - **The 5x per week tier is hidden on purpose** (`TIERS`), although Walkedo works

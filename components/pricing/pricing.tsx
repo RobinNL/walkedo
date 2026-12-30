@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { formatPrice, monthlyPrice, TIERS, type PricingService } from "../../lib/pricing";
+import { formatPrice, isRounded, monthlyPrice, TIERS, type PricingService } from "../../lib/pricing";
 import Styles from "./pricing.module.scss";
 
 const SERVICES: readonly PricingService[] = ["uitlaatservice", "dagopvang"];
@@ -99,6 +99,10 @@ export const WalkedoPricing = ({ defaultService }: PricingProps) => {
                         </div>
                     ))}
                 </div>
+
+                {TIERS.some((count) => isRounded(service, count)) && (
+                    <p className={Styles.roundedNote}>{t('roundedNote')}</p>
+                )}
             </div>
         </div>
     );

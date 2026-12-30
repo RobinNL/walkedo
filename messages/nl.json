@@ -269,7 +269,8 @@
             "uitlaatservice": "{count, plural, =1 {# wandeling} other {# wandelingen}} per week",
             "dagopvang": "{count, plural, =1 {# opvangdag} other {# opvangdagen}} per week"
         },
-        "perMonth": "per maand"
+        "perMonth": "per maand",
+        "roundedNote": "Maandbedragen worden naar boven afgerond op hele euro's."
     },
     "voorwaarden": {
         "title": "Hondendagopvang voorwaarden",
@@ -371,9 +372,10 @@
         "daysOffHeading": "{days} vrije dagen per jaar",
         "daysOffBody": "Walkedo neemt elk jaar {days} werkdagen vrij. Met vijf werkdagen per week zijn dat in de praktijk {weeks} weken. Voor deze weken betaal je niet: ze zijn al van je maandbedrag afgetrokken. Je betaalt dus voor 52 − {weeks} = {paidWeeks} weken, verdeeld over twaalf gelijke maandbedragen.",
         "calculation": {
-            "uitlaatservice": "Eén wandeling per week: €{rate} × {paidWeeks} weken / 12 maanden = {price} per maand",
-            "dagopvang": "Eén dag dagopvang per week: €{rate} × {paidWeeks} weken / 12 maanden = {price} per maand"
+            "uitlaatservice": "Eén wandeling per week: €{rate} × {paidWeeks} weken / 12 maanden = {rounded, select, true {{calculated}, afgerond {price}} other {{price}}} per maand",
+            "dagopvang": "Eén dag dagopvang per week: €{rate} × {paidWeeks} weken / 12 maanden = {rounded, select, true {{calculated}, afgerond {price}} other {{price}}} per maand"
         },
+        "roundedNote": "Maandbedragen worden naar boven afgerond op hele euro's.",
         "pricesText": "Bekijk alle tarieven van de <walks>uitlaatservice</walks> en de <daycare>dagopvang</daycare>.",
         "holidaysHeading": "Nationale feestdagen {year}",
         "holidaysBody": "Op nationale feestdagen is Walkedo ook vrij. Deze dagen komen bovenop de {days} vrije dagen en worden niet ingehaald. In {year} {count, plural, =1 {valt # feestdag} other {vallen # feestdagen}} op een werkdag van Walkedo.",

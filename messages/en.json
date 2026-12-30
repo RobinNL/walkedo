@@ -269,7 +269,8 @@
             "uitlaatservice": "{count, plural, =1 {# walk} other {# walks}} per week",
             "dagopvang": "{count, plural, =1 {# day} other {# days}} per week"
         },
-        "perMonth": "per month"
+        "perMonth": "per month",
+        "roundedNote": "Monthly amounts are rounded up to whole euros."
     },
     "voorwaarden": {
         "title": "Dog boarding terms & conditions",
@@ -371,9 +372,10 @@
         "daysOffHeading": "{days} days off per year",
         "daysOffBody": "Walkedo takes {days} working days off every year. With five working days a week, that comes to {weeks} weeks in practice. You do not pay for these weeks: they are already deducted from your monthly amount. You pay for 52 − {weeks} = {paidWeeks} weeks, spread over twelve equal monthly amounts.",
         "calculation": {
-            "uitlaatservice": "One walk per week: €{rate} × {paidWeeks} weeks / 12 months = {price} per month",
-            "dagopvang": "One day of daycare per week: €{rate} × {paidWeeks} weeks / 12 months = {price} per month"
+            "uitlaatservice": "One walk per week: €{rate} × {paidWeeks} weeks / 12 months = {rounded, select, true {{calculated}, rounded to {price}} other {{price}}} per month",
+            "dagopvang": "One day of daycare per week: €{rate} × {paidWeeks} weeks / 12 months = {rounded, select, true {{calculated}, rounded to {price}} other {{price}}} per month"
         },
+        "roundedNote": "Monthly amounts are rounded up to whole euros.",
         "pricesText": "See all rates for <walks>dog walking</walks> and <daycare>daycare</daycare>.",
         "holidaysHeading": "National holidays in {year}",
         "holidaysBody": "Walkedo is also closed on the Dutch national holidays. These come on top of the {days} days off and are not made up on another day. In {year}, {count, plural, =1 {# holiday falls} other {# holidays fall}} on a Walkedo working day.",

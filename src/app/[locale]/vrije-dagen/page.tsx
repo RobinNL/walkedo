@@ -9,8 +9,10 @@ import type { Locale } from "@/i18n/routing";
 import { WalkedoList } from "../../../../components/list/list";
 import { HOLIDAYS_YEAR, isWorkday, NATIONAL_HOLIDAYS } from "../../../../lib/free-days";
 import {
+    calculatedMonthlyPrice,
     DAYS_OFF,
     formatPrice,
+    isRounded,
     monthlyPrice,
     PAID_WEEKS,
     RATES,
@@ -37,6 +39,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const calculation = (service: PricingService) => t(`calculation.${service}`, {
         rate: RATES[service],
         paidWeeks: PAID_WEEKS,
+        calculated: formatPrice(calculatedMonthlyPrice(service, 1)),
+        rounded: String(isRounded(service, 1)),
         price: formatPrice(monthlyPrice(service, 1)),
     });
 
@@ -58,6 +62,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <h2 className={Styles.heading}>{t('daysOffHeading', { days: DAYS_OFF })}</h2>
                     <p>{t('daysOffBody', { days: DAYS_OFF, weeks: WEEKS_OFF, paidWeeks: PAID_WEEKS })}</p>
                     <WalkedoList items={[calculation('uitlaatservice'), calculation('dagopvang')]}/>
+                    <p>{t('roundedNote')}</p>
                     <p>
                         {t.rich('pricesText', {
                             walks: (chunks) => (
