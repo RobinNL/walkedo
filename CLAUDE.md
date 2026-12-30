@@ -1,6 +1,6 @@
 # Walkedo — notes for whoever works on this next
 
-Next.js **16.3.4**, **App Router**, **React 19**, **next-intl v4**, SCSS modules,
+Next.js **16.5.3**, **App Router**, **React 19**, **next-intl v4**, SCSS modules,
 markdown blog in `_posts/{nl,en}`, images in `public/`. Deployed to
 **DigitalOcean App Platform**.
 
@@ -430,8 +430,8 @@ a Next 14 deployment — there, a poisoned entry simply lasts that much longer.
 
 ## Dependency tree
 
-`npm audit` is **clean (0 vulnerabilities)**. It was 38 (2 critical, 27 high)
-before. Two roots accounted for essentially all of it:
+`npm audit` was **clean (0 vulnerabilities)** after the Next 16 upgrade. It was 38
+(2 critical, 27 high) before. Two roots accounted for essentially all of it:
 
 - **`react-multi-carousel` was removed.** It listed `npm` (the CLI, 17 MB on
   disk) and `install` among its *runtime* dependencies — almost certainly by
@@ -458,6 +458,16 @@ before. Two roots accounted for essentially all of it:
 
 The rest cleared with the upgrade itself or `npm audit fix`. `nodemailer` went
 6 → 10; only `createTransport` and `sendMail` are used and both are unchanged.
+
+**December 2026: Next 16.3.4 → 16.5.3, sharp 0.35.4 → 0.35.6, nodemailer 10.0.0 →
+10.6.11**, for new advisories. Everything in "Verifying a change" below gave the same
+answers before and after; the notes that say "on 16.3.4" were not re-read in the
+source. Scripts grew by 2 KB gzip per page. What `npm audit` still lists needs only
+`npm audit fix`. nodemailer 11 is a new major and was not taken.
+
+**Test the sign-up form without sending mail:** `lib/signup-mail.ts` has the real SMTP
+server built in, and `.env.local` the real password. Start the server with dummy
+`EMAIL_*` values and a `--require` script that sends port 587 to a local fake server.
 
 **There is no Tailwind or PostCSS in this repo** — checked, in case the same
 "configured but inert" cleanup from the sibling site was expected here. There is
