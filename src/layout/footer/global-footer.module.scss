@@ -64,6 +64,35 @@ Closing band: the last chance to get in touch, on every page.
     }
 }
 
+// Koda on the heath, for the pages about him. He stands further from the heading than
+// the doodles do, so the photo can stay in the band and the shade can be lighter.
+.contactKoda {
+    .contactPhoto {
+        top: 0;
+        height: 74%;
+
+        img {
+            object-position: 47% 0;
+        }
+    }
+
+    @include split-up {
+        .contactPhoto {
+            height: 100%;
+
+            img {
+                object-position: 50% 12%;
+            }
+        }
+
+        .contactShade {
+            background:
+                linear-gradient(0deg, color(primary) 0%, rgba(57, 80, 73, .86) 16%, rgba(57, 80, 73, 0) 46%),
+                linear-gradient(270deg, rgba(30, 42, 30, .72) 0%, rgba(30, 42, 30, .5) 34%, rgba(30, 42, 30, 0) 56%);
+        }
+    }
+}
+
 .contactInner {
     @include wrap;
     position: relative;

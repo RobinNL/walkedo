@@ -498,8 +498,10 @@ the types describe the React that actually runs.
   Use a custom property (see `page-hero.module.scss`) or double the class.
 - **Koda is for the kennel and casting.** Everything that sells a service (the
   home hero, walking, boarding, daycare, sign-up, the footer, the home sections
-  about them and their share cards) shows clients' dogs. The Koda versions are on
-  `feature/2027-redesign`; the photos themselves are still in `public/`.
+  about them and their share cards) shows clients' dogs. The footer photo switches
+  to Koda on `/casting` and `/northern-Inuit-dog` (`contact-photo.tsx`). The Koda
+  versions are on `feature/2027-redesign`; the photos themselves are still in
+  `public/`.
 - **Export from the largest source and trim about 8px off each side of the
   `honden-*.png` files.** Their outermost pixels are semi-transparent and turn
   into a dark line in a WebP.
@@ -561,8 +563,8 @@ the types describe the React that actually runs.
   and stopped using the `honden-*.png` files, `opvang/hond-op-bank.png`,
   `opvang/dagopvang-walkedo-arnhem.png`, the old heroes, the home page video with
   its poster, and the TTFs in `fonts/sora`. Replacing Koda in the service sections
-  left four more in `images/portretten/` (`hond-drinkt-vijver-*`,
-  `hond-winterheide-*`, `hond-zandpad-*`, `hond-zonsopkomst-*`), gallery photos 4
+  left three more in `images/portretten/` (`hond-drinkt-vijver-*`,
+  `hond-winterheide-*`, `hond-zandpad-*`), gallery photos 4
   and 8, `opvang/opvang-2.jpeg` and the share cards `opvang`, `opvang-2027`,
   `home-2027`, `uitlaatservice-2027` and `aanmelden-2027`. The wide home hero of Koda
   (`northern-inuit-koda-winterheide.webp`) is unused too; keep it if that hero may

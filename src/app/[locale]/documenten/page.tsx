@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     {/* `v` changes the CDN cache key: files under public/ are held for
                         7 days, and nobody should be handed the previous terms. */}
                     <li>
-                        <a className={Styles.docDownloadBtn} href={'/files/leveringsvoorwaarden.pdf?v=2027'}
+                        <a className={Styles.docDownloadBtn} href={'/files/leveringsvoorwaarden.pdf?v=2027-2'}
                            target={'_blank'} rel={'noopener noreferrer'}>{t('terms')}</a>
                     </li>
                     <li>

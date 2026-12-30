@@ -2,6 +2,7 @@ import Styles from './global-footer.module.scss';
 import Image from 'next/image';
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { ContactPhoto } from "./contact-photo";
 import LanguageSwitcher from "./language-switcher";
 
 export const GlobalFooter = () => {
@@ -10,11 +11,7 @@ export const GlobalFooter = () => {
     return (
         <footer className={Styles.footer}>
             <div className={Styles.contactBand}>
-                <div className={Styles.contactPhoto}>
-                    <Image src={'/images/uitlaatservice/doodles-bos-arnhem.webp'} fill={true}
-                           sizes={'(min-width: 901px) 100vw, 1012px'} alt={t('contactImageAlt')}/>
-                </div>
-                <div className={Styles.contactShade} aria-hidden={true}></div>
+                <ContactPhoto/>
                 <div className={Styles.contactInner}>
                     <div className={Styles.contactContent}>
                         <h2 className={Styles.contactHeading}>{t('contactHeading')}</h2>
