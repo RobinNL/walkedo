@@ -462,8 +462,8 @@ The rest cleared with the upgrade itself or `npm audit fix`. `nodemailer` went
 **December 2026: Next 16.3.4 → 16.5.3, sharp 0.35.4 → 0.35.6, nodemailer 10.0.0 →
 10.6.11**, for new advisories. Everything in "Verifying a change" below gave the same
 answers before and after; the notes that say "on 16.3.4" were not re-read in the
-source. Scripts grew by 2 KB gzip per page. What `npm audit` still lists needs only
-`npm audit fix`. nodemailer 11 is a new major and was not taken.
+source. Scripts grew by 2 KB gzip per page. `npm audit fix` cleared the
+rest, so `npm audit` is at 0 again. nodemailer 11 is a new major and was not taken.
 
 **Test the sign-up form without sending mail:** `lib/signup-mail.ts` has the real SMTP
 server built in, and `.env.local` the real password. Start the server with dummy
