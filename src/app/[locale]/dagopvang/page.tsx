@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                <Image priority fetchPriority='high' sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
                        objectPosition={'50% 50%'}
                        src={'/images/opvang/dagopvang.webp'}/>

@@ -110,7 +110,7 @@ export default async function Post({ params }: Params) {
                 { name: post.title, path: `/posts/${post.slug}` },
             ])} />
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                <Image priority fetchPriority='high' sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={post.imageAlt ?? t('heroAlt')} src={post.image}/>
             </div>
             <div className={'container'}>

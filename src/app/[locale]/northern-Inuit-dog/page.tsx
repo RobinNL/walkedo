@@ -1,5 +1,5 @@
 import Styles from "@/app/[locale]/northern-Inuit-dog/norhern-inuit.module.scss";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import React from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { WalkedoList } from "../../../../components/list/list";
@@ -7,9 +7,29 @@ import { Link } from "@/i18n/navigation";
 import { WalkedoButton } from "../../../../components/button/button";
 import type { Locale } from "@/i18n/routing";
 
+/**
+ * Phones get their own crop, `koda-zandpad-rijp-staand.webp`. The photo is 600px
+ * high there, which makes the 3:2 original 900px wide while the screen shows less
+ * than half of it. The crop is exactly the 480x600 that the widest of them shows,
+ * and pre-sized, so it does not go through the optimizer.
+ *
+ * A <picture> and no preload link: that would fetch both. `fetchPriority` puts
+ * the one that is used at the front of the queue.
+ */
+function heroImage(alt: string) {
+    return getImageProps({
+        src: '/images/casting/ede-2026/koda-zandpad-rijp.webp', alt, fill: true,
+        // Up to 900px the height (600px) decides how wide the photo is drawn.
+        sizes: '(max-width: 900px) 900px, 100vw',
+        loading: 'eager', fetchPriority: 'high',
+    }).props;
+}
+
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
     setRequestLocale((await params).locale as Locale);
     const t = await getTranslations('northernInuit');
+
+    const { alt, ...photo } = heroImage(t('heroAlt'));
 
     const benefitRace: string[] = [
         t('traits.family'),
@@ -23,11 +43,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             <div className={Styles.heroImage}>
-                {/* Up to 900px the height (600px) decides how wide the 3:2 photo is drawn. */}
-                <Image priority sizes='(max-width: 900px) 900px, 100vw'
-                       className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')}
-                       src={'/images/casting/ede-2026/koda-zandpad-rijp.webp'}/>
+                <picture>
+                    <source media={'(max-width: 480px)'}
+                            srcSet={'/images/casting/ede-2026/koda-zandpad-rijp-staand.webp'}/>
+                    <img {...photo} alt={alt} className={Styles.heroImageInner}/>
+                </picture>
                 <div className={Styles.heroLight} aria-hidden={true}></div>
             </div>
             <div className={'container'}>

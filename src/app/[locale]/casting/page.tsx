@@ -53,7 +53,7 @@ export default function Page() {
                     </Link>
                 </div>
                 <div className={Styles.heroPhoto}>
-                    <Image priority fill={true} alt={t('heroAlt')}
+                    <Image priority fetchPriority='high' fill={true} alt={t('heroAlt')}
                            sizes={'(min-width: 1600px) 800px, (min-width: 901px) 50vw, 100vw'}
                            src={'/images/portretten/wolf-hond-studio-portret.webp'}/>
                 </div>

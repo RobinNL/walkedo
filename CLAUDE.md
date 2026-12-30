@@ -305,6 +305,35 @@ median of 3), December 2026:
 
 ---
 
+## The font
+
+**Sora is loaded by `next/font` in `src/app/fonts.ts`**, as one variable file (34 KB,
+all weights). Use `$font-family` from `styles/variables/_typography.scss`, never the
+name `sora`. The `feature/2027-redesign` branch has its own `fonts.ts` with the same
+export and variable name, so keep one of the two when merging.
+
+- Until December 2026 visitors never got it. The `@font-face` rules said
+  `format('ttf')`; the valid name is `truetype`, so browsers skipped the files, and
+  visitors without Sora saw their system font.
+- **You cannot see that kind of bug on a computer that has Sora installed.** Ask
+  Chrome which font it really used: `CSS.getPlatformFontsForNode` over CDP, where
+  `isCustomFont` must be true.
+- The TTFs in `public/fonts/sora/` are not used any more.
+
+---
+
+## The hero photos
+
+- They have `fetchPriority='high'` next to `priority`: in Next 16 `priority` only adds
+  the preload link, without a priority. Same conditions as the video table:
+  `/nl/opvang` 1.3 s to 1.0 s, no clear difference on `/dagopvang` and `/casting`.
+- **The Northern Inuit photo has its own crop for phones** (up to 480px wide):
+  `koda-zandpad-rijp-staand.webp`, 75 KB instead of 175 KB. LCP 4.2 s to 2.5 s. It is
+  the middle 880x1100 of the photo at 1100px high, `cwebp -q 68`. Replace both files
+  together.
+
+---
+
 ## The image cache could be poisoned by a HEAD request (FIXED in Next 16)
 
 This is the bug the upgrade was for. **Reproduced on 14.2.4 before upgrading and

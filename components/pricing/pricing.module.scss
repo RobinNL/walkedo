@@ -19,7 +19,7 @@
   border-radius: radius(round);
   background-color: transparent;
   color: color(text);
-  font-family: sora, sans-serif;
+  font-family: $font-family;
   cursor: pointer;
 
   &:focus-visible {
