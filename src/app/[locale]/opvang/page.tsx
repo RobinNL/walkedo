@@ -14,8 +14,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
     return (
         <>
-            <PageHero src={'/images/portretten/hond-rust-heide-rode-mantel.webp'} alt={t('heroAlt')}
-                      position={'50% 4%'} positionSmall={'46% 50%'} className={Styles.hero}/>
+            <PageHero src={'/images/opvang/hond-slaapt-dagopvang-arnhem.webp'} alt={t('heroAlt')}
+                      position={'50% 60%'} positionSmall={'88% 50%'} className={Styles.hero}/>
 
             <section className={Styles.intro}>
                 <div>
@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         t('benefits.insideOutside'),
                     ]}/>
                 </div>
-                <Photo src={'/images/opvang/opvang-2.jpeg'} alt={t('sofaImageAlt')}
+                <Photo src={'/images/opvang/terrier-op-bank-opvang-arnhem.webp'} alt={t('sofaImageAlt')}
                        sizes={'(min-width: 901px) 78vw, 100vw'} position={'62% 50%'}
                        className={Styles.benefitsPhoto}/>
             </section>

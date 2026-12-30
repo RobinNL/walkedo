@@ -11,8 +11,8 @@ const OG_LOCALE: Record<Locale, string> = {
 
 /**
  * Share cards, pre-cropped to the 1200x630 that Facebook, WhatsApp, LinkedIn
- * and X all render at. Generated from each page's own hero photo; see
- * public/images/og.
+ * and X all render at. The home page and the service pages show the service
+ * rather than Koda; see public/images/og.
  */
 export const ogImage = (name: string) => `/images/og/${name}.jpg`;
 
@@ -61,7 +61,7 @@ export async function pageMetadata({
     const url = `${SITE_URL}/${locale}${path === "/" ? "" : path}`;
     // Every page gets a card. Falling back to the home one is still better
     // than declaring summary_large_image with nothing to fill it.
-    const card = image ?? ogImage("home-2027");
+    const card = image ?? ogImage("home");
 
     return {
         title,

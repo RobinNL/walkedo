@@ -33,15 +33,17 @@ Closing band: the last chance to get in touch, on every page.
 
 .contactPhoto {
     position: absolute;
-    inset: 0 0 auto;
-    height: 74%;
+    // Starts above the band, so the dog's face stays clear of the heading.
+    inset: -10% 0 auto;
+    height: 84%;
 
     img {
         object-fit: cover;
-        object-position: 47% 0;
+        object-position: 16% 0;
     }
 
     @include split-up {
+        top: 0;
         height: 100%;
 
         img {
@@ -58,7 +60,7 @@ Closing band: the last chance to get in touch, on every page.
     @include split-up {
         background:
             linear-gradient(0deg, color(primary) 0%, rgba(57, 80, 73, .86) 16%, rgba(57, 80, 73, 0) 46%),
-            linear-gradient(270deg, rgba(30, 42, 30, .72) 0%, rgba(30, 42, 30, .5) 34%, rgba(30, 42, 30, 0) 56%);
+            linear-gradient(270deg, rgba(30, 42, 30, .9) 0%, rgba(30, 42, 30, .8) 34%, rgba(30, 42, 30, 0) 60%);
     }
 }
 

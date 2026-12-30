@@ -14,7 +14,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {/* As tall as the form, so the photo inside can stay in view while scrolling. */}
             <div>
                 <div className={Styles.photo}>
-                    <Image src={'/images/portretten/kennismaking-hond-rode-mantel.webp'} alt={t('imageAlt')}
+                    <Image src={'/images/opvang/hond-kijkt-omhoog-arnhem.webp'} alt={t('imageAlt')}
                            fill={true} sizes={'(min-width: 1001px) 42vw, 100vw'}
                            loading={'eager'} fetchPriority={'high'}/>
                 </div>

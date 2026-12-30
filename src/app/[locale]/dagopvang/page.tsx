@@ -47,8 +47,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         t('benefits.insideOutside'),
                     ]}/>
                 </div>
-                <Photo src={'/images/opvang/hond-slaapt-dagopvang-arnhem.webp'} alt={t('dogImageAlt')}
-                       sizes={'(min-width: 901px) 78vw, 100vw'} position={'80% 50%'}
+                <Photo src={'/images/opvang/hond-in-mand-dagopvang-arnhem.webp'} alt={t('dogImageAlt')}
+                       sizes={'(min-width: 901px) 78vw, 100vw'} position={'34% 50%'}
                        className={Styles.benefitsPhoto}/>
             </section>
 

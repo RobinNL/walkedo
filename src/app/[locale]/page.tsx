@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { ActionLink } from "../../../components/action-link/action-link";
 import { WalkedoButtonLink } from "../../../components/button/button-link";
-import { KodaLogo } from "../../../components/koda-logo/koda-logo";
+import { LeafCurtain } from "../../../components/leaf-curtain/leaf-curtain";
 import { Photo } from "../../../components/photo/photo";
 import { Reviews } from "../../../components/reviews/reviews";
 
@@ -14,19 +14,18 @@ import { Reviews } from "../../../components/reviews/reviews";
  * sizes, so it needs a <picture>. No preload link either: that would fetch both.
  * `fetchPriority` puts the one that is used at the front of the queue.
  *
- * The widths in `sizes` are the minimum widths of `.heroStage`, which never gets
- * narrower than that so his face stays large enough for the logo to land on.
+ * The widths in `sizes` are those of `.heroStage`.
  */
 function heroImage(alt: string) {
     const { props: { srcSet: wide, sizes: wideSizes } } = getImageProps({
-        src: '/images/portretten/northern-inuit-koda-winterheide.webp',
-        width: 1920, height: 1093, alt,
-        sizes: '(min-width: 1511px) 100vw, 1511px',
+        src: '/images/portretten/border-collie-beukenbladeren.webp',
+        width: 1000, height: 1093, alt,
+        sizes: '787px',
     });
     const { props: tall } = getImageProps({
-        src: '/images/portretten/northern-inuit-koda-winterheide-staand.webp',
-        width: 1080, height: 1994, alt,
-        sizes: '(min-width: 440px) 100vw, 440px',
+        src: '/images/portretten/border-collie-beukenbladeren-staand.webp',
+        width: 1000, height: 1846, alt,
+        sizes: '(min-width: 400px) 100vw, 400px',
         loading: 'eager', fetchPriority: 'high',
     });
     return { wide, wideSizes, tall };
@@ -42,15 +41,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     return (
         <>
             <section className={Styles.hero}>
+                <div className={Styles.heroBackdrop} aria-hidden={true}
+                     style={{ backgroundImage: 'url(/images/portretten/border-collie-achtergrond.webp)' }}></div>
                 <div className={Styles.heroStage}>
                     <picture>
                         <source media={'(min-width: 768px)'} srcSet={wide} sizes={wideSizes}/>
                         {/* eslint-disable-next-line jsx-a11y/alt-text -- the alt is in `tall` */}
                         <img {...tall} className={Styles.heroPhoto}/>
                     </picture>
-                    <KodaLogo className={Styles.heroLogo}/>
                 </div>
-                <div className={Styles.heroMist} aria-hidden={true}></div>
+                <div className={Styles.heroNight} aria-hidden={true}></div>
+                <LeafCurtain className={Styles.heroLeaves}/>
                 <div className={Styles.heroShade} aria-hidden={true}></div>
                 <div className={Styles.heroText}>
                     <p className={Styles.heroTitle}>{t('heroTitle')}</p>
@@ -71,17 +72,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <h1 className={Styles.introTitle}>{t('title')}</h1>
                     <p className={Styles.introBody}>{t('intro')}</p>
                 </div>
-                <Photo src={'/images/portretten/hond-neus-aan-neus-ochtendlicht.webp'}
+                <Photo src={'/images/uitlaatservice/hondenuitlaatservice-arnhem-groep.webp'}
                        alt={t('introImageAlt')}
-                       sizes={'(min-width: 901px) 57vw, 100vw'}
+                       sizes={'(min-width: 901px) 57vw, 100vw'} position={'50% 80%'}
                        className={Styles.introPhoto}/>
             </section>
 
             <section className={Styles.reviews}>
-                <Photo src={'/images/uitlaatservice/hondenuitlaatservice-arnhem-groep.webp'}
+                <Photo src={'/images/uitlaatservice/goldendoodle-heide-arnhem.webp'}
                        alt={t('reviews.imageAlt')}
                        sizes={'(min-width: 1440px) 840px, (min-width: 901px) 65vw, 140vw'}
-                       position={'48% 50%'}
+                       position={'62% 50%'}
                        className={Styles.reviewsPhoto}/>
                 <div>
                     <h2 className={Styles.reviewsTitle}>{t('reviews.heading')}</h2>
@@ -90,19 +91,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </section>
 
             <section className={Styles.walking}>
-                <Photo src={'/images/portretten/hond-zandpad-heide.webp'}
-                       alt={t('uitlaatservice.imageAlt.path')}
-                       sizes={'100vw'} position={'50% 60%'}
+                <Photo src={'/images/uitlaatservice/hondengroep-heide-arnhem.webp'}
+                       alt={t('uitlaatservice.imageAlt.heath')}
+                       sizes={'100vw'} position={'50% 0%'}
                        className={Styles.walkingPhoto}/>
                 <div className={Styles.walkingRow}>
                     <div className={Styles.walkingPair}>
-                        <Photo src={'/images/uitlaatservice/honden-uitlaten-arnhem-10.webp'}
-                               alt={t('uitlaatservice.imageAlt.group')}
-                               sizes={'(min-width: 901px) 30vw, 60vw'}
+                        <Photo src={'/images/uitlaatservice/honden-uitlaten-arnhem-1.webp'}
+                               alt={t('uitlaatservice.imageAlt.greeting')}
+                               sizes={'(min-width: 901px) 30vw, 60vw'} position={'50% 90%'}
                                className={Styles.walkingPairPhoto}/>
-                        <Photo src={'/images/uitlaatservice/honden-uitlaten-arnhem-7.webp'}
-                               alt={t('uitlaatservice.imageAlt.ball')}
-                               sizes={'(min-width: 901px) 22vw, 40vw'} position={'50% 25%'}
+                        <Photo src={'/images/uitlaatservice/honden-uitlaten-arnhem-12.webp'}
+                               alt={t('uitlaatservice.imageAlt.spaniel')}
+                               sizes={'(min-width: 901px) 33vw, 75vw'} position={'76% 50%'}
                                className={Styles.walkingPairPhoto}/>
                     </div>
                     <div className={Styles.walkingPanel}>
@@ -117,17 +118,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </section>
 
             <section className={Styles.boarding}>
-                <div className={Styles.waterBand}>
-                    <div className={Styles.waterStage}>
-                        <Photo src={'/images/portretten/hond-drinkt-vijver-sonsbeek-arnhem.webp'}
-                               alt={t('opvang.imageAlt.water')}
-                               sizes={'(min-width: 1525px) 100vw, (min-width: 1180px) 1525px, 150vw'}
-                               className={Styles.waterPhoto}/>
-                        <div className={Styles.ripples} aria-hidden={true}><i></i><i></i><i></i></div>
+                <div className={Styles.boardingBand}>
+                    <div className={Styles.boardingStage}>
+                        <Photo src={'/images/opvang/terrier-op-bank-opvang-arnhem.webp'}
+                               alt={t('opvang.imageAlt.terrier')}
+                               sizes={'(min-width: 1180px) 1250px, 150vw'}
+                               position={'50% 0%'}
+                               className={Styles.boardingStagePhoto}/>
                     </div>
-                    <div className={Styles.waterShade} aria-hidden={true}></div>
-                    <div className={Styles.waterText}>
-                        <div className={Styles.waterTextInner}>
+                    <div className={Styles.boardingShade} aria-hidden={true}></div>
+                    <div className={Styles.boardingText}>
+                        <div className={Styles.boardingTextInner}>
                             <h2 className={Styles.serviceTitle}>{t('opvang.heading')}</h2>
                             <h3 className={Styles.serviceSubtitle}>{t('opvang.subheading')}</h3>
                             <p className={Styles.serviceBody}>{t('opvang.body')}</p>
@@ -143,9 +144,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                            alt={t('opvang.imageAlt.sofa')}
                            sizes={'(min-width: 768px) 50vw, 100vw'}
                            className={Styles.boardingPhoto}/>
-                    <Photo src={'/images/opvang/opvang-1.jpg'}
-                           alt={t('opvang.imageAlt.collie')}
-                           sizes={'(min-width: 768px) 25vw, 50vw'} position={'50% 48%'}
+                    <Photo src={'/images/opvang/hond-in-mand-dagopvang-arnhem.webp'}
+                           alt={t('opvang.imageAlt.basket')}
+                           sizes={'(min-width: 768px) 45vw, 75vw'} position={'34% 50%'}
                            className={Styles.boardingPhoto}/>
                     <Photo src={'/images/opvang/opvang-3.jpg'}
                            alt={t('opvang.imageAlt.garden')}

@@ -70,12 +70,41 @@
   }
 }
 
-.traitsPhoto {
+// Koda, with the logo that was drawn from this portrait on his face. The stage
+// keeps the two at one ratio; the frame crops it.
+.portrait {
+  position: relative;
   height: 120vw;
+  overflow: clip;
 
   @include split-up {
     height: 860px;
   }
+}
+
+.portraitStage {
+  // Never narrower than the height of the frame needs.
+  --width: max(100%, 466px);
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  // Up by 12% of its own height, like `object-position`. Not with a transform: the
+  // scroll timeline of the logo does not see those and would run too late.
+  margin-top: calc(var(--width) * 1994 / 1080 * -.12);
+  transform: translateX(-50%);
+  width: var(--width);
+  aspect-ratio: 1080 / 1994;
+
+  @media screen and (max-width: 900px) {
+    --width: 100%;
+  }
+}
+
+.portraitLogo {
+  position: absolute;
+  left: 18.94%;
+  top: 17.33%;
+  width: 62.73%;
 }
 
 .traitsText {

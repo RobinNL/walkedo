@@ -3,6 +3,13 @@
 @import "styles/functions";
 @import "styles/mixins";
 
+// The dogs stand in the lower part of the photo, so the fade stays below them.
+.hero {
+  --hero-height-small: 560px;
+  --hero-height: 860px;
+  --hero-fade: 16%;
+}
+
 .header {
   // On a phone the size follows the screen: "Hondenuitlaatservice" cannot wrap.
   @include page-title(max(min(8.2vw, 36px), min(3.6vw, 54px)));
@@ -175,8 +182,6 @@
 }
 
 .stepsContent {
-  // The paw trail follows the scroll position of this whole list.
-  view-timeline: --trail;
   display: grid;
   gap: 48px 0;
   margin: 0;
@@ -193,7 +198,29 @@
 }
 
 .stepsCard {
+  // For the paw trail: how many steps stand before this one on the same line, and how
+  // far the page scrolls per paw. The more steps on a line, the shorter each paw.
+  --before: 0;
+  --pace: 5%;
   padding-right: spacing(24);
+
+  @include tablet-up {
+    --pace: 3%;
+
+    &:nth-child(even) {
+      --before: 1;
+    }
+  }
+
+  @media screen and (min-width: 1101px) {
+    --pace: 2.1%;
+
+    @for $step from 1 through 4 {
+      &:nth-child(#{$step}) {
+        --before: #{$step - 1};
+      }
+    }
+  }
 
   p {
     margin: spacing(12) 0 0;
@@ -207,6 +234,9 @@
 }
 
 .stepTrail {
+  // Each line of paws follows its own way up the screen. With one timeline for the
+  // whole list, the lower ones on a phone were done before they came into view.
+  view-timeline: --trail;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -250,7 +280,10 @@
     .paw {
       animation: step linear both;
       animation-timeline: --trail;
-      animation-range: cover calc(8% + var(--i) * 1.15%) cover calc(10% + var(--i) * 1.15%);
+      // Starts above the sign-up bar of a phone. The 6 is the five paws of a step
+      // plus the circle of the next one.
+      --start: calc(20% + (var(--before) * 6 + var(--paw)) * var(--pace));
+      animation-range: cover var(--start) cover calc(var(--start) + 3%);
     }
   }
 }

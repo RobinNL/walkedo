@@ -18,7 +18,7 @@ const SIGNUP = '/aanmelden?service=uitlaten';
  * widest photos across both.
  */
 const GALLERY: readonly { photo: number; columns: number; position?: string }[] = [
-    { photo: 4, columns: 6 },
+    { photo: 11, columns: 6, position: '50% 80%' },
     { photo: 5, columns: 3 },
     { photo: 7, columns: 3 },
     { photo: 2, columns: 3 },
@@ -26,7 +26,7 @@ const GALLERY: readonly { photo: number; columns: number; position?: string }[] 
     { photo: 1, columns: 4 },
     { photo: 9, columns: 4 },
     { photo: 3, columns: 2 },
-    { photo: 8, columns: 2 },
+    { photo: 12, columns: 2, position: '76% 50%' },
     { photo: 6, columns: 4 },
 ];
 
@@ -42,8 +42,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
     return (
         <>
-            <PageHero src={'/images/portretten/hond-winterheide-arnhem.webp'} alt={t('heroAlt')}
-                      position={'50% 58%'} positionSmall={'30% 50%'}/>
+            <PageHero src={'/images/uitlaatservice/hondenuitlaatservice-arnhem-groep.webp'} alt={t('heroAlt')}
+                      position={'50% 80%'} positionSmall={'48% 50%'} className={Styles.hero}/>
 
             <section className={Styles.intro}>
                 <h1 className={Styles.header}>{t('title')}</h1>
@@ -124,7 +124,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                     ? Array.from({ length: PAWS_PER_STEP }, (_, paw) => (
                                         <Image key={paw} src={'/images/dog-paw.svg'} alt={''} width={17} height={17}
                                                className={Styles.paw}
-                                               style={{ '--i': index * (PAWS_PER_STEP + 1) + paw } as React.CSSProperties}/>
+                                               style={{ '--paw': paw } as React.CSSProperties}/>
                                     ))
                                     : null}
                             </div>

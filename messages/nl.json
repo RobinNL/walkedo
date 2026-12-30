@@ -90,7 +90,7 @@
         "language": "Taal",
         "languageNl": "Nederlands",
         "languageEn": "English",
-        "contactImageAlt": "Northern Inuit hond Koda in de heide bij zonsopkomst",
+        "contactImageAlt": "Twee blonde doodles in het bos bij Arnhem, met lange schaduwen in de lage zon",
         "photoCredit": "Foto’s van Koda in park Sonsbeek: Nanuq Dog Photography"
     },
     "home": {
@@ -104,9 +104,9 @@
             "body": "Laat je hond één of meerdere malen per week door mij ophalen. Honden lopen minimaal een uur en zitten maximaal een uur in de bus. Per groep zijn er zes vaste slots beschikbaar. En er zijn twee slots beschikbaar voor honden die in de opvang zitten of voor klanten die niet uitkomen met het reguliere uitlaten van de hond. De hondengroepen worden zorgvuldig samengesteld. Zo is er zelfs een volledige doodlegroep. Om de reistijd klein te houden is mijn werkgebied beperkt tot Arnhem Noord, Schaarsbergen en omstreken.",
             "cta": "Uitlaatservice Arnhem Noord",
             "imageAlt": {
-                "path": "Koda op een berijpt zandpad door de heide, klaar voor de wandeling",
-                "group": "Een groep honden van de uitlaatservice snuffelt samen in de heide",
-                "ball": "Een Weimaraner staat met een bal in de bek in de bloeiende heide"
+                "heath": "Vier honden van de uitlaatservice snuffelen samen in de heide",
+                "greeting": "Drie honden begroeten elkaar aan de rand van een weiland",
+                "spaniel": "Een Cavalier King Charles-spaniël tussen de bloeiende heide"
             }
         },
         "opvang": {
@@ -116,9 +116,9 @@
             "cta": "Opvangservice met overnachting",
             "dagOpvangCta": "Dagopvang",
             "imageAlt": {
-                "water": "Koda drinkt uit een stille vijver in park Sonsbeek in Arnhem",
+                "terrier": "Een zwart-witte terriër met grote oren zit op de bank tijdens het logeren",
                 "sofa": "Een doodle slaapt opgerold op de bank tijdens het logeren",
-                "collie": "Een border collie kijkt tussen de beukenbladeren door",
+                "basket": "Een zwarte hond ligt in een zachte mand op een kluif te kauwen",
                 "garden": "Een herder kijkt vrolijk omhoog in de tuin van de opvang"
             }
         },
@@ -141,16 +141,16 @@
         },
         "castingImageAlt": "Northern Inuit dog die poseert naast roodkapje in een fotoproductie",
         "expo": "Expo: Roodkapje 2025. <link>Ontdek de artiesten</link>",
-        "heroAlt": "Koda, een Northern Inuit hond, zit in de berijpte heide en kijkt recht in de camera",
+        "heroAlt": "Een border collie kijkt lachend tussen de beukenbladeren door",
         "scrollLabel": "Naar de diensten",
-        "introImageAlt": "Koda staat neus aan neus met een vrouw in goud ochtendlicht op de heide",
+        "introImageAlt": "De hondenuitlaatster van Walkedo aait drie honden op een zandpad in Arnhem",
         "reviews": {
             "heading": "Ervaringen van klanten",
-            "imageAlt": "De hondenuitlaatster van Walkedo aait drie honden op een zandpad in Arnhem"
+            "imageAlt": "Een blonde goldendoodle ligt met zijn tong uit zijn bek in de heide"
         }
     },
     "uitlaatservice": {
-        "heroAlt": "Koda tussen de berijpte heidestruiken bij Arnhem",
+        "heroAlt": "De hondenuitlaatster van Walkedo met drie honden op een zandpad in Arnhem",
         "title": "Hondenuitlaatservice Arnhem",
         "intro": "Al vanaf €15 per week loop ik één of meerdere keren met je hond in een van de leuke Walkedo groepen. We reserveren van tevoren vaste tijdslots zodat je zeker weet wanneer je hond wordt opgehaald. Minder zorgen voor jou en een blije hond die thuis op je wacht of je thuis weer begroet. Ontdek alle voordelen van de uitlaatservice.",
         "benefitsHeading": "Alle voordelen op een rijtje",
@@ -172,13 +172,13 @@
             "1": "Drie honden begroeten elkaar aan de rand van een weiland",
             "2": "Een blonde doodle loopt door een besneeuwd veld",
             "3": "Een Weimaraner gluurt met een stok achter een boom vandaan in het mistige bos",
-            "4": "Twee doodles in het bos met lange schaduwen in de lage zon",
             "5": "Twee honden komen aanlopen over een pad langs de bloeiende heide",
             "6": "Drie honden liggen en spelen samen in het zand",
             "7": "Een Weimaraner staat met een bal in de bek in de heide",
-            "8": "Een jonge Northern Inuit zit netjes op een bospad",
             "9": "Een terriër rust uit op een groene parkbank",
-            "10": "Een groep honden snuffelt samen in de heide"
+            "10": "Een groep honden snuffelt samen in de heide",
+            "11": "Een groep honden loopt samen over een zandpad op de heide",
+            "12": "Een Cavalier King Charles-spaniël tussen de bloeiende heide"
         },
         "stepsHeading": "De eerste stappen",
         "stepsIntro": "Je hond kan al eerder mee dan je misschien denkt. Binnen vier kleine stappen ben je al lid.",
@@ -202,7 +202,7 @@
         }
     },
     "opvang": {
-        "heroAlt": "Koda ligt ontspannen in de heide terwijl een vrouw in een rode mantel een hand op zijn schouder legt",
+        "heroAlt": "Een blonde doodle slaapt languit op de bank tijdens het logeren",
         "title": "Hondenopvang in Arnhem",
         "subtitle": "Met het gezin naar de zon, en je hond met leuk gezelschap lekker in de bossen.",
         "intro": "Een hond is een vriend voor het leven. Maar soms moet of wil je ook even ver weg van huis en dan is het niet altijd mogelijk om je hond mee te nemen. Speciaal voor klanten van de Walkedo uitlaatservice, kan je je hond door mij thuis laten opvangen. Je hond krijgt de beschikking over een ruime groene tuin en een eigen plekje gedurende het verblijf zodat hij of zij zich kan terugtrekken. Maar als de hond het leuk vindt zijn er genoeg momenten met lekker veel gezelschap van mijn eigen honden en soms andere logés.",
@@ -244,7 +244,7 @@
             "joinsWalks": "Je hond gaat automatisch elke werkdag mee met de uitlaatgroep",
             "insideOutside": "Je hond kan zowel buiten als binnen verblijven"
         },
-        "dogImageAlt": "Hond slaapt op de bank tijdens een dag bij de hondendagopvang in Arnhem",
+        "dogImageAlt": "Een zwarte hond ligt in een zachte mand op een kluif te kauwen bij de dagopvang",
         "pricingHeading": "De tarieven",
         "rulesText": "Voor een gezond en gezellig verblijf van uw hond bij de hondendagopvang Walkedo Arnhem hebben wij verblijfregels opgesteld. <link>Klik hier om ze te bekijken</link>",
         "cta": "Aanmelden voor de dagopvang"
@@ -514,7 +514,7 @@
             "title": "Woef! We hebben je aanmelding ontvangen.",
             "body": "Je krijgt een bevestiging per e-mail. Ik neem zo snel mogelijk contact met je op."
         },
-        "imageAlt": "Koda ruikt rustig aan de hand van een vrouw in een rode mantel",
+        "imageAlt": "Een herdermix kijkt blij omhoog naar de camera",
         "optional": "optioneel",
         "next": {
             "heading": "De eerste stappen",

@@ -71,13 +71,13 @@ export async function generateMetadata({
             siteName: "Walkedo",
             locale: locale === "nl" ? "nl_NL" : "en_GB",
             type: "website",
-            images: ogImages(ogImage("home-2027")),
+            images: ogImages(ogImage("home")),
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
-            images: [ogImage("home-2027")],
+            images: [ogImage("home")],
         },
         manifest: "/favicon/site.webmanifest",
         icons: {

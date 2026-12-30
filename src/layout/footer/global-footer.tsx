@@ -11,7 +11,7 @@ export const GlobalFooter = () => {
         <footer className={Styles.footer}>
             <div className={Styles.contactBand}>
                 <div className={Styles.contactPhoto}>
-                    <Image src={'/images/portretten/hond-zonsopkomst-heide.webp'} fill={true}
+                    <Image src={'/images/uitlaatservice/doodles-bos-arnhem.webp'} fill={true}
                            sizes={'(min-width: 901px) 100vw, 1012px'} alt={t('contactImageAlt')}/>
                 </div>
                 <div className={Styles.contactShade} aria-hidden={true}></div>

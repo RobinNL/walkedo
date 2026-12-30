@@ -1,0 +1,142 @@
+@import "styles/variables";
+@import "styles/maps";
+@import "styles/functions";
+@import "styles/mixins";
+@import "near-leaves";
+
+// 1cqw is 1% of the width of the curtain, which is the width of the photo behind it.
+.curtain {
+  --x: 0;
+  --y: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+// Three boxes per branch, because each carries its own movement: this one follows the
+// mouse and the scrolling, `.entrance` parts the curtain, `.leaves` sways.
+.branch {
+  position: absolute;
+  transform: translate(calc(var(--x) * var(--depth) * 1px), calc(var(--y) * var(--depth) * .6px));
+}
+
+.leaves {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: var(--hinge, 50% 0);
+}
+
+// Where each branch ends up (left, top, width), how much it moves with the mouse
+// (`--depth`, px) and with scrolling, and where it hangs when the curtain is closed.
+.top {
+  --depth: 12;
+  --scrolled: -5cqw;
+  --closed: translate(-1.3cqw, 61cqw) rotate(5deg);
+  --time: 2.4s;
+  --wait: .45s;
+  left: -25.4cqw;
+  top: -66.8cqw;
+  width: 142.3cqw;
+}
+
+.left {
+  --depth: 26;
+  --scrolled: -11.4cqw;
+  --closed: translate(50.8cqw, 6.4cqw) rotate(9deg);
+  --time: 2.6s;
+  --wait: .35s;
+  --hinge: 0 50%;
+  left: -55.9cqw;
+  top: 5.6cqw;
+  width: 63.5cqw;
+}
+
+.right {
+  --depth: 22;
+  --scrolled: -16.5cqw;
+  --closed: translate(-50.8cqw, 2.5cqw) rotate(-9deg);
+  --time: 2.7s;
+  --wait: .5s;
+  --hinge: 100% 50%;
+  left: 100.4cqw;
+  top: 11.9cqw;
+  width: 66.1cqw;
+
+  // Ends up behind the text on a wide screen.
+  .entrance {
+    opacity: .3;
+  }
+}
+
+.nearLeft {
+  --depth: 46;
+  --scrolled: -29cqw;
+  --closed: translate(58.4cqw, 5.1cqw) rotate(-7deg);
+  --time: 3s;
+  --wait: .2s;
+  --hinge: 0 50%;
+  left: -82.6cqw;
+  top: -18.6cqw;
+  width: 81.3cqw;
+
+  .leaves {
+    aspect-ratio: 170 / 274;
+    background: url($near-side) 0 0 / 100% 100%;
+  }
+}
+
+.nearTop {
+  --depth: 36;
+  --scrolled: -24cqw;
+  --closed: translate(6.4cqw, 77.5cqw) rotate(-5deg);
+  --time: 2.8s;
+  --wait: .25s;
+  left: -55.9cqw;
+  top: -101.1cqw;
+  width: 198.2cqw;
+
+  .leaves {
+    aspect-ratio: 300 / 186;
+    background: url($near-branch) 0 0 / 100% 100%;
+  }
+}
+
+@keyframes part {
+  from {
+    transform: var(--closed);
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.3deg) translateY(.6cqw);
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 var(--scrolled);
+  }
+}
+
+@include motion {
+  .entrance {
+    animation: part var(--time) cubic-bezier(.3, .02, .12, 1) var(--wait) backwards;
+  }
+
+  .leaves {
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .branch {
+      animation: drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 840px;
+    }
+  }
+}

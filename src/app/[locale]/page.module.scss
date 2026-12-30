@@ -2,17 +2,20 @@
 @import "styles/maps";
 @import "styles/functions";
 @import "styles/mixins";
+@import "styles/shared/home-hero-preview";
 
 /**
-Hero: a portrait of Koda under the logo that was drawn from it.
+Hero: a border collie behind the beech leaves, which part when the page opens.
 
-The stage holds the photo and the logo at one fixed ratio, so the logo stays on
-his face at every width; the hero crops the stage.
+The stage holds the photo at one fixed ratio and the leaves get the same box, so they
+open around his face at every width; the hero crops the lot.
  */
 
 .hero {
   position: relative;
-  height: 812px;
+  // The photo grows with the screen, so the text has to move down with it: above
+  // 400px it would otherwise end up on his face.
+  height: max(812px, calc(472px + 85vw));
   overflow: clip;
 
   @include tablet-up {
@@ -20,21 +23,53 @@ his face at every width; the hero crops the stage.
   }
 }
 
-.heroStage {
-  position: absolute;
-  // Up a little under the low phone navbar, clear of the title below.
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max(100%, 440px);
-  aspect-ratio: 1080 / 1994;
+// The same leaves out of focus, so that the photo can stay at a size where it is
+// sharp instead of being stretched to the edges of the screen.
+.heroBackdrop {
+  display: none;
 
   @include tablet-up {
-    top: 0;
-    left: 36%;
-    transform: translateX(-36%);
-    width: max(100%, 1511px);
-    aspect-ratio: 2200 / 1253;
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: 50% 0;
+  }
+}
+
+.heroStage,
+.heroLeaves {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%, 400px);
+
+  @include tablet-up {
+    // Keeps his ears out from under the navbar, and puts his nose, 360px from the
+    // edge of the stage, at a third of the screen.
+    top: 26px;
+    left: calc(33vw - 360px);
+    transform: none;
+    width: 787px;
+  }
+}
+
+.heroStage {
+  aspect-ratio: 1000 / 1846;
+
+  @include tablet-up {
+    aspect-ratio: 1000 / 1093;
+  }
+}
+
+// The tall crop starts 68px higher in the 1000px wide original than the wide one, so
+// on a phone his face, and with it the leaves, sits that much lower.
+.heroLeaves {
+  top: calc(max(100vw, 400px) * .068);
+
+  @include tablet-up {
+    top: 26px;
   }
 }
 
@@ -44,31 +79,21 @@ his face at every width; the hero crops the stage.
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.heroLogo {
-  position: absolute;
-  left: 18.94%;
-  top: 17.33%;
-  width: 62.73%;
+  background: url($preview-tall) 0 0 / 100% 100%;
 
   @include tablet-up {
-    left: 24.18%;
-    top: 18.18%;
-    width: 24.38%;
+    background-image: url($preview-wide);
+    -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .55) 8%, #000 18%, #000 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .55) 8%, #000 18%, #000 78%, transparent);
   }
 }
 
-.heroMist {
+// He sits in the dark until the leaves let the light in.
+.heroNight {
   position: absolute;
-  left: -20%;
-  bottom: -4%;
-  width: 140%;
-  height: 52%;
-  background:
-    radial-gradient(closest-side at 30% 66%, rgba(231, 232, 233, .5), rgba(231, 232, 233, 0)),
-    radial-gradient(closest-side at 74% 58%, rgba(231, 232, 233, .34), rgba(231, 232, 233, 0));
-  filter: blur(26px);
+  inset: 0;
+  background: #0d1812;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -140,12 +165,15 @@ his face at every width; the hero crops the stage.
   }
 }
 
-@keyframes mist {
+@keyframes night {
   from {
-    transform: translateX(-7%);
+    opacity: .66;
   }
-  to {
-    transform: translateX(7%);
+}
+
+@keyframes wake {
+  from {
+    transform: scale(1.07);
   }
 }
 
@@ -161,8 +189,13 @@ his face at every width; the hero crops the stage.
 }
 
 @include motion {
-  .heroMist {
-    animation: mist 28s ease-in-out infinite alternate;
+  .heroNight {
+    animation: night 2.6s cubic-bezier(.4, 0, .2, 1) .2s backwards;
+  }
+
+  .heroPhoto {
+    transform-origin: 46% 40%;
+    animation: wake 3s cubic-bezier(.2, .6, .2, 1) .2s backwards;
   }
 
   .heroScroll {
@@ -344,16 +377,20 @@ Boarding
   padding-bottom: 112px;
 }
 
-.waterBand {
+.boardingBand {
   position: relative;
   overflow: clip;
 
+  // One photo size on every wide screen: scaled along with the window, the dog
+  // outgrows the band. It never starts further left than this, clear of the text.
   @media screen and (min-width: 1180px) {
+    --photo-width: 1250px;
+    --photo-left: max(190px, calc(100vw - var(--photo-width)));
     min-height: 900px;
   }
 }
 
-.waterStage {
+.boardingStage {
   position: relative;
   left: -35%;
   width: 150%;
@@ -362,28 +399,33 @@ Boarding
   @media screen and (min-width: 1180px) {
     position: absolute;
     top: 0;
-    left: 30%;
-    transform: translateX(-30%);
-    width: max(100%, 1525px);
+    left: var(--photo-left);
+    width: var(--photo-width);
+    aspect-ratio: 4 / 3;
   }
 }
 
-.waterPhoto {
+.boardingStagePhoto {
   height: 100%;
 }
 
-.waterShade {
+.boardingShade {
   display: none;
 
   @media screen and (min-width: 1180px) {
     display: block;
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(20, 16, 8, .78) 0%, rgba(20, 16, 8, .55) 30%, rgba(20, 16, 8, 0) 52%);
+    background: linear-gradient(
+      90deg,
+      color(background) calc(var(--photo-left) + 2px),
+      rgba(50, 68, 59, .8) calc(var(--photo-left) + 210px),
+      rgba(50, 68, 59, 0) calc(var(--photo-left) + 510px)
+    );
   }
 }
 
-.waterText {
+.boardingText {
   @include wrap;
   position: relative;
   padding-top: spacing(40);
@@ -398,63 +440,11 @@ Boarding
   }
 }
 
-.waterTextInner {
+.boardingTextInner {
   max-width: 680px;
 
   @media screen and (min-width: 1180px) {
     max-width: 432px;
-  }
-}
-
-// Rings that spread from where his nose touches the water.
-.ripples {
-  display: none;
-  position: absolute;
-  left: 41%;
-  top: 55.8%;
-  width: 25%;
-  aspect-ratio: 4.8;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-
-  i {
-    position: absolute;
-    inset: 0;
-    border: 1.5px solid rgba(255, 240, 214, .6);
-    border-radius: 50%;
-    opacity: 0;
-  }
-}
-
-@keyframes ripple {
-  0% {
-    transform: scale(.03);
-    opacity: 0;
-  }
-  10% {
-    opacity: .75;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0;
-  }
-}
-
-@include motion {
-  .ripples {
-    display: block;
-
-    i {
-      animation: ripple 7.5s cubic-bezier(.15, .55, .35, 1) infinite;
-    }
-
-    i:nth-child(2) {
-      animation-delay: 2.5s;
-    }
-
-    i:nth-child(3) {
-      animation-delay: 5s;
-    }
   }
 }
 

@@ -1,39 +1,71 @@
 @import "styles/variables";
 @import "styles/maps";
 @import "styles/functions";
+@import "styles/mixins";
 
-.heroImage {
-  height: 500px;
-  max-width: 1920px;
-  margin: $global-navbar-height auto 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.heroImageInner {
-  object-fit: cover;
-  object-position: 50% 50%;
+.hero {
+  --hero-height-small: 400px;
+  --hero-height: 560px;
 }
 
 .content {
   max-width: 768px;
   margin: 0 auto;
+  padding-block: 56px 104px;
+
+  @include split-up {
+    padding-bottom: 152px;
+  }
 }
 
 .title {
-  color: color(accent);
+  @include page-title(clamp(40px, 4.6vw, 66px));
+}
+
+.intro {
+  @include lead;
+  margin-top: spacing(20);
 }
 
 .heading {
-  margin-top: spacing(64);
-  font-size: font-size(h3);
-  line-height: line-height(h3);
+  @include section-title;
+  margin-top: spacing(80);
 }
 
 .link {
-  color: color(accent);
+  @include text-link;
+}
+
+.holidays {
+  border: 0;
+
+  thead {
+    background: none;
+  }
+
+  th,
+  td {
+    padding: 18px spacing(16) 18px 0;
+    border: 0;
+    border-bottom: 1px solid $hairline;
+    color: color(text);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: font-weight(normal);
+  }
+
+  // The last column is only ever a yes or a no.
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
 }
 
 .terms {
-  margin-top: spacing(32);
+  margin-top: spacing(40);
 }

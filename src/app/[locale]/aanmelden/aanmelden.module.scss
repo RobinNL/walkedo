@@ -22,7 +22,7 @@ $columns-breakpoint: 1001px;
 
   img {
     object-fit: cover;
-    object-position: 38% 12%;
+    object-position: 50% 80%;
   }
 
   // Sized by the window, never by the column: the form grows with every service
@@ -35,7 +35,7 @@ $columns-breakpoint: 1001px;
     max-height: none;
 
     img {
-      object-position: 38% 0;
+      object-position: 50% 60%;
     }
   }
 }

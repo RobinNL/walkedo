@@ -491,13 +491,38 @@ the types describe the React that actually runs.
 - **Scroll-linked effects need `overflow: clip`, never `hidden`,** on every
   ancestor up to `<body>`. `hidden` creates a scroll container and
   `animation-timeline: view()` then follows a box that does not scroll. It fails
-  silently: the photo just stays at 110%.
+  silently: the photo just stays at 110%. These timelines also **ignore
+  transforms**: something moved with `translateY` runs early or late by that distance.
 - **Do not override a component's CSS module with a single class from a page
   module.** The two have equal specificity and the winner depends on load order.
   Use a custom property (see `page-hero.module.scss`) or double the class.
-- **The home hero's logo lands on the dog's face** because `.heroStage` keeps
-  photo and logo at one ratio. Another crop of that photo means new `.heroLogo`
-  percentages.
+- **Koda is for the kennel and casting.** Everything that sells a service (the
+  home hero, walking, boarding, daycare, sign-up, the footer, the home sections
+  about them and their share cards) shows clients' dogs. The Koda versions are on
+  `feature/2027-redesign`; the photos themselves are still in `public/`.
+- **Export from the largest source and trim about 8px off each side of the
+  `honden-*.png` files.** Their outermost pixels are semi-transparent and turn
+  into a dark line in a WebP.
+- **The home hero opens with `components/leaf-curtain`:** beech leaves that part in
+  front of a border collie. The leaves are cut out of the same photo. The curtain gets
+  the same box as the photo (`.heroStage, .heroLeaves`) and measures everything in
+  `cqw`, so it opens around his face at every width. The two blurred branches and the
+  small preview of the photo are data URIs in the stylesheet on purpose: they have to
+  be there at the first paint. Keep them small, that CSS blocks rendering.
+- **The logo effect (`components/koda-logo`) is for Koda only.** It is his face; on
+  another dog the facets read as a different logo (tried and rejected). It dissolves
+  into his portrait on the breed page, on scroll. A drawing like that lands on the face
+  because one "stage" element keeps photo and drawing at a fixed ratio
+  (`.portraitStage`). Another crop of the photo means new percentages.
+- **Restoring Koda and the logo in the home hero:** the whole original is in commit
+  `d2ac6ce`. Take `heroImage()` and the hero markup from
+  `git show "d2ac6ce:src/app/[locale]/page.tsx"`, the `.hero*` rules and the `mist`
+  keyframes from `page.module.scss` next to it, and `home.heroAlt` from both
+  message files. `<KodaLogo className={Styles.heroLogo}/>` still works as it did
+  there, and both photos are still in `public/images/portretten/`.
+- **The home hero photo is only 1000px wide** (`opvang/opvang-1.jpg`), so it is shown
+  at 787px with blurred leaves (`border-collie-achtergrond.webp`) around it. With a
+  larger original it could fill the screen.
 - **The footer's QR code is `images/whatsapp-walkedo-qr.png`** and holds a plain
   `wa.me` link. The old `whatsapp-walkedo.png` went through me-qr.com, which shows
   an advert before the chat. Give a replacement a new file name: optimised images
@@ -535,7 +560,13 @@ the types describe the React that actually runs.
   1920px or less (`images/portretten/`, `uitlaatservice/honden-uitlaten-arnhem-*`)
   and stopped using the `honden-*.png` files, `opvang/hond-op-bank.png`,
   `opvang/dagopvang-walkedo-arnhem.png`, the old heroes, the home page video with
-  its poster, and the TTFs in `fonts/sora`. Those are still there: nothing
+  its poster, and the TTFs in `fonts/sora`. Replacing Koda in the service sections
+  left four more in `images/portretten/` (`hond-drinkt-vijver-*`,
+  `hond-winterheide-*`, `hond-zandpad-*`, `hond-zonsopkomst-*`), gallery photos 4
+  and 8, `opvang/opvang-2.jpeg` and the share cards `opvang`, `opvang-2027`,
+  `home-2027`, `uitlaatservice-2027` and `aanmelden-2027`. The wide home hero of Koda
+  (`northern-inuit-koda-winterheide.webp`) is unused too; keep it if that hero may
+  come back. All still there: nothing
   references them, but everything in `public/` ships with each deploy. The camera
   originals (`images/2027-portrets`) were removed and are kept outside the repo.
 - **21 files / 15.6 MB in `public/` are unreferenced.** Scan them with a

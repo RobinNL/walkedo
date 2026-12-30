@@ -13,7 +13,7 @@ export async function generateMetadata(
         locale: (await params).locale as Locale,
         key: 'uitlaatservice',
         path: '/uitlaatservice',
-        image: ogImage('uitlaatservice-2027'),
+        image: ogImage('uitlaatservice'),
     });
 }
 
@@ -29,7 +29,7 @@ export default async function Layout(
         name: t('uitlaatservice.title'),
         description: t('uitlaatservice.description'),
         path: '/uitlaatservice',
-        image: '/images/og/uitlaatservice-2027.jpg',
+        image: '/images/og/uitlaatservice.jpg',
         lowPrice: monthlyPrice('uitlaatservice', TIERS[0]),
         highPrice: monthlyPrice('uitlaatservice', TIERS[TIERS.length - 1]),
         offerCount: TIERS.length,

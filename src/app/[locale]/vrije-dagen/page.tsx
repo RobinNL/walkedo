@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Styles from "./vrije-dagen.module.scss";
 import { Link } from "@/i18n/navigation";
@@ -7,6 +6,7 @@ import { ogImage, pageMetadata } from "@/i18n/metadata";
 import { renderWeekdayDate } from "@/app/shared/render-data";
 import type { Locale } from "@/i18n/routing";
 import { WalkedoList } from "../../../../components/list/list";
+import { PageHero } from "../../../../components/page-hero/page-hero";
 import { HOLIDAYS_YEAR, isWorkday, NATIONAL_HOLIDAYS } from "../../../../lib/free-days";
 import {
     DAYS_OFF,
@@ -41,16 +41,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     });
 
     return (
-        <div>
-            <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')} src={'/images/berichten/vrije-dagen-kalender.jpg'}/>
-            </div>
+        <>
+            <PageHero src={'/images/berichten/vrije-dagen-kalender.jpg'} alt={t('heroAlt')}
+                      className={Styles.hero}/>
 
             <div className={'container'}>
                 <div className={Styles.content}>
                     <h1 className={Styles.title}>{t('title')}</h1>
-                    <p>{t('intro')}</p>
+                    <p className={Styles.intro}>{t('intro')}</p>
 
                     <h2 className={Styles.heading}>{t('workdaysHeading')}</h2>
                     <p>{t('workdaysBody')}</p>
@@ -77,12 +75,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             count: NATIONAL_HOLIDAYS.filter(({ date }) => isWorkday(date)).length,
                         })}
                     </p>
-                    <table>
+                    <table className={Styles.holidays}>
                         <thead>
                         <tr>
-                            <th>{t('table.holiday')}</th>
-                            <th>{t('table.date')}</th>
-                            <th>{t('table.workday')}</th>
+                            <th scope={'col'}>{t('table.holiday')}</th>
+                            <th scope={'col'}>{t('table.date')}</th>
+                            <th scope={'col'}>{t('table.workday')}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -107,6 +105,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </p>
                 </div>
             </div>
-        </div>
+        </>
     );
 }
