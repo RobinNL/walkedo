@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { GoogleTagManager } from "@next/third-parties/google";
 
 import "../globals.scss";
 import Styles from "./page.module.scss";
@@ -13,6 +12,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { SITE_URL, alternates, ogImage, ogImages } from "@/i18n/metadata";
 import { sora } from "@/app/fonts";
 import { JsonLd } from "@/app/shared/json-ld";
+import { TagManager } from "@/app/shared/tag-manager";
 import { localBusiness, website } from "@/app/shared/structured-data";
 
 const GTM_ID = "GTM-N4V9NTB9";
@@ -120,7 +120,7 @@ export default async function LocaleLayout({
         <body>
         <JsonLd data={localBusiness(locale)} />
         <JsonLd data={website(locale)} />
-        <GoogleTagManager gtmId={GTM_ID} />
+        <TagManager id={GTM_ID} />
         <noscript>
             <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
                     height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe>
