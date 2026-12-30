@@ -57,7 +57,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <WalkedoList items={[
                         t('benefits.smallGroups'),
                         t('benefits.shortTravel'),
-                        t('benefits.puppyGroups'),
                         t('benefits.curatedGroups'),
                         t('benefits.extraServices'),
                     ]}/>
@@ -77,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             {t.rich('subscriptionBody', {
                                 link: (chunks) => (
                                     <Link className={Styles.textLink}
-                                          href={'/posts/introductie-abonnementen'}>{chunks}</Link>
+                                          href={'/vrije-dagen'}>{chunks}</Link>
                                 ),
                             })}
                         </p>
@@ -85,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <WalkedoPricing defaultService={'uitlaatservice'}/>
                     <div className={Styles.subscriptionActions}>
                         <WalkedoButtonLink href={SIGNUP} label={nav('signup')}/>
-                        <Link href={'/posts/vrije-dagen-2026'} className={Styles.calendarLink}>
+                        <Link href={'/vrije-dagen'} className={Styles.calendarLink}>
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" strokeWidth="1.8"
                                  strokeLinecap="round" strokeLinejoin="round" aria-hidden={true}>
                                 <path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/>

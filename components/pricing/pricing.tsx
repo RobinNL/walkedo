@@ -2,17 +2,10 @@
 
 import React, { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { formatPrice, monthlyPrice, TIERS, type PricingService } from "../../lib/pricing";
 import Styles from "./pricing.module.scss";
 
-export type PricingService = "uitlaatservice" | "dagopvang";
-
 const SERVICES: readonly PricingService[] = ["uitlaatservice", "dagopvang"];
-
-/** Monthly subscription amounts, indexed by the number of days per week. */
-const PRICES: Record<PricingService, string[]> = {
-    uitlaatservice: ['€51,75', '€103,50', '€155,25', '€207,00', '€257,75'],
-    dagopvang: ['€71,10', '€134,15', '€201,25', '€268,35', '€335,50'],
-};
 
 export interface PricingProps {
     /** The service shown until the visitor picks the other one. */
@@ -96,11 +89,11 @@ export const WalkedoPricing = ({ defaultService }: PricingProps) => {
                 <p className={Styles.subscriptionIntro}>{t(`intro.${service}`)}</p>
 
                 <div className={Styles.subscriptionRow}>
-                    {PRICES[service].map((price, index) => (
-                        <div className={Styles.subscriptionBlock} key={price}>
-                            <h3 className={Styles.frequency}>{t(`frequency.${service}`, { count: index + 1 })}</h3>
+                    {TIERS.map((count) => (
+                        <div className={Styles.subscriptionBlock} key={count}>
+                            <h3 className={Styles.frequency}>{t(`frequency.${service}`, { count })}</h3>
                             <p className={Styles.amount}>
-                                {price}
+                                {formatPrice(monthlyPrice(service, count))}
                                 <span className={Styles.period}>{t('perMonth')}</span>
                             </p>
                         </div>

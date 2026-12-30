@@ -15,7 +15,12 @@ export async function generateMetadata(
     });
 }
 
-const PARAGRAPHS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11'] as const;
+const PARAGRAPHS = [
+    'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10',
+    'freeDays', 'codeRed',
+    'castrationIntro', 'heat', 'surgicalCastration', 'chemicalCastration',
+    'p11',
+] as const;
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
     const locale = (await params).locale as Locale;
@@ -30,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <p>{t('published')}</p>
 
                 <a className={Styles.downloadLink}
-                   href={'/files/voorwaarden-hondenopvang-walkedo-arnhem.pdf'}
+                   href={'/files/voorwaarden-hondenopvang-walkedo-arnhem.pdf?v=1.1'}
                    target={'_blank'} rel={'noopener noreferrer'}>{t('download')}</a>
 
                 {/* The Dutch text is the binding version; the English page says so. */}

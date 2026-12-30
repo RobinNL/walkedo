@@ -39,6 +39,10 @@
         "documenten": {
             "title": "Documenten",
             "description": "Download en lees alle documenten die ter sprake komen tijdens de intake voor je hond."
+        },
+        "freeDays": {
+            "title": "Vrije dagen",
+            "description": "Walkedo werkt van maandag tot en met vrijdag. Lees wanneer Walkedo vrij is, welke feestdagen vrij zijn en hoe dit in je maandbedrag is verrekend."
         }
     },
     "nav": {
@@ -76,6 +80,7 @@
         "linkUitlaatservice": "Hondenuitlaatservice",
         "linkOpvang": "Opvang",
         "linkDagopvang": "Dagopvang",
+        "linkFreeDays": "Vrije dagen",
         "linkDocumenten": "Documenten",
         "follow": "Volg ons",
         "instagramAlt": "Walkedo op Instagram",
@@ -96,7 +101,7 @@
         "uitlaatservice": {
             "heading": "Uitlaatservice",
             "subheading": "Lekker de energie kwijt en socialiseren met andere honden.",
-            "body": "Laat je hond één of meerdere malen per week door mij ophalen. Honden lopen minimaal een uur en zitten maximaal een uur in de bus. Per groep zijn er zes vaste slots beschikbaar. En er zijn twee slots beschikbaar voor honden die in de opvang zitten of voor klanten die niet uitkomen met het reguliere uitlaten van de hond. De hondengroepen worden zorgvuldig samengesteld. Zo is er een puppygroep op vrijdag en zelfs een volledige doodlegroep. Om de reistijd klein te houden is mijn werkgebied beperkt tot Arnhem Noord, Schaarsbergen en omstreken.",
+            "body": "Laat je hond één of meerdere malen per week door mij ophalen. Honden lopen minimaal een uur en zitten maximaal een uur in de bus. Per groep zijn er zes vaste slots beschikbaar. En er zijn twee slots beschikbaar voor honden die in de opvang zitten of voor klanten die niet uitkomen met het reguliere uitlaten van de hond. De hondengroepen worden zorgvuldig samengesteld. Zo is er zelfs een volledige doodlegroep. Om de reistijd klein te houden is mijn werkgebied beperkt tot Arnhem Noord, Schaarsbergen en omstreken.",
             "cta": "Uitlaatservice Arnhem Noord",
             "imageAlt": {
                 "path": "Koda op een berijpt zandpad door de heide, klaar voor de wandeling",
@@ -147,13 +152,12 @@
     "uitlaatservice": {
         "heroAlt": "Koda tussen de berijpte heidestruiken bij Arnhem",
         "title": "Hondenuitlaatservice Arnhem",
-        "intro": "Al vanaf 13,50 per week loop ik één of meerdere keren met je hond in een van de leuke Walkedo groepen. We reserveren van tevoren vaste tijdslots zodat je zeker weet wanneer je hond wordt opgehaald. Minder zorgen voor jou en een blije hond die thuis op je wacht of je thuis weer begroet. Ontdek alle voordelen van de uitlaatservice.",
+        "intro": "Al vanaf €15 per week loop ik één of meerdere keren met je hond in een van de leuke Walkedo groepen. We reserveren van tevoren vaste tijdslots zodat je zeker weet wanneer je hond wordt opgehaald. Minder zorgen voor jou en een blije hond die thuis op je wacht of je thuis weer begroet. Ontdek alle voordelen van de uitlaatservice.",
         "benefitsHeading": "Alle voordelen op een rijtje",
         "benefitsIntro": "Walkedo is een exclusieve hondenuitlaatservice. Wij hanteren kleinere groepen dan de meeste partijen zodat je hond minder lang in de bus zit en meer persoonlijke aandacht krijgt tijdens de wandeling. Ontdek alle voordelen van de Walkedo hondenuitlaatservice.",
         "benefits": {
             "smallGroups": "Kleine groepen van 6 tot 8 honden",
             "shortTravel": "Korte reistijden",
-            "puppyGroups": "Speciale puppygroepen",
             "curatedGroups": "Zorgvuldig samengestelde groepen waaronder de walkedoodles",
             "extraServices": "Extra services zoals opvang als je op vakantie gaat"
         },
@@ -161,8 +165,8 @@
         "mapBody": "Samen met de groep van Walkedo heb ik de mooiste plekken van Arnhem en Oosterbeek ontdekt!",
         "mapAlt": "kaart van Arnhem",
         "subscriptionHeading": "Eenvoudig en betrouwbaar",
-        "subscriptionBody": "Walkedo werkt met overzichtelijke abonnementen op basis van het aantal wandelingen. Zo hoef je niet te letten op sporadische facturen of strippenkaarten die wel of niet zijn verlopen. De maandbedragen zijn berekend met een voordeel van zes weken. Hoe dit werkt lees je hier: <link>uitleg abonnementen</link>",
-        "calendarLink": "Overzicht vrije dagen van 2026",
+        "subscriptionBody": "Walkedo werkt met overzichtelijke abonnementen op basis van het aantal wandelingen. Zo hoef je niet te letten op sporadische facturen of strippenkaarten die wel of niet zijn verlopen. De maandbedragen zijn berekend met een voordeel van acht weken. Hoe dit werkt lees je hier: <link>uitleg vrije dagen</link>",
+        "calendarLink": "Overzicht vrije dagen en feestdagen",
         "galleryHeading": "Kom je lekker met ons wandelen?",
         "galleryAlt": {
             "1": "Drie honden begroeten elkaar aan de rand van een weiland",
@@ -263,7 +267,7 @@
     },
     "voorwaarden": {
         "title": "Hondendagopvang voorwaarden",
-        "published": "Publicatiedatum: 12-1-2026. Versie 1.0",
+        "published": "Publicatiedatum: 30-12-2026. Versie 1.1",
         "download": "Download de voorwaarden",
         "note": "Dit is de bindende Nederlandse versie van de voorwaarden.",
         "p1": "Let op! Alleen voor klanten honden van Walkedo honden dagopvang - Walkedo hondenuitlaatservice - Walkedo Northern Inuit Kennel!",
@@ -276,6 +280,12 @@
         "p8": "Honden moeten verplicht ingeënt zijn voor kennel hoest een maand voordat ze komen logeren.",
         "p9": "Eigenaren worden gevraagd om zelf voer mee te brengen en aan te geven hoe dit moet worden toegediend. Moet de hond medicatie hebben dan is dat geen probleem echter mag de hond niet besmettelijk zijn.",
         "p10": "Daarnaast wordt gevraagd om het dierenpaspoort achter te laten. Tijdens deze overdracht wordt het paspoort gecontroleerd op alle vaccinaties.",
+        "freeDays": "Voor abonnementen op de uitlaatservice en de dagopvang geldt: Walkedo werkt van maandag tot en met vrijdag en neemt per jaar 40 werkdagen vrij, in de praktijk 8 weken. Daarnaast zijn de nationale feestdagen vrije dagen. Het maandbedrag is berekend met een reductie van 8 weken geen service. Vrije dagen en nationale feestdagen worden niet ingehaald.",
+        "codeRed": "Geldt er vanwege het weer code rood, dan kan Walkedo besluiten om die dag niet te werken. Dit doen wij om de veiligheid van uw hond te garanderen. Deze dag wordt niet vervangen door een andere dag en niet terugbetaald: het financiële risico ligt bij de klant.",
+        "castrationIntro": "Voor abonnementen op de uitlaatservice gelden bij loopsheid en castratie de volgende voorwaarden:",
+        "heat": "De allereerste loopsheid van een hond tot 2 jaar wordt gecrediteerd, met een maximum van 3 weken. Elke andere loopsheid is voor uw eigen risico: de hond mag dan niet mee, maar het abonnement loopt door. Dit geldt ook voor een hond van 2 jaar of ouder, zelfs als het de eerste loopsheid tijdens uw abonnement is. Uw hond mag weer mee zodra de andere honden niet meer op uw hond reageren.",
+        "surgicalCastration": "Kan uw hond niet mee vanwege een chirurgische castratie, dan mag u de gemiste wandelingen inhalen.",
+        "chemicalCastration": "Bij een chemische castratie heeft uw hond tijdelijk verhoogde hormonen. In deze periode mag de hond niet mee met de uitlaatservice, om de veiligheid van uw hond te garanderen. De gemiste wandelingen worden niet gecrediteerd en kunnen niet worden ingehaald.",
         "p11": "* Onder het hoogseizoen vallen alle kindervakanties en nationale feestdagen."
     },
     "casting": {
@@ -332,6 +342,43 @@
         "intake": "Intake formulier (.pdf)",
         "terms": "Leveringsvoorwaarden (.pdf)",
         "keyContract": "Sleutelcontract (.pdf)"
+    },
+    "freeDays": {
+        "heroAlt": "Agenda met een pen op een houten tafel",
+        "title": "Vrije dagen",
+        "intro": "Op deze pagina lees je op welke dagen Walkedo werkt, wanneer Walkedo vrij is en hoe de vrije dagen in je maandbedrag zijn verrekend. Dit geldt voor de uitlaatservice en de dagopvang.",
+        "workdaysHeading": "Van maandag tot en met vrijdag",
+        "workdaysBody": "Walkedo werkt vijf dagen per week: van maandag tot en met vrijdag. In het weekend zijn er geen wandelingen en is er geen dagopvang.",
+        "daysOffHeading": "{days} vrije dagen per jaar",
+        "daysOffBody": "Walkedo neemt elk jaar {days} werkdagen vrij. Met vijf werkdagen per week zijn dat in de praktijk {weeks} weken. Voor deze weken betaal je niet: ze zijn al van je maandbedrag afgetrokken. Je betaalt dus voor 52 − {weeks} = {paidWeeks} weken, verdeeld over twaalf gelijke maandbedragen.",
+        "calculation": {
+            "uitlaatservice": "Eén wandeling per week: €{rate} × {paidWeeks} weken / 12 maanden = {price} per maand",
+            "dagopvang": "Eén dag dagopvang per week: €{rate} × {paidWeeks} weken / 12 maanden = {price} per maand"
+        },
+        "pricesText": "Bekijk alle tarieven van de <walks>uitlaatservice</walks> en de <daycare>dagopvang</daycare>.",
+        "holidaysHeading": "Nationale feestdagen {year}",
+        "holidaysBody": "Op nationale feestdagen is Walkedo ook vrij. Deze dagen komen bovenop de {days} vrije dagen en worden niet ingehaald. In {year} {count, plural, =1 {valt # feestdag} other {vallen # feestdagen}} op een werkdag van Walkedo.",
+        "table": {
+            "holiday": "Feestdag",
+            "date": "Datum",
+            "workday": "Valt op een werkdag",
+            "yes": "Ja",
+            "no": "Nee"
+        },
+        "holidays": {
+            "newYear": "Nieuwjaarsdag",
+            "goodFriday": "Goede Vrijdag",
+            "easterSunday": "Eerste paasdag",
+            "easterMonday": "Tweede paasdag",
+            "kingsDay": "Koningsdag",
+            "liberationDay": "Bevrijdingsdag",
+            "ascensionDay": "Hemelvaartsdag",
+            "whitSunday": "Eerste pinksterdag",
+            "whitMonday": "Tweede pinksterdag",
+            "christmasDay": "Eerste kerstdag",
+            "boxingDay": "Tweede kerstdag"
+        },
+        "termsText": "De afspraken over vrije dagen staan ook in de leveringsvoorwaarden. Je vindt ze bij de <link>documenten</link>."
     },
     "news": {
         "heroAlt": "Twee honden op de heide onder een blauwe lucht bij Arnhem",

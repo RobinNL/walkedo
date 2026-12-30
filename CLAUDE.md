@@ -508,6 +508,23 @@ the types describe the React that actually runs.
 
 ---
 
+## Prices and free days
+
+- **Rates and the monthly formula live in `lib/pricing.ts`** (rate x days per
+  week x (52 - 8) weeks / 12). The pricing blocks, the JSON-LD offers and
+  `/vrije-dagen` all read from it. Some texts repeat the numbers by hand: the
+  `uitlaatservice` `intro` and `subscriptionBody` and the `voorwaarden`
+  paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
+- **The 5x per week tier is hidden on purpose** (`TIERS`), although Walkedo works
+  Monday to Friday.
+- **Every year: replace the dates in `lib/free-days.ts`.** The year, weekdays and
+  count on `/vrije-dagen` follow from them. That page replaced the yearly
+  `vrije-dagen-<year>` posts, which redirect to it.
+- **When a PDF in `public/files/` changes, bump the `?v=` in the link to it.**
+  Files there are cached for 7 days and the CDN keys on the query string.
+
+---
+
 ## Known, deliberately not done
 
 - **`public/` is 97 MB**, almost all photographs, with the largest stored as
@@ -533,7 +550,7 @@ the types describe the React that actually runs.
   (`opvang-3.jpg` is used, `opvang-3.jpeg` is not).
 - **`getAllPosts()` fully parses every markdown file** — including shiki
   highlighting via `rehype-pretty-code` — just to render the news listing, which
-  only needs title/date/slug. Build-time cost only, 14 files, not currently
+  only needs title/date/slug. Build-time cost only, 10 files, not currently
   worth fixing.
 - **The SCSS is still on `@import`, not `@use`/`@forward`.** 21 files, silenced
   via `sassOptions.silenceDeprecations: ['import']`. Dart Sass will remove

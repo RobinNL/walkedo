@@ -84,6 +84,7 @@ export const GlobalFooter = () => {
                         <li><Link href={'/uitlaatservice'}>{t('linkUitlaatservice')}</Link></li>
                         <li><Link href={'/opvang'}>{t('linkOpvang')}</Link></li>
                         <li><Link href={'/dagopvang'}>{t('linkDagopvang')}</Link></li>
+                        <li><Link href={'/vrije-dagen'}>{t('linkFreeDays')}</Link></li>
                         <li><Link href={'/documenten'}>{t('linkDocumenten')}</Link></li>
                     </ul>
                     <LanguageSwitcher/>

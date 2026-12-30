@@ -39,6 +39,10 @@
         "documenten": {
             "title": "Documents",
             "description": "Download and read all the documents we go through during your dog's intake."
+        },
+        "freeDays": {
+            "title": "Days off",
+            "description": "Walkedo works Monday to Friday. Read when Walkedo is closed, which public holidays are days off, and how this is accounted for in your monthly amount."
         }
     },
     "nav": {
@@ -76,6 +80,7 @@
         "linkUitlaatservice": "Dog Walking",
         "linkOpvang": "Boarding",
         "linkDagopvang": "Daycare",
+        "linkFreeDays": "Days off",
         "linkDocumenten": "Documents",
         "follow": "Follow us",
         "instagramAlt": "Walkedo on Instagram",
@@ -96,7 +101,7 @@
         "uitlaatservice": {
             "heading": "Dog Walking",
             "subheading": "Burn off energy and socialise with other dogs.",
-            "body": "Have your dog picked up once or several times a week. Dogs walk for at least an hour and never spend more than an hour in the van. Each group has six fixed slots, plus two kept free for dogs staying in boarding or for clients whose schedule does not fit the regular rounds. Groups are put together with care — there is a puppy group on Fridays and even a full doodle group. To keep travel time short, my service area is limited to Arnhem North, Schaarsbergen and the surrounding area.",
+            "body": "Have your dog picked up once or several times a week. Dogs walk for at least an hour and never spend more than an hour in the van. Each group has six fixed slots, plus two kept free for dogs staying in boarding or for clients whose schedule does not fit the regular rounds. Groups are put together with care — there is even a full doodle group. To keep travel time short, my service area is limited to Arnhem North, Schaarsbergen and the surrounding area.",
             "cta": "Dog walking in Arnhem North",
             "imageAlt": {
                 "path": "Koda on a frosted sandy path through the heath, ready for the walk",
@@ -147,13 +152,12 @@
     "uitlaatservice": {
         "heroAlt": "Koda among the frosted heather near Arnhem",
         "title": "Dog walking service in Arnhem",
-        "intro": "From €13.50 a week, I walk your dog once or several times a week in one of the Walkedo groups. Time slots are booked in advance, so you always know when your dog will be picked up. Less to worry about for you, and a happy dog waiting at home or greeting you at the door. Discover everything the walking service offers.",
+        "intro": "From €15 a week, I walk your dog once or several times a week in one of the Walkedo groups. Time slots are booked in advance, so you always know when your dog will be picked up. Less to worry about for you, and a happy dog waiting at home or greeting you at the door. Discover everything the walking service offers.",
         "benefitsHeading": "The benefits at a glance",
         "benefitsIntro": "Walkedo is an exclusive dog walking service. We keep groups smaller than most, so your dog spends less time in the van and gets more personal attention on the walk. Here is what that means in practice.",
         "benefits": {
             "smallGroups": "Small groups of 6 to 8 dogs",
             "shortTravel": "Short travel times",
-            "puppyGroups": "Dedicated puppy groups",
             "curatedGroups": "Carefully matched groups, including the walkedoodles",
             "extraServices": "Extra services such as boarding while you are away"
         },
@@ -161,8 +165,8 @@
         "mapBody": "Together with the Walkedo group I have found the finest spots in Arnhem and Oosterbeek.",
         "mapAlt": "map of Arnhem",
         "subscriptionHeading": "Simple and dependable",
-        "subscriptionBody": "Walkedo works with straightforward subscriptions based on the number of walks. No occasional invoices to keep track of, and no strip cards that may or may not have expired. Monthly amounts are calculated with six weeks' allowance built in. Here is how it works: <link>subscriptions explained</link>",
-        "calendarLink": "Days off in 2026",
+        "subscriptionBody": "Walkedo works with straightforward subscriptions based on the number of walks. No occasional invoices to keep track of, and no strip cards that may or may not have expired. Monthly amounts are calculated with eight weeks' allowance built in. Here is how it works: <link>days off explained</link>",
+        "calendarLink": "Days off and public holidays",
         "galleryHeading": "Fancy joining us for a walk?",
         "galleryAlt": {
             "1": "Three dogs greeting each other at the edge of a field",
@@ -263,7 +267,7 @@
     },
     "voorwaarden": {
         "title": "Dog boarding terms & conditions",
-        "published": "Published: 12-1-2026. Version 1.0",
+        "published": "Published: 30-12-2026. Version 1.1",
         "download": "Download the terms & conditions",
         "note": "This is a translation for convenience. The Dutch version of these terms is the binding one.",
         "p1": "Please note: available only to dogs of Walkedo daycare, Walkedo dog walking, and Walkedo Northern Inuit Kennel clients.",
@@ -276,6 +280,12 @@
         "p8": "Dogs must be vaccinated against kennel cough one month before their stay.",
         "p9": "Owners are asked to bring their own food and to explain how it should be given. Medication is no problem, but the dog must not be contagious.",
         "p10": "You are also asked to leave the pet passport with us. At handover the passport is checked for all vaccinations.",
+        "freeDays": "For dog walking and daycare subscriptions: Walkedo works Monday to Friday and takes 40 working days off per year, which comes to 8 weeks in practice. The Dutch national holidays are days off as well. The monthly amount is calculated with a reduction of 8 weeks without service. Days off and national holidays are not made up on another day.",
+        "codeRed": "When a code red weather warning is in force, Walkedo may decide not to work that day. We do this to guarantee the safety of your dog. The day is not replaced by another day and not refunded: the financial risk lies with the client.",
+        "castrationIntro": "For dog walking subscriptions, the following terms apply when a dog is in season or is neutered:",
+        "heat": "The very first season of a dog under 2 years old is credited, up to a maximum of 3 weeks. Any other season is at your own risk: the dog cannot come along, but the subscription continues. This also applies to a dog aged 2 or older, even if it is the first season during your subscription. Your dog can join again once the other dogs no longer react to them.",
+        "surgicalCastration": "If your dog cannot come along because of surgical neutering, you may make up the missed walks.",
+        "chemicalCastration": "With chemical neutering, your dog temporarily has elevated hormones. During this period the dog cannot join the walking service, to guarantee the safety of your dog. The missed walks are not credited and cannot be made up.",
         "p11": "* High season covers all school holidays and national public holidays."
     },
     "casting": {
@@ -332,6 +342,43 @@
         "intake": "Intake form (.pdf)",
         "terms": "Terms of service (.pdf)",
         "keyContract": "Key agreement (.pdf)"
+    },
+    "freeDays": {
+        "heroAlt": "Diary with a pen on a wooden table",
+        "title": "Days off",
+        "intro": "This page explains which days Walkedo works, when Walkedo is closed, and how the days off are accounted for in your monthly amount. It applies to the dog walking service and daycare.",
+        "workdaysHeading": "Monday to Friday",
+        "workdaysBody": "Walkedo works five days a week, Monday to Friday. There are no walks and no daycare at the weekend.",
+        "daysOffHeading": "{days} days off per year",
+        "daysOffBody": "Walkedo takes {days} working days off every year. With five working days a week, that comes to {weeks} weeks in practice. You do not pay for these weeks: they are already deducted from your monthly amount. You pay for 52 − {weeks} = {paidWeeks} weeks, spread over twelve equal monthly amounts.",
+        "calculation": {
+            "uitlaatservice": "One walk per week: €{rate} × {paidWeeks} weeks / 12 months = {price} per month",
+            "dagopvang": "One day of daycare per week: €{rate} × {paidWeeks} weeks / 12 months = {price} per month"
+        },
+        "pricesText": "See all rates for <walks>dog walking</walks> and <daycare>daycare</daycare>.",
+        "holidaysHeading": "National holidays in {year}",
+        "holidaysBody": "Walkedo is also closed on the Dutch national holidays. These come on top of the {days} days off and are not made up on another day. In {year}, {count, plural, =1 {# holiday falls} other {# holidays fall}} on a Walkedo working day.",
+        "table": {
+            "holiday": "Holiday",
+            "date": "Date",
+            "workday": "Falls on a working day",
+            "yes": "Yes",
+            "no": "No"
+        },
+        "holidays": {
+            "newYear": "New Year's Day",
+            "goodFriday": "Good Friday",
+            "easterSunday": "Easter Sunday",
+            "easterMonday": "Easter Monday",
+            "kingsDay": "King's Day",
+            "liberationDay": "Liberation Day",
+            "ascensionDay": "Ascension Day",
+            "whitSunday": "Whit Sunday",
+            "whitMonday": "Whit Monday",
+            "christmasDay": "Christmas Day",
+            "boxingDay": "Boxing Day"
+        },
+        "termsText": "The agreements on days off are also part of the terms of service (in Dutch). You will find them under <link>documents</link>."
     },
     "news": {
         "heroAlt": "Two dogs on the heathland under a blue sky near Arnhem",
