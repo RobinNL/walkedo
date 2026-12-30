@@ -3,7 +3,7 @@ title: "Introductie Abonnementen"
 date: 2024-11-09
 image: /images/berichten/introductie-abonnementen.jpg
 description: "Vanaf 1 januari stapt Walkedo over van strippenkaarten naar overzichtelijke maandabonnementen, met de vrije dagen al verrekend in de prijs."
-alt: "Een kalender en een hondenriem op tafel"
+alt: "Een wolfachtige hond kijkt opzij tussen de heide in het zachte zonlicht"
 ---
 
 **Let op:** de bedragen en de zes vrije weken in dit bericht uit 2024 gelden niet meer. Bekijk de [actuele tarieven](/nl/uitlaatservice) en lees hoe de [vrije dagen](/nl/vrije-dagen) nu worden verrekend.

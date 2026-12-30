@@ -158,16 +158,16 @@
         "calendarLink": "Days off and public holidays",
         "galleryHeading": "Fancy joining us for a walk?",
         "galleryAlt": {
-            "1": "A group of dogs running across an open field in Arnhem",
-            "2": "Dog looking up at the camera during the walk",
-            "3": "Two dogs playing together in the woods",
-            "4": "Dogs walking in a line along a forest path",
-            "5": "Dog sniffing through tall grass",
-            "6": "A group of dogs waiting together for the off",
-            "7": "Dog running eagerly through autumn leaves",
-            "8": "Two dogs greeting each other on the walking round",
-            "9": "Dogs resting in the shade after the walk",
-            "10": "A group of dogs posing together at the end of the walk"
+            "1": "Three dogs greeting each other at the edge of a field",
+            "2": "A blond doodle walking through a snowy field",
+            "3": "A Weimaraner with a stick peeking out from behind a tree in the misty woods",
+            "4": "Two doodles in the woods, casting long shadows in the low sun",
+            "5": "Two dogs coming down a path beside the flowering heather",
+            "6": "Three dogs resting and playing together in the sand",
+            "7": "A Weimaraner holding a ball in the heather",
+            "8": "A young Northern Inuit sitting nicely on a forest path",
+            "9": "A terrier resting on a green park bench",
+            "10": "A group of dogs exploring the heather together"
         },
         "stepsHeading": "The first steps",
         "stepsIntro": "Your dog can join sooner than you might think. Four small steps and you are a member.",
@@ -236,7 +236,24 @@
         "dogImageAlt": "Dog asleep on the sofa during a day at the dog daycare in Arnhem",
         "pricingHeading": "Rates",
         "rulesText": "For a healthy and enjoyable stay at Walkedo dog daycare in Arnhem, we have set out house rules. <link>Click here to read them</link>",
-        "cta": "Sign up for daycare"
+        "cta": "Sign up for daycare",
+        "galleryHeading": "Fancy a cosy day with us?",
+        "galleryAlt": {
+            "1": "A Northern Inuit and a wire-haired white dog lying side by side in their beds",
+            "2": "A blond doodle hanging its front paws over the arm of the garden sofa",
+            "3": "Two dogs playing with soft toys in the living room, one on the sofa and one in front of it",
+            "4": "A reddish-brown dog running happily through the colourful autumn leaves in the garden",
+            "5": "A brown and white dog resting a paw on the head of a black dog on the sofa",
+            "6": "A brown doodle in a dog bed looking up at a Northern Inuit on the windowsill beside the Christmas tree",
+            "7": "A dog fast asleep on its back in a large dog bed",
+            "8": "A brown doodle and a Northern Inuit sharing a bed",
+            "9": "Five dogs resting together on the grass in the sunny garden",
+            "10": "A Northern Inuit asleep in its bed with a paw on a soft toy",
+            "11": "A blond doodle stretched out on the outdoor sofa, with two dogs beside it on the patio",
+            "12": "A curly white dog lying with a soft toy on a chair with a red blanket",
+            "13": "A brown and white speckled dog lying on the sofa, looking into the living room",
+            "14": "A Northern Inuit stretched out asleep on the sofa"
+        }
     },
     "pricing": {
         "toggleLabel": "Choose a service",
@@ -278,7 +295,7 @@
         "p11": "* High season covers all school holidays and national public holidays."
     },
     "casting": {
-        "heroAlt": "The set of a film production",
+        "heroAlt": "Studio portrait of Koda, a dog with the look of a wolf, against a black background",
         "title": "Casting",
         "subtitle": "Lights, camera, Walkedo!",
         "body1": "Do you need a dog with the look of a wolf for a production, film, music video, photo shoot, or marketing campaign? Walkedo can help with the Northern Inuit Dog. These dogs have a striking presence because of how closely they resemble a wolf — the breed was used in the production of Game of Thrones for exactly that reason.",
@@ -297,10 +314,31 @@
             "portrait": "Wolf-lookalike dog looking away from the camera",
             "together": "Wolf-lookalike dog together with Little Red Riding Hood",
             "solo": "Northern Inuit dog posing as a wolf in the forest"
+        },
+        "expeditionTitle": "Nature expedition, 2026",
+        "photographers": "Photographers",
+        "expeditionLabel": "Nature expedition 2026 photo gallery",
+        "expeditionAlt": {
+            "autumn": "Northern Inuit Dog Koda with both front paws on a rock in front of golden autumn leaves",
+            "drinking": "Koda standing in a pond and drinking, reflected in the water",
+            "boulders": "Koda looking straight into the camera between large boulders in a yellow autumn forest",
+            "pond": "Koda standing on the rocks at the edge of a pond, gazing into the distance",
+            "cliff": "Koda in warm sunlight in front of a dark rock face"
+        },
+        "edeTitle": "Ede, 2026",
+        "edeLabel": "Ede 2026 photo gallery",
+        "edeAlt": {
+            "sunrise": "Koda sitting in the frosted heather near Ede at sunrise",
+            "nose": "Koda standing on her hind legs, nose to nose with a model in a red coat",
+            "path": "Koda standing on a frosted path in the morning light",
+            "portrait": "Portrait of Koda in the heather, looking straight at the camera",
+            "hands": "Koda sniffing the hands of a model in a red coat with a long pointed hood",
+            "kiss": "Koda giving the model in the red coat a kiss",
+            "heather": "Koda standing among the frosted heather near Ede"
         }
     },
     "northernInuit": {
-        "heroAlt": "Northern Inuit dog in the dunes",
+        "heroAlt": "Koda, a Northern Inuit dog, standing on a frosted path in the morning light",
         "title": "Northern Inuit Dog",
         "intro": "This beautiful breed is still little known worldwide, and even less so in the Netherlands. These dogs are highly social and do well in groups and around other dogs. The breed is best known from the TV series Game of Thrones. The Northern Inuit Dog is a cross of Siberian Husky, German Shepherd, Samoyed and Alaskan Malamute. There is no recent wolf DNA in the Northern Inuit Dog, which is what makes them well suited to life as a family pet.",
         "traitsHeading": "Breed characteristics",
@@ -362,11 +400,10 @@
         "termsText": "The agreements on days off are also part of the terms of service (in Dutch). You will find them under <link>documents</link>."
     },
     "news": {
-        "heroAlt": "Two dogs on the heathland under a blue sky near Arnhem",
+        "heroAlt": "Koda, a Northern Inuit dog, sits in the frosted heather and looks straight at the camera",
         "title": "News",
         "intro": "Keep up with the latest Walkedo news",
-        "empty": "There are no posts in this language yet.",
-        "pawAlt": "dog paw"
+        "empty": "There are no posts in this language yet."
     },
     "post": {
         "postedOn": "Posted on",

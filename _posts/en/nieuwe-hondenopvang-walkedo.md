@@ -3,7 +3,7 @@ title: "The new Walkedo dog boarding kennel"
 date: 2025-12-31
 image: /images/berichten/nieuwe-hondenopvang-walkedo.jpg
 description: "Building a dog boarding kennel in Arnhem — the permits, the mistakes, and the insulated, ventilated, soundproofed result due at the end of March."
-alt: "The building site of the new Walkedo dog kennel"
+alt: "A wolf-like dog with a red collar running happily through the tall grass towards the camera"
 ---
 
 Starting a dog boarding service involves a great deal of arranging. Building a suitable kennel, permits, paperwork, and a new way of working. Here is a short account of how the dog kennel on Karmelitessenlaan in Arnhem came about.

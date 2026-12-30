@@ -2,28 +2,105 @@
 @import "styles/maps";
 @import "styles/functions";
 
-.blogPostTitle {
-    font-weight: 700;
-    margin: 0;
+$lift: 6px;
+
+// The hover is on this element, which stays put, and moves the one inside it.
+// Otherwise a card would slide away from a mouse at its bottom edge and flicker.
+.card {
+  height: 100%;
 }
 
-.blogPostDate {
-    margin: 0;
+.cardInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: color(primary);
+  border-radius: radius(regular);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .16);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.blogPostImagePreview {
-    margin-right: spacing(20);
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: radius(regular) radius(regular) 0 0;
 }
 
-.blogCardInner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: spacing(12) 0;
+.photoImage {
+  object-fit: cover;
 }
 
-.blogCard {
-    border-top: 1px solid color(contrast-50);
-    padding: 0 spacing(12);
-    border-bottom: 1px solid color(contrast-50);
+.text {
+  padding: spacing(20) spacing(24) spacing(24);
+}
+
+.title {
+  margin: 0;
+  font-size: font-size(h4);
+  line-height: line-height(h4);
+}
+
+.titleLink {
+  color: color(text);
+  font-size: inherit;
+  font-weight: font-weight(bold);
+  line-height: inherit;
+  transition: color .3s ease;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  // Makes the whole card clickable, including the strip it leaves when it lifts.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 (-$lift);
+    border-radius: radius(regular);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      bottom: 0;
+      outline: 2px solid color(accent);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.description {
+  display: -webkit-box;
+  margin: spacing(8) 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+// Not on touch screens, where a tapped card would stay lifted.
+@media (hover: hover) {
+
+  .card:hover {
+
+    .cardInner {
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .32);
+    }
+
+    .titleLink {
+      color: color(accent);
+    }
+
+  }
+
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  .card:hover .cardInner {
+    transform: translateY(-$lift);
+  }
+
 }

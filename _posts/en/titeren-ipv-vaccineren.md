@@ -3,7 +3,7 @@ title: "Titre testing instead of vaccinating?"
 date: 2024-09-22
 image: /images/berichten/titeren-vs-vaccineren.jpg
 description: "What titre testing is, which diseases it covers for dogs and cats, what it costs, and why it complements vaccination rather than replacing it."
-alt: "A vet drawing blood from a dog for a titre test"
+alt: "A vet giving a brown Shar-Pei an injection in its back"
 ---
 
 Titre testing is a growing phenomenon among animal people. Why do pet owners want this for their dog or cat? What are the advantages and disadvantages? What does it cost, and how does it work in practice? All perfectly valid questions about titre testing in dogs and cats. Let us get to the answers.

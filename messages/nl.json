@@ -158,16 +158,16 @@
         "calendarLink": "Overzicht vrije dagen en feestdagen",
         "galleryHeading": "Kom je lekker met ons wandelen?",
         "galleryAlt": {
-            "1": "Groepje honden rent over een open veld in Arnhem",
-            "2": "Hond kijkt omhoog naar de camera tijdens de wandeling",
-            "3": "Twee honden spelen samen in het bos",
-            "4": "Honden wandelen in een rij over een bospad",
-            "5": "Hond snuffelt tussen het hoge gras",
-            "6": "Groep honden wacht samen op het startsein",
-            "7": "Hond rent enthousiast door de herfstbladeren",
-            "8": "Twee honden begroeten elkaar tijdens de uitlaatronde",
-            "9": "Honden rusten uit in de schaduw na de wandeling",
-            "10": "Groep honden poseert samen aan het einde van de wandeling"
+            "1": "Drie honden begroeten elkaar aan de rand van een weiland",
+            "2": "Een blonde doodle loopt door een besneeuwd veld",
+            "3": "Een Weimaraner gluurt met een stok achter een boom vandaan in het mistige bos",
+            "4": "Twee doodles in het bos met lange schaduwen in de lage zon",
+            "5": "Twee honden komen aanlopen over een pad langs de bloeiende heide",
+            "6": "Drie honden liggen en spelen samen in het zand",
+            "7": "Een Weimaraner staat met een bal in de bek in de heide",
+            "8": "Een jonge Northern Inuit zit netjes op een bospad",
+            "9": "Een terriër rust uit op een groene parkbank",
+            "10": "Een groep honden snuffelt samen in de heide"
         },
         "stepsHeading": "De eerste stappen",
         "stepsIntro": "Je hond kan al eerder mee dan je misschien denkt. Binnen vier kleine stappen ben je al lid.",
@@ -236,7 +236,24 @@
         "dogImageAlt": "Hond slaapt op de bank tijdens een dag bij de hondendagopvang in Arnhem",
         "pricingHeading": "De tarieven",
         "rulesText": "Voor een gezond en gezellig verblijf van uw hond bij de hondendagopvang Walkedo Arnhem hebben wij verblijfregels opgesteld. <link>Klik hier om ze te bekijken</link>",
-        "cta": "Aanmelden voor de dagopvang"
+        "cta": "Aanmelden voor de dagopvang",
+        "galleryHeading": "Blijf je gezellig bij ons?",
+        "galleryAlt": {
+            "1": "Een Northern Inuit en een ruwharige witte hond liggen naast elkaar in hun manden",
+            "2": "Een blonde doodle hangt met de voorpoten over de leuning van de tuinbank",
+            "3": "Twee honden spelen met knuffels in de woonkamer, de ene op de bank en de andere ervoor",
+            "4": "Een roodbruine hond rent vrolijk door de gekleurde herfstbladeren in de tuin",
+            "5": "Een bruin-witte hond legt een poot op de kop van een zwarte hond op de bank",
+            "6": "Een bruine doodle kijkt vanuit de mand op naar een Northern Inuit in de vensterbank naast de kerstboom",
+            "7": "Een hond slaapt languit op de rug in een grote mand",
+            "8": "Een bruine doodle en een Northern Inuit delen samen een mand",
+            "9": "Vijf honden rusten samen uit op het gras in de zonnige tuin",
+            "10": "Een Northern Inuit slaapt in de mand met een poot op een knuffel",
+            "11": "Een blonde doodle ligt languit op de loungebank, met twee honden ernaast op het terras",
+            "12": "Een witte krulhond ligt met een knuffel op een stoel met een rood dekentje",
+            "13": "Een bruin-wit gevlekte hond ligt op de bank en kijkt de woonkamer in",
+            "14": "Een Northern Inuit ligt languit te slapen op de bank"
+        }
     },
     "pricing": {
         "toggleLabel": "Kies een dienst",
@@ -278,7 +295,7 @@
         "p11": "* Onder het hoogseizoen vallen alle kindervakanties en nationale feestdagen."
     },
     "casting": {
-        "heroAlt": "De set van een film productie",
+        "heroAlt": "Studioportret van Koda, een hond met het uiterlijk van een wolf, tegen een zwarte achtergrond",
         "title": "Casting",
         "subtitle": "Licht, Camera, Walkedo!",
         "body1": "Heb je een hond nodig met het uiterlijk van een wolf voor je productie, film, muziekvideo, foto of marketing campagne? Walkedo kan je helpen met de Northern Inuit Dog. Deze honden hebben een hele aantrekkelijke look omdat ze op een wolf lijken. Zo zijn ze ook gebruikt bij de productie van de TV Series Game Of Thrones.",
@@ -297,10 +314,31 @@
             "portrait": "Wolf uiterlijk voor casting, wegkijkend van de camera",
             "together": "Wolf uiterlijk samen met roodkapje",
             "solo": "Northern Inuit dog die als wolf poseert in het bos"
+        },
+        "expeditionTitle": "Natuurexpeditie, 2026",
+        "photographers": "Fotografen",
+        "expeditionLabel": "Fotogalerij Natuurexpeditie 2026",
+        "expeditionAlt": {
+            "autumn": "Northern Inuit Dog Koda staat met de voorpoten op een rots voor goudgele herfstbladeren",
+            "drinking": "Koda staat in een vijver en drinkt, met de weerspiegeling in het water",
+            "boulders": "Koda kijkt recht in de camera tussen grote keien in een geel herfstbos",
+            "pond": "Koda staat op de rotsen aan de rand van een vijver en kijkt in de verte",
+            "cliff": "Koda staat in warm zonlicht voor een donkere rotswand"
+        },
+        "edeTitle": "Ede, 2026",
+        "edeLabel": "Fotogalerij Ede 2026",
+        "edeAlt": {
+            "sunrise": "Koda zit bij zonsopkomst in de berijpte heide bij Ede",
+            "nose": "Koda staat op haar achterpoten, neus aan neus met een model in een rode mantel",
+            "path": "Koda staat op een berijpt zandpad in het ochtendlicht",
+            "portrait": "Portret van Koda in de heide, recht in de camera kijkend",
+            "hands": "Koda snuffelt aan de handen van een model in een rode mantel met een lange puntkap",
+            "kiss": "Koda geeft het model in de rode mantel een kus",
+            "heather": "Koda staat tussen de berijpte heidestruiken bij Ede"
         }
     },
     "northernInuit": {
-        "heroAlt": "honden in arnhem",
+        "heroAlt": "Koda, een Northern Inuit hond, staat op een berijpt zandpad in het ochtendlicht",
         "title": "Northern Inuit Dog",
         "intro": "Dit prachtige ras is nog heel onbekend wereldwijd en al helemaal in Nederland. De honden zijn heel sociaal, gaan goed in groepen en andere honden. Het ras is bekend van de TV serie Game of Thrones. De Northern Inuit Dog bestaat uit een kruising van een Siberisch Huskey, Duitse Herder, Samojeed en Alaskan Malamute. Er zit geen recentelijk wolf DNA in de Northern Inuit Dog waardoor ze makkelijk de rol van een familie huisdier kunnen vervullen.",
         "traitsHeading": "Eigenschappen ras",
@@ -362,11 +400,10 @@
         "termsText": "De afspraken over vrije dagen staan ook in de leveringsvoorwaarden. Je vindt ze bij de <link>documenten</link>."
     },
     "news": {
-        "heroAlt": "Twee honden op de heide onder een blauwe lucht bij Arnhem",
+        "heroAlt": "Koda, een Northern Inuit hond, zit in de berijpte heide en kijkt recht in de camera",
         "title": "Nieuws",
         "intro": "Blijf op de hoogte van het laatste Walkedo nieuws",
-        "empty": "Er zijn nog geen berichten in deze taal.",
-        "pawAlt": "honden poot"
+        "empty": "Er zijn nog geen berichten in deze taal."
     },
     "post": {
         "postedOn": "Geplaatst op",

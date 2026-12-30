@@ -59,6 +59,22 @@
   }
 }
 
+/**
+ * The `wide` variant. Not 50%: the snap points then lie exactly between two
+ * slides, and the carousel would open on either one.
+ */
+@media screen and (min-width: 600px) {
+  .slideWide {
+    flex-basis: 80%;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .slideWide {
+    flex-basis: 60%;
+  }
+}
+
 .arrow {
   position: absolute;
   top: 50%;

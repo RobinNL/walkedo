@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <div>
             <div className={Styles.heroImage}>
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
-                       alt={t('heroAlt')} src={'/images/berichten/vrije-dagen-kalender.jpg'}/>
+                       alt={t('heroAlt')} src={'/images/berichten/vrije-dagen-kalender.webp'}/>
             </div>
 
             <div className={'container'}>

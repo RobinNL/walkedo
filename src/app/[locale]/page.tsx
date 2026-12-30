@@ -94,21 +94,21 @@ export default function Home() {
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover', objectPosition: '50% 30%' }}
-                               src={'/images/uitlaatservice/uitlaatservice-arnhem-1.jpg'}
+                               src={'/images/uitlaatservice/uitlaatservice-arnhem-1.webp'}
                                alt={t('uitlaatservice.imageAlt.1')}/>
                     </div>
                     <div className={Styles.serviceSectionImage}>
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover' }}
-                               src={'/images/uitlaatservice/uitlaatservice-arnhem-2.jpg'}
+                               src={'/images/uitlaatservice/uitlaatservice-arnhem-2.webp'}
                                alt={t('uitlaatservice.imageAlt.2')} className={Styles.serviceSectionImage}/>
                     </div>
                     <div className={Styles.serviceSectionImage}>
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover' }}
-                               src={'/images/uitlaatservice/uitlaatservice-arnhem-3.jpeg'}
+                               src={'/images/uitlaatservice/uitlaatservice-arnhem-3.webp'}
                                alt={t('uitlaatservice.imageAlt.3')} className={Styles.serviceSectionImage}/>
                     </div>
                 </div>
@@ -145,21 +145,21 @@ export default function Home() {
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
-                               src={'/images/opvang/opvang-1.jpg'}
+                               src={'/images/opvang/opvang-1.webp'}
                                alt={t('opvang.imageAlt.1')}/>
                     </div>
                     <div className={Styles.serviceSectionImage}>
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover', objectPosition: '60% 50%' }}
-                               src={'/images/opvang/opvang-2.jpeg'}
+                               src={'/images/opvang/opvang-2.webp'}
                                alt={t('opvang.imageAlt.2')} className={Styles.serviceSectionImage}/>
                     </div>
                     <div className={Styles.serviceSectionImage}>
                         <Image fill={true}
                                sizes={SERVICE_ROW_SIZES}
                                style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
-                               src={'/images/opvang/opvang-3.jpg'}
+                               src={'/images/opvang/opvang-3.webp'}
                                alt={t('opvang.imageAlt.3')} className={Styles.serviceSectionImage}/>
                     </div>
                 </div>
@@ -221,7 +221,7 @@ export default function Home() {
                       */}
                     <Image fill={true}
                            sizes={CASTING_BAND_SIZES}
-                           src={'/images/casting/koda-casting-highfive.jpg'}
+                           src={'/images/casting/koda-casting-highfive.webp'}
                            alt={t('castingImageAlt')}/>
                 </div>
             </div>

@@ -3,7 +3,7 @@ title: "Titeren ipv vaccineren?"
 date: 2024-09-22
 image: /images/berichten/titeren-vs-vaccineren.jpg
 description: "Wat titeren is, welke ziektes het dekt bij honden en katten, wat het kost, en waarom het vaccineren aanvult in plaats van vervangt."
-alt: "Een dierenarts neemt bloed af bij een hond voor een titertest"
+alt: "Een dierenarts geeft een bruine Shar-Pei een prik in de rug"
 ---
 
 Titeren is een opkomend fenomeen onder de dierenkenners. Waarom willen huisdierbaasjes dit voor hun hond of kat? Wat zijn de voordelen en nadelen van titeren? Welke kosten zitten eraan verbonden en hoe werkt het in de praktijk?Alleen maar valide vragen omtrent het titeren van honden katten. Ik zou zeggen kom maar op met die antwoorden.

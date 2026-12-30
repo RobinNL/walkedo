@@ -1,0 +1,40 @@
+// `--d` is when a facet goes, from .9s (the disc) to 2.53s (eyes and nose).
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill-rule: evenodd;
+  // Koda's head is slightly tilted in the photo; the drawing is not.
+  transform: rotate(4.4deg);
+  transform-origin: 49.5% 43%;
+
+  > * {
+    opacity: 0;
+  }
+}
+
+@keyframes facet {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  // `backwards` and not `both`: once the animation is over it has to let go of the
+  // opacity, or hovering could not bring the facets back.
+  .logo > * {
+    animation: facet .6s ease var(--d) backwards;
+    transition: opacity .45s ease calc((var(--d) - .9s) * .35);
+  }
+
+  .logo:hover > * {
+    opacity: 1;
+    transition-delay: calc((2.9s - var(--d)) * .35);
+  }
+
+}

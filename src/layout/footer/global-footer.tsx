@@ -24,12 +24,12 @@ export const GlobalFooter = () => {
                     <div className={Styles.footerCertificateArea}>
                         <div>
                             <a href={'https://groenenorm.nl'} target={'_blank'} rel={'noopener noreferrer'}>
-                                <Image src={'/images/keurmerken/groene-norm-logo.png'} width={200} height={114}
+                                <Image src={'/images/keurmerken/groene-norm-logo.webp'} width={200} height={114}
                                        alt={t('certificateAlt.groeneNorm')}/>
                             </a>
                         </div>
                         <div>
-                            <Image src={'/images/keurmerken/puppy-culture.png'} width={200} height={156}
+                            <Image src={'/images/keurmerken/puppy-culture.webp'} width={200} height={156}
                                    alt={t('certificateAlt.puppyCulture')}/>
                         </div>
                         <div>
