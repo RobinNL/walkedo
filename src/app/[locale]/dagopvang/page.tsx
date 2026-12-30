@@ -63,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const t = await getTranslations('dagopvang');
 
     return (
-        <main>
+        <>
             <div className={Styles.heroImage}>
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
@@ -89,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <div className={Styles.contentRow}>
 
                     <div className={Styles.contentBlock}>
-                        <h3>{t('benefitsHeading')}</h3>
+                        <h2 className={Styles.sectionHeading}>{t('benefitsHeading')}</h2>
                         <p>{t('benefitsIntro')}</p>
                         <WalkedoList items={[
                             t('benefits.weekendOrHoliday'),
@@ -122,7 +122,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
 
                 <div>
-                    <h3>{t('pricingHeading')}</h3>
+                    <h2 className={Styles.sectionHeading}>{t('pricingHeading')}</h2>
 
                     <WalkedoPricing defaultService={'dagopvang'}/>
 
@@ -141,7 +141,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
 
                 <div className={Styles.contentHero}>
-                    <h3>{t('galleryHeading')}</h3>
+                    <h2 className={Styles.sectionHeading}>{t('galleryHeading')}</h2>
 
                     <div className={Styles.galleryGrid}>
                         {GALLERY.map(({ photo, shape, columns, position }) => (
@@ -161,6 +161,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             </div>
 
-        </main>
+        </>
     );
 }

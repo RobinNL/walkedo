@@ -10,7 +10,7 @@
         },
         "opvang": {
             "title": "Dog Boarding in Arnhem",
-            "description": "A dog is a friend for life. But sometimes you need to travel, and taking your dog along is not always possible. Walkedo looks after them while you are away."
+            "description": "Dog boarding at Walkedo's home in Arnhem: a spacious garden, a spot of their own and a group walk every weekday. For walking clients, from €20 a day."
         },
         "dagopvang": {
             "title": "Dog Daycare in Arnhem",
@@ -64,6 +64,7 @@
     "footer": {
         "contactHeading": "Get in touch, no strings attached",
         "whatsappAlt": "WhatsApp QR code",
+        "whatsappLink": "Send a WhatsApp message",
         "dogSilhouetteAlt": "silhouette of a group of dogs",
         "certificates": "Certifications",
         "certificateAlt": {
@@ -76,6 +77,9 @@
         "kvk": "Chamber of Commerce",
         "bank": "Bank details",
         "email": "Email",
+        "phone": "Phone",
+        "openingHours": "Opening hours",
+        "openingHoursValue": "Monday to Friday, 08:30 - 17:30",
         "links": "Links",
         "linkUitlaatservice": "Dog Walking",
         "linkOpvang": "Boarding",

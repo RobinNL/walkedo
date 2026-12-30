@@ -48,6 +48,8 @@ const legacyPaths = [
     ['/uitlaatservice', '/nl/uitlaatservice'],
     ['/opvang', '/nl/opvang'],
     ['/opvang/voorwaarden', '/nl/opvang/voorwaarden'],
+    ['/dagopvang', '/nl/dagopvang'],
+    ['/vrije-dagen', '/nl/vrije-dagen'],
     ['/northern-Inuit-dog', '/nl/northern-Inuit-dog'],
     ['/casting', '/nl/casting'],
     ['/nieuws', '/nl/news'],

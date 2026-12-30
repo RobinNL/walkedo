@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     ];
 
     return (
-        <main>
+        <>
             <div className={Styles.heroImage}>
                 {/* Up to 900px the height (600px) decides how wide the 3:2 photo is drawn. */}
                 <Image priority sizes='(max-width: 900px) 900px, 100vw'
@@ -67,6 +67,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
 
             </div>
-        </main>
+        </>
     );
 }

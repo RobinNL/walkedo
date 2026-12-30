@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
-import { locales, routing, type Locale } from "@/i18n/routing";
+import { defaultLocale, locales, routing, type Locale } from "@/i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -78,6 +78,18 @@ function countryOf(request: NextRequest): string | undefined {
     return undefined;
 }
 
+/**
+ * True when the request asks for no language at all: no Accept-Language header,
+ * an empty one, or only the "*" wildcard. Browsers always name a language, so
+ * in practice this is a crawler -- Googlebot sends no header.
+ */
+function statesNoLanguage(request: NextRequest): boolean {
+    return (request.headers.get("accept-language") ?? "")
+        .split(",")
+        .map((part) => part.split(";")[0].trim())
+        .every((tag) => tag === "" || tag === "*");
+}
+
 /** First supported language in the visitor's Accept-Language, by q-value. */
 function fromAcceptLanguage(request: NextRequest): Locale | undefined {
     const header = request.headers.get("accept-language");
@@ -108,6 +120,11 @@ function fromAcceptLanguage(request: NextRequest): Locale | undefined {
 /**
  * Netherlands gets Dutch, everyone else gets English. An explicit choice made
  * via the footer switcher is stored in a cookie and always wins.
+ *
+ * A request that states no language gets Dutch, the site's main language. It
+ * used to get English, so Googlebot was sent from the bare domain to /en, and
+ * Google indexed `https://walkedo.com/` with the English page as its content
+ * (Search Console, December 2026: /en is a duplicate of it).
  */
 function detectLocale(request: NextRequest): Locale {
     const fromCookie = request.cookies.get(LOCALE_COOKIE)?.value;
@@ -115,6 +132,8 @@ function detectLocale(request: NextRequest): Locale {
 
     const country = countryOf(request);
     if (country) return country === "NL" ? "nl" : "en";
+
+    if (statesNoLanguage(request)) return defaultLocale;
 
     return fromAcceptLanguage(request) ?? "en";
 }

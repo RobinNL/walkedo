@@ -13,6 +13,12 @@ export const routing = defineRouting({
     // Detection is handled in src/middleware.ts.
     localeDetection: false,
 
+    // next-intl also announces the language versions in an HTTP `Link` header. It
+    // said `nl` with the unprefixed URL as x-default, where the HTML and the
+    // sitemap say `nl-NL` with /nl. Those two are the ones to keep: the header
+    // cannot know that an article exists in one language only.
+    alternateLinks: false,
+
     // next-intl writes a NEXT_LOCALE cookie from its middleware by default.
     // That put a Set-Cookie on nearly every page response, and DigitalOcean's
     // Cloudflare will not cache a response carrying one -- measured as

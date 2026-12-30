@@ -38,7 +38,7 @@ export default function Page() {
     const t = useTranslations('uitlaatservice');
 
     return (
-        <main>
+        <>
             <div className={Styles.heroImage}>
                 <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
@@ -144,6 +144,6 @@ export default function Page() {
 
             </div>
 
-        </main>
+        </>
     );
 }

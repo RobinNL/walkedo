@@ -41,7 +41,7 @@ export default function Page() {
 
 
     return (
-        <main className={Styles.page}>
+        <div className={Styles.page}>
             <div className={Styles.hero}>
                 <div className={Styles.heroText}>
                     <h1 className={Styles.header}>{t('title')}</h1>
@@ -157,6 +157,6 @@ export default function Page() {
                     }))}
                 />
             </div>
-        </main>
+        </div>
     );
 }

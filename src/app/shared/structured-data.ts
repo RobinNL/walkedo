@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 import type { Post } from "../../../lib/blog-posts";
+import { OPENING_HOURS, PHONE } from "../../../lib/contact";
 
 /**
  * Builders for the JSON-LD blocks the site emits. Every value here is already
@@ -26,6 +27,13 @@ export function localBusiness(locale: Locale) {
         image: `${SITE_URL}/images/og/home.jpg`,
         logo: `${SITE_URL}/images/brand/walkedo-logo.svg`,
         email: "woof@walkedo.com",
+        telephone: PHONE,
+        openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: OPENING_HOURS.days,
+            opens: OPENING_HOURS.opens,
+            closes: OPENING_HOURS.closes,
+        },
         address: {
             "@type": "PostalAddress",
             streetAddress: "Karmelitessenlaan 26",
@@ -37,7 +45,7 @@ export function localBusiness(locale: Locale) {
         geo: {
             "@type": "GeoCoordinates",
             latitude: 52.0084452,
-            longitude: 5.8862349,
+            longitude: 5.8756598,
         },
         areaServed: [
             { "@type": "City", name: "Arnhem" },
