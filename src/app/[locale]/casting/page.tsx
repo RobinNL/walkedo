@@ -98,9 +98,6 @@ export default function Page() {
                     <h4 className={Styles.expoTitle}>{t('expeditionTitle')}</h4>
                     <div className={Styles.expoArtistRow}>
                         <p className={Styles.expoArtist}>
-                            {t('photographers')}: Nanuq Dog Photography & Paws of Joyce Photography
-                        </p>
-                        <p className={Styles.expoArtist}>
                             {t('model')}: <Link href={'/northern-Inuit-dog'}>Koda</Link>
                         </p>
                     </div>
@@ -127,7 +124,10 @@ export default function Page() {
                 <div className={Styles.expoWrapper}>
                     <h4 className={Styles.expoTitle}>{t('edeTitle')}</h4>
                     <div className={Styles.expoArtistRow}>
-                        <p className={Styles.expoArtist}>{t('photographer')}: Selina Top</p>
+                        <p className={Styles.expoArtist}>{t('photographer')}: <a target={'_blank'}
+                                                                                 rel={'noopener noreferrer'}
+                                                                                 href={'https://eeveonfotografie.nl/'}>Eeveon
+                            fotografie</a></p>
                         <p className={Styles.expoArtist}>
                             {t('model')}: <Link href={'/northern-Inuit-dog'}>Koda</Link>
                         </p>
