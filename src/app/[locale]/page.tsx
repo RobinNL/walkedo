@@ -1,10 +1,9 @@
-'use client'
-
 import Image from "next/image";
 import Styles from "./page.module.scss";
 import React from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
 /**
  * `.serviceSectionImageRow` stacks full-width on mobile and becomes three
@@ -26,25 +25,47 @@ const SERVICE_ROW_SIZES = '(min-width: 768px) 33vw, 100vw';
 /** `.northernInuitDogImage` is a full-bleed band inside a black backdrop. */
 const CASTING_BAND_SIZES = '100vw';
 
-export default function Home() {
-    const t = useTranslations('home');
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+    setRequestLocale((await params).locale as Locale);
+    const t = await getTranslations('home');
 
     return (
         <div>
             <div className={Styles.heroImage}>
                 {/*
-                  * The poster is referenced through the `poster` attribute, which
-                  * never passes through the Next image optimizer — so it points at
-                  * a pre-sized file rather than the 2.3 MB original.
+                  * The still image that shows until the video plays. It is the
+                  * largest element on the page, so how fast it arrives is how
+                  * fast the page feels. It sits behind the video instead of in
+                  * its `poster` attribute, because a poster is one file for every
+                  * screen and cannot go to the front of the queue. A video
+                  * without a poster is transparent until its first frame.
                   *
+                  * Pre-sized files rather than next/image, so the first visitor
+                  * after a deploy does not wait for the optimizer.
+                  */}
+                <picture>
+                    <source media="(max-width: 767px)" srcSet="/images/walking-dogs-hero-poster-800.webp"/>
+                    <img className={Styles.heroPoster} alt="" fetchPriority="high"
+                         src="/images/walking-dogs-hero-poster-1280.webp" width={1280} height={918}/>
+                </picture>
+                {/*
                   * preload="metadata" rather than "auto": the browser fetches
                   * enough to size the element and then streams on play, instead of
                   * pulling the whole file before first paint.
+                  *
+                  * The browser takes the first source it can play: AV1, smaller
+                  * on phones, then HEVC for iPhones without AV1, then the H.264
+                  * original for everything else.
                   */}
                 <video playsInline={true}
-                       poster={'/images/walking-dogs-hero-poster.jpg'}
                        className={Styles.heroVideo} controls={false} controlsList={"nodownload"} loop={true}
                        muted={true} preload="metadata" autoPlay={true}>
+                    <source src="/videos/walkedo-intro-720-av1.mp4" media="(min-width: 768px)"
+                            type='video/mp4; codecs="av01.0.05M.10"'/>
+                    <source src="/videos/walkedo-intro-540-av1.mp4"
+                            type='video/mp4; codecs="av01.0.04M.10"'/>
+                    <source src="/videos/walkedo-intro-540-hevc.mp4" media="(max-width: 767px)"
+                            type='video/mp4; codecs="hvc1.1.6.L90.B0"'/>
                     <source src="/videos/walkedo-intro.mp4" type="video/mp4"/>
                 </video>
             </div>
