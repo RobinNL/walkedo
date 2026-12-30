@@ -33,3 +33,15 @@ export const renderWeekdayDate = (date: string, locale: Locale) =>
         month: 'long',
         timeZone: 'UTC',
     }).format(new Date(date));
+
+/**
+ * The two ends of a period, the month only where it is needed: "maandag 4" and
+ * "vrijdag 8 oktober".
+ */
+export const renderDateRange = ({ from, to }: { from: string; to: string }, locale: Locale) => ({
+    from: from.slice(0, 7) === to.slice(0, 7)
+        ? new Intl.DateTimeFormat(LOCALE_TAG[locale], { weekday: 'long', day: 'numeric', timeZone: 'UTC' })
+            .format(new Date(from))
+        : renderWeekdayDate(from, locale),
+    to: renderWeekdayDate(to, locale),
+});

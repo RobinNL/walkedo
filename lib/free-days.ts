@@ -25,6 +25,30 @@ export const NATIONAL_HOLIDAYS = [
 
 export const HOLIDAYS_YEAR = Number(NATIONAL_HOLIDAYS[0].date.slice(0, 4));
 
+/** The first and the last day off, both included. */
+export interface DateRange {
+    from: string;
+    to: string;
+}
+
+/**
+ * The days Walkedo chooses itself, in the same year as the holidays above. They
+ * are part of DAYS_OFF in lib/pricing.ts.
+ */
+export const FIXED_DAYS_OFF: DateRange[] = [
+    { from: "2027-10-04", to: "2027-10-08" },
+    { from: "2027-12-20", to: "2027-12-24" },
+    { from: "2027-12-27", to: "2027-12-31" },
+];
+
+/**
+ * Reserved for a litter of puppies. Once there is a due date, `days` of these
+ * become fixed: move those to FIXED_DAYS_OFF and set this to null, which removes
+ * the paragraph from the page.
+ */
+export const PENCILLED_IN: (DateRange & { days: number }) | null =
+    { from: "2027-07-12", to: "2027-09-17", days: 25 };
+
 /** Whether a yyyy-mm-dd date falls on Monday to Friday. */
 export function isWorkday(date: string): boolean {
     // A date-only string parses as UTC, so the weekday has to be read as UTC.

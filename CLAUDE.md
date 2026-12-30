@@ -591,8 +591,8 @@ the types describe the React that actually runs.
   `metadata` and the `voorwaarden` paragraphs in `messages/`, and the two terms PDFs in `public/files/`.
 - **The 5x per week tier is hidden on purpose** (`TIERS`), although Walkedo works
   Monday to Friday.
-- **Every year: replace the dates in `lib/free-days.ts`.** The year, weekdays and
-  count on `/vrije-dagen` follow from them. That page replaced the yearly
+- **Every year: replace the dates in `lib/free-days.ts`**, the holidays and Walkedo's own
+  days off. The year, weekdays and count on `/vrije-dagen` follow from them. That page replaced the yearly
   `vrije-dagen-<year>` posts, which redirect to it.
 - **When a PDF in `public/files/` changes, bump the `?v=` in the link to it.**
   Files there are cached for 7 days and the CDN keys on the query string.

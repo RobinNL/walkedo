@@ -380,6 +380,12 @@
         },
         "roundedNote": "Monthly amounts are rounded up to whole euros.",
         "pricesText": "See all rates for <walks>dog walking</walks> and <daycare>daycare</daycare>.",
+        "plannedHeading": "Walkedo's days off in {year}",
+        "period": "{from} to {to}",
+        "pencilledHeading": "Pencilled in",
+        "pencilledBody": "We are pencilling in two months because of puppies. As soon as there is a due date, {days} of these days will be set as days off.",
+        "pencilledNote": "Please note: these days are not final yet.",
+        "fixedHeading": "Fixed days off",
         "holidaysHeading": "National holidays in {year}",
         "holidaysBody": "Walkedo is also closed on the Dutch national holidays. These come on top of the {days} days off and are not made up on another day. In {year}, {count, plural, =1 {# holiday falls} other {# holidays fall}} on a Walkedo working day.",
         "table": {

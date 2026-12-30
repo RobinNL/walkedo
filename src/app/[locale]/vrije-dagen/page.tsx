@@ -4,10 +4,17 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Styles from "./vrije-dagen.module.scss";
 import { Link } from "@/i18n/navigation";
 import { ogImage, pageMetadata } from "@/i18n/metadata";
-import { renderWeekdayDate } from "@/app/shared/render-data";
+import { renderDateRange, renderWeekdayDate } from "@/app/shared/render-data";
 import type { Locale } from "@/i18n/routing";
 import { WalkedoList } from "../../../../components/list/list";
-import { HOLIDAYS_YEAR, isWorkday, NATIONAL_HOLIDAYS } from "../../../../lib/free-days";
+import {
+    FIXED_DAYS_OFF,
+    HOLIDAYS_YEAR,
+    isWorkday,
+    NATIONAL_HOLIDAYS,
+    PENCILLED_IN,
+    type DateRange,
+} from "../../../../lib/free-days";
 import {
     calculatedMonthlyPrice,
     DAYS_OFF,
@@ -44,6 +51,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         price: formatPrice(monthlyPrice(service, 1)),
     });
 
+    // On its own line in a list, so it starts with a capital: Dutch weekdays do not.
+    const period = (range: DateRange) => {
+        const text = t('period', renderDateRange(range, locale));
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    };
+
     return (
         <div>
             <div className={Styles.heroImage}>
@@ -73,6 +86,18 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             ),
                         })}
                     </p>
+
+                    <h2 className={Styles.heading}>{t('plannedHeading', { year: HOLIDAYS_YEAR })}</h2>
+                    {PENCILLED_IN && (
+                        <>
+                            <h3 className={Styles.subheading}>{t('pencilledHeading')}</h3>
+                            <p>{t('pencilledBody', { days: PENCILLED_IN.days })}</p>
+                            <WalkedoList items={[period(PENCILLED_IN)]}/>
+                            <p>{t('pencilledNote')}</p>
+                        </>
+                    )}
+                    <h3 className={Styles.subheading}>{t('fixedHeading')}</h3>
+                    <WalkedoList items={FIXED_DAYS_OFF.map(period)}/>
 
                     <h2 className={Styles.heading}>{t('holidaysHeading', { year: HOLIDAYS_YEAR })}</h2>
                     <p>
