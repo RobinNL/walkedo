@@ -380,6 +380,12 @@
         },
         "roundedNote": "Maandbedragen worden naar boven afgerond op hele euro's.",
         "pricesText": "Bekijk alle tarieven van de <walks>uitlaatservice</walks> en de <daycare>dagopvang</daycare>.",
+        "plannedHeading": "Vrije dagen van Walkedo in {year}",
+        "period": "{from} tot en met {to}",
+        "pencilledHeading": "In potlood",
+        "pencilledBody": "In verband met pups reserveren we met potlood twee maanden. Zodra er een bevaldatum is, worden hiervan {days} dagen vastgelegd als vrije dagen.",
+        "pencilledNote": "Let op: deze dagen staan nog niet vast.",
+        "fixedHeading": "Vaste vrije dagen",
         "holidaysHeading": "Nationale feestdagen {year}",
         "holidaysBody": "Op nationale feestdagen is Walkedo ook vrij. Deze dagen komen bovenop de {days} vrije dagen en worden niet ingehaald. In {year} {count, plural, =1 {valt # feestdag} other {vallen # feestdagen}} op een werkdag van Walkedo.",
         "table": {

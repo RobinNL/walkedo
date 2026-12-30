@@ -30,6 +30,12 @@
   line-height: line-height(h3);
 }
 
+.subheading {
+  margin-top: spacing(32);
+  font-size: font-size(h4);
+  line-height: line-height(h4);
+}
+
 .link {
   color: color(accent);
 }
