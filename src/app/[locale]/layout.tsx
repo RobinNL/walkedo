@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,12 +11,11 @@ import GlobalFooter from "@/layout/footer/global-footer";
 import MobileNavbar from "@/layout/mobile-navbar/mobile-navbar";
 import { routing, type Locale } from "@/i18n/routing";
 import { SITE_URL, alternates, ogImage, ogImages } from "@/i18n/metadata";
+import { sora } from "@/app/fonts";
 import { JsonLd } from "@/app/shared/json-ld";
 import { localBusiness, website } from "@/app/shared/structured-data";
 
 const GTM_ID = "GTM-N4V9NTB9";
-
-const inter = Inter({ subsets: ["latin"] });
 
 /**
  * Caps how long the CDN may hold a page. Emits `s-maxage=3600`, and paired with
@@ -118,8 +116,8 @@ export default async function LocaleLayout({
     setRequestLocale(locale);
 
     return (
-        <html lang={locale}>
-        <body className={inter.className}>
+        <html lang={locale} className={sora.variable}>
+        <body>
         <JsonLd data={localBusiness(locale)} />
         <JsonLd data={website(locale)} />
         <GoogleTagManager gtmId={GTM_ID} />

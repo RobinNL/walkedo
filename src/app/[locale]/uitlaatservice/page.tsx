@@ -40,7 +40,7 @@ export default function Page() {
     return (
         <>
             <div className={Styles.heroImage}>
-                <Image priority sizes='100vw' className={Styles.heroImageInner} fill={true}
+                <Image priority fetchPriority='high' sizes='100vw' className={Styles.heroImageInner} fill={true}
                        alt={t('heroAlt')}
                        src={'/images/uitlaatservice/walkedo-uitlaatservice.webp'}/>
             </div>

@@ -38,7 +38,7 @@ Sections
 }
 
 .formSectionTitle {
-  font-family: sora, sans-serif;
+  font-family: $font-family;
   font-size: font-size(h4);
   line-height: line-height(h4);
   font-weight: 700;
@@ -73,7 +73,7 @@ Fields
   display: block;
   color: color(text);
   margin-bottom: spacing(8);
-  font-family: sora, sans-serif;
+  font-family: $font-family;
 }
 
 .formRequired {
@@ -185,7 +185,7 @@ Checkboxes and radios
 
 .choiceLabel {
   color: color(text);
-  font-family: sora, sans-serif;
+  font-family: $font-family;
 }
 
 .choiceDescription {
